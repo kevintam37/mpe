@@ -281,6 +281,197 @@ function poolAtoms(R){var mc=[],sa=[];
   sa.push(SA("Which particle in an atom has a positive charge, and where is it found?",[["proton"],["nucleus","center","middle"]],"The proton has a positive charge and is found in the nucleus.",2));
   return{mc:mc,sa:sa}}
 
+/* ======= EXTRA QUESTIONS (bigger banks so sets rarely repeat) ======= */
+function Cap(s){return s.replace(/^./,function(c){return c.toUpperCase()})}
+function merge(a,b){return function(R){var x=a(R),y=b(R);return{mc:x.mc.concat(y.mc),sa:x.sa.concat(y.sa)}}}
+
+/* ---- matter ---- */
+var ISM=[["a rock","It has mass and takes up space."],["the air in a tire","Air has mass and takes up space."],["a glass of juice","It has mass and takes up space."],["steam from a kettle","Steam is water as a gas, and gas is matter."],["a pile of sand","It has mass and takes up space."],["a balloon full of helium","Helium is a gas with mass, and it takes up space."],["a cloud of smoke","Smoke is made of tiny bits of matter."],["a cup of milk","It has mass and takes up space."],["the water in a lake","It has mass and takes up space."],["a basketball","It has mass and takes up space."]];
+var NOTM=[["the light from a lamp","Light has no mass and takes up no space."],["the sound of a bell","Sound has no mass and takes up no space."],["a shadow on the wall","A shadow is just a place where light is blocked."],["the heat from a fire","Heat is energy, not matter."],["a rainbow","A rainbow is light, not matter."],["a good idea","An idea has no mass and takes up no space."]];
+var RX=[["wood and oxygen","ash, smoke and gases"],["iron and oxygen","rust"],["baking soda and vinegar","carbon dioxide gas and a liquid"],["hydrogen and oxygen","water"],["candle wax and oxygen","carbon dioxide and water vapor"],["steel wool and oxygen","iron oxide (rust)"]];
+function xMatter(R){var mc=[],sa=[];
+  R.sample(ISM,5).forEach(function(m){mc.push(MC(R,"Is <b>"+m[0]+"</b> matter?","Yes, it is matter",["No, it is not matter"],m[1],{key:"ism"+m[0]}))});
+  R.sample(NOTM,4).forEach(function(m){mc.push(MC(R,"Is <b>"+m[0]+"</b> matter?","No, it is not matter",["Yes, it is matter"],m[1],{key:"notm"+m[0]}))});
+  mc.push(MC(R,"Which tool would you use to measure the <b>mass</b> of an object?","A balance or scale",["A ruler","A thermometer","A clock"],"Mass is measured with a balance or scale."));
+  mc.push(MC(R,"<b>Volume</b> is ______.","the amount of space matter takes up",["the amount of matter in an object","how hot an object is","how fast an object moves"],"Volume is how much space matter takes up. Mass is how much matter there is."));
+  mc.push(MC(R,"<b>Mass</b> is ______.","the amount of matter in an object",["the amount of space an object takes up","the color of an object","the temperature of an object"],"Mass is the amount of matter in an object."));
+  R.sample(RX,4).forEach(function(r){mc.push(MC(R,"In this reaction, which are the <b>reactants</b>? <div class=\"pair\">"+r[0]+" &rarr; "+r[1]+"</div>",Cap(r[0]),RX.filter(function(x){return x!==r}).map(function(x){return Cap(x[0])}).concat([Cap(r[1])]),"The reactants are the starting materials on the left of the arrow.",{key:"rxr"+r[0]}))});
+  R.sample(RX,4).forEach(function(r){mc.push(MC(R,"In this reaction, which are the <b>products</b>? <div class=\"pair\">"+r[0]+" &rarr; "+r[1]+"</div>",Cap(r[1]),RX.filter(function(x){return x!==r}).map(function(x){return Cap(x[1])}).concat([Cap(r[0])]),"The products are what you end up with, on the right of the arrow.",{key:"rxp"+r[0]}))});
+  [[120,"a sealed bag with baking soda and vinegar"],[85,"a closed jar with steel wool and air"],[240,"a sealed container with a burning candle inside"],[64,"a closed flask with two liquids that react"]].forEach(function(x){var m=x[0]+R.pick([0,5,10]);
+    mc.push(MC(R,"The mass of "+x[1]+" is "+m+" g before the reaction. After the reaction, the mass is ______.",m+" g",[(m-12)+" g",(m+15)+" g","0 g",Math.round(m/2)+" g"],"Nothing can escape from a closed container, so the mass stays "+m+" g.",{key:"cls"+x[1]+m}))});
+  mc.push(MC(R,"A candle burns in an open room and gets lighter. Why does the candle have less mass?","Some of the wax became gases that escaped into the air",["Matter was destroyed","The wax turned into nothing","The flame removed the mass"],"The matter changed form into gases. It is not destroyed."));
+  mc.push(MC(R,"In which situation would the measured mass seem to <b>decrease</b> after a reaction?","The reaction happens in an open container and a gas escapes",["The reaction happens in a closed container","The reaction makes a solid","No reaction happens"],"If gas escapes, you are not measuring all of the products."));
+  mc.push(MC(R,"A 50 g ice cube melts into water. The water then evaporates into water vapor in a sealed jar. How much does the water vapor weigh?","50 g",["25 g","0 g","100 g"],"Changing state does not change the amount of matter. The mass stays 50 g.",{key:"ice50"}));
+  mc.push(MC(R,"Which sentence is an example of the Law of Conservation of Matter?","A sealed jar weighs the same before and after a chemical reaction",["A burning log disappears forever","Water vanishes when it boils","A rusted nail has less matter than a new nail"],"Matter cannot be created or destroyed, so the total mass stays the same."));
+  mc.push(MC(R,"When wood burns, the ash plus the smoke and gases together have a mass that is ______ the mass of the wood plus the oxygen.","equal to",["less than","greater than","unrelated to"],"The mass of the reactants equals the mass of the products."));
+  var q1=R.pick([14,18,22,26,30]),q2=R.pick([6,9,12,15]),tot=q1+q2;
+  mc.push(MC(R,"After a reaction, the products have a mass of "+tot+" g. One of the reactants had a mass of "+q1+" g. What was the mass of the other reactant?",q2+" g",[tot+" g",(q2+5)+" g",(q1+q2+q1)+" g",Math.max(1,q2-4)+" g"],tot+" g &minus; "+q1+" g = "+q2+" g.",{key:"missing"+q1+"-"+q2}));
+  sa.push(SA("Name two things that are matter and one thing that is <b>not</b> matter.",[["rock","air","water","juice","sand","desk","milk","ball","steam","wood","book","table","chair"],["light","sound","heat","shadow","idea","thought","energy","rainbow","electricity"]],"Matter: rock, water, air. Not matter: light, sound, heat, a shadow or an idea.",2));
+  sa.push(SA("What is the difference between <b>mass</b> and <b>volume</b>?",[["amount of matter","how much matter","matter in"],["space","takes up","room"]],"Mass is the amount of matter in an object. Volume is the amount of space it takes up."));
+  var r1=R.pick(RX);
+  sa.push(SA("In this reaction, "+r1[0]+" &rarr; "+r1[1]+", how does the mass of the reactants compare with the mass of the products? Explain.",[["equal","same","not change","stays","conserv"],["matter","created","destroyed","mass"]],"The mass of the reactants equals the mass of the products. Matter cannot be created or destroyed.",2,{key:"saRX"+r1[0]}));
+  sa.push(SA("A student burns paper in an open dish and the ash weighs less than the paper. Did matter disappear? Explain.",[["no","not"],["gas","smoke","air","escape","carbon dioxide","vapor"]],"No. Some of the matter turned into gases and smoke that went into the air. Matter is not destroyed.",2));
+  sa.push(SA("A sealed bag holds baking soda and vinegar. They react and the bag puffs up with gas. Will the bag weigh more, less or the same after the reaction? Explain.",[["same","equal","not change","no change"],["sealed","closed","nothing","escape","conserv","created","destroyed","gas"]],"The same. The bag is sealed, so no matter can escape. The mass of the products equals the mass of the reactants.",2));
+  sa.push(SA("What are the <b>reactants</b> and the <b>products</b> in a chemical reaction?",[["start","before","beginning","begin","what you have","react","left"],["end","after","made","new","form","result","right"]],"Reactants are the starting materials. Products are the new substances that are made."));
+  sa.push(SA("Why is it important that matter is never created or destroyed? Give an example.",[["same","conserv","not created","not destroyed","cannot","can't","always"],["burn","melt","ice","wood","reaction","example","water","candle"]],"Because the total amount of matter always stays the same, we can predict masses in reactions. For example, 50 g of ice that melts is still 50 g of water.",1));
+  return{mc:mc,sa:sa}}
+
+/* ---- properties ---- */
+var PHYSP=["its color","its shape","its texture","its smell","its size","its hardness","its shininess","its melting point","its boiling point","its mass","its volume","its flexibility"];
+var CHEMP=["its ability to burn (flammability)","its ability to rust","its ability to react with vinegar","its ability to tarnish","its ability to rot","its ability to react with acid","its ability to react with oxygen"];
+var MET=[["Copper is used to make electrical wires.","electric conductivity"],["A metal spoon in hot soup gets warm quickly.","heat conductivity"],["A pot is made of metal so the stove's heat reaches the food.","heat conductivity"],["A blacksmith hammers hot iron into a horseshoe.","malleability"],["Aluminum can be pressed into thin foil.","malleability"],["Steel beams hold up the weight of a bridge.","strength"],["A metal cable can lift a heavy crane load without snapping.","strength"],["A power line carries electricity across the country.","electric conductivity"],["Gold can be hammered into very thin sheets.","malleability"],["Metal ice cube trays chill water quickly.","heat conductivity"]];
+function xProps(R){var mc=[],sa=[],PN=["electric conductivity","heat conductivity","malleability","strength"];
+  R.sample(PHYSP,4).forEach(function(p){mc.push(MC(R,"Is <b>"+p+"</b> a physical property or a chemical property?","Physical property",["Chemical property"],"You can observe it without changing the substance into something new.",{key:"xp"+p}))});
+  R.sample(CHEMP,3).forEach(function(p){mc.push(MC(R,"Is <b>"+p+"</b> a physical property or a chemical property?","Chemical property",["Physical property"],"You can only see it when the substance changes into something new.",{key:"xc"+p}))});
+  R.sample(MET,5).forEach(function(m){var cor=m[1];mc.push(MC(R,m[0]+" Which property of metals does this show?",Cap(cor),PN.filter(function(x){return x!==cor}).map(Cap),"This shows "+cor+".",{key:"met"+m[0]}))});
+  R.sample([0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.85,0.9,0.95,1.5,1.8,2.2,2.5,3.1,4.5,5.2,7.1,8.9,11.3],4).forEach(function(d){var fl=d<1;
+    mc.push(MC(R,"A mystery object has a density of <b>"+d+" g/cm³</b>. Water's density is 1.0 g/cm³. What will happen in water?",fl?"It will float":"It will sink",[fl?"It will sink":"It will float"],fl?"Its density is less than 1.0 g/cm³, so it floats.":"Its density is greater than 1.0 g/cm³, so it sinks.",{key:"myst"+d}))});
+  var ds=R.sample([0.3,0.9,1.5,2.7,7.9,11.3,19.3],3).sort(function(a,b){return a-b});
+  mc.push(MC(R,"Which object has the <b>greatest</b> density?",ds[2]+" g/cm³",[ds[0]+" g/cm³",ds[1]+" g/cm³"],"The greater number means more matter packed into each cm³.",{key:"great"+ds.join()}));
+  mc.push(MC(R,"Which object has the <b>least</b> density?",ds[0]+" g/cm³",[ds[1]+" g/cm³",ds[2]+" g/cm³"],"The smaller number means less matter in each cm³.",{key:"least"+ds.join()}));
+  mc.push(MC(R,"Two blocks are the same size. Block A has more mass than block B. Which block is more dense?","Block A",["Block B","They have the same density","It cannot be known"],"More matter in the same volume means higher density."));
+  mc.push(MC(R,"Two objects have the same mass, but Object X takes up much more space. Which has the lower density?","Object X",["Object Y","They are equal","The one that is colder"],"The same matter spread over more volume means lower density."));
+  mc.push(MC(R,"A ship made of steel floats because of its ______.","overall low density (a lot of air inside)",["steel being lighter than water","its color","its smell"],"The whole ship, with its air-filled spaces, is less dense than water."));
+  mc.push(MC(R,"Which tells you whether a substance may be <b>useful</b> for a job, such as making a pan?","Its properties",["Its name only","Where it was found","Its price at the store"],"Properties show what a substance is useful for."));
+  mc.push(MC(R,"A property such as flammability can be observed ______.","only when the substance burns and changes into new substances",["by looking at it","by touching it","by weighing it"],"Chemical properties show up only when the identity of the substance changes."));
+  mc.push(MC(R,"Which of these properties can you observe with your senses alone?","Color",["Flammability","Ability to rust","Ability to react with acid"],"Color is a physical property. The others need a chemical change."));
+  sa.push(SA("Explain why a cork floats in water but a rock sinks.",[["density","dense","less","more","heavier","lighter"],["float","sink","water"]],"A cork has a lower density than water, so it floats. A rock has a higher density than water, so it sinks.",2));
+  sa.push(SA("Name one physical property and one chemical property of paper.",[["color","white","shape","texture","size","thin","smooth","flexible","fold","tear"],["burn","flammab","rot","react","catch fire"]],"Physical: color, shape or texture. Chemical: it can burn (flammability).",2));
+  sa.push(SA("Why are cooking pots often made of metal?",[["heat","hot","warm"],["conduct","transfer","pass","spread","quickly","through","metal"]],"Metals have heat conductivity, so the heat from the stove passes quickly through the pot to the food.",2));
+  sa.push(SA("Two blocks are the same size. Block A has more mass. Which block has the greater density, and which is more likely to sink?",[["a"],["more","greater","higher","sink"]],"Block A has the greater density because it has more matter in the same volume. It is more likely to sink.",2));
+  sa.push(SA("Is flammability a physical or a chemical property? Explain.",[["chemical"],["burn","new","change","identity","react"]],"Flammability is a chemical property. You can only observe it when a substance burns and changes into new substances.",2));
+  sa.push(SA("Why is it useful to know the properties of a material before building something?",[["use","useful","good","best","job","purpose","right","choose","pick","decide"],["strong","property","properties","hard","conduct","bend","heavy","float","sink","material"]],"Properties tell us what a material may be useful for, such as strong steel for bridges or copper for wires.",1));
+  sa.push(SA("A metal wire is used in a lamp cord. Which property of metals makes this possible?",[["electric","conduct","current","flow","electron"]],"Electric conductivity. Electricity flows easily through metal."));
+  sa.push(SA("What does density tell us, and what is the density rule for floating?",[["how much","amount","matter","mass","packed"],["less","lower","float"]],"Density is how much matter there is in a given volume. Objects with a density less than the liquid float.",2));
+  return{mc:mc,sa:sa}}
+
+/* ---- states ---- */
+var SEX=[["a rock","solid"],["milk","liquid"],["steam","gas"],["helium in a balloon","gas"],["orange juice","liquid"],["an ice cube","solid"],["oxygen in the air","gas"],["honey","liquid"],["a pencil","solid"],["cooking oil","liquid"],["a wooden desk","solid"],["the air inside a bubble","gas"],["a coin","solid"],["rain water","liquid"]];
+function xStates(R){var mc=[],sa=[],S3=["solid","liquid","gas"];
+  R.sample(SEX,6).forEach(function(s){mc.push(MC(R,"Is <b>"+s[0]+"</b> a solid, a liquid or a gas?",s[1],S3.filter(function(x){return x!==s[1]}),"It has "+STATEDEF[s[1]]+", so it is a "+s[1]+".",{key:"sex"+s[0]}))});
+  mc.push(MC(R,"Which state of matter can be squeezed into a much smaller space?","Gas",["Solid","Liquid","They all can equally"],"The particles of a gas are far apart, so they can be pushed closer together."));
+  mc.push(MC(R,"Which state of matter keeps its shape when you move it from a tall glass to a short bowl?","Solid",["Liquid","Gas","None of them"],"A solid has a definite shape."));
+  mc.push(MC(R,"Water is poured from a bottle into a bowl. What changes?","Its shape changes but its volume stays the same",["Its volume changes but its shape stays the same","Both change","Nothing changes"],"A liquid has an indefinite shape and a definite volume."));
+  mc.push(MC(R,"When a liquid is heated, its particles ______.","gain energy and move faster",["lose energy and stop moving","become smaller","disappear"],"Higher temperature means higher energy."));
+  mc.push(MC(R,"When a gas is cooled, its energy ______ and its density ______.","goes down; goes up",["goes up; goes down","goes up; goes up","goes down; goes down"],"Lower temperature means lower energy and, as it moves toward a liquid, higher density."));
+  mc.push(MC(R,"Which has the <b>highest density</b>: ice, liquid water or steam?","Ice",["Liquid water","Steam","They are all equal"],"Moving from solid to gas, density gets lower. Of these three, steam is the lowest."));
+  mc.push(MC(R,"Which has the <b>lowest density</b>: ice, liquid water or steam?","Steam",["Ice","Liquid water","They are all equal"],"Steam is a gas, and gas has the lowest density."));
+  mc.push(MC(R,"The particles of a <b>liquid</b> are ______.","close together but able to slide past each other",["packed in fixed positions","far apart and spread out","not moving at all"],"Liquid particles are close but can move around."));
+  mc.push(MC(R,"The particles of a <b>solid</b> ______.","stay in fixed positions and only vibrate",["fly around freely","are very far apart","fill the whole container"],"Solid particles are packed tightly and stay in place."));
+  mc.push(MC(R,"The particles of a <b>gas</b> ______.","are far apart and move freely",["are packed in fixed positions","never move","are all in a pattern"],"Gas particles have the most energy and are far apart."));
+  mc.push(MC(R,"Which of these is a good example of a gas taking the shape and volume of its container?","Air filling a basketball",["Water in a cup","A rock in a box","A wooden block on a shelf"],"A gas spreads out to fill the whole container."));
+  mc.push(MC(R,"Which picture shows particles with the <b>most energy</b>?",particles(R,"gas"),[particles(R,"solid"),particles(R,"liquid")],"Gas particles have the highest energy.",{key:"picmostE",pic:true}));
+  mc.push(MC(R,"Which picture shows particles with the <b>least energy</b>?",particles(R,"solid"),[particles(R,"gas"),particles(R,"liquid")],"Solid particles have the lowest energy.",{key:"picleastE",pic:true}));
+  ["solid","liquid","gas"].forEach(function(s){mc.push(MC(R,"The picture shows the particles of a ______."+"<div class=\"pair\" style=\"display:inline-block\">"+particles(R,s)+"</div>",s,["solid","liquid","gas"].filter(function(x){return x!==s}),{solid:"The particles are packed tightly in a pattern.",liquid:"The particles are close but not in a pattern.",gas:"The particles are far apart."}[s],{key:"picname"+s,pic:true}))});
+  sa.push(SA("Give one example of a solid, a liquid and a gas.",[["rock","ice","wood","desk","pencil","coin","book","metal","sand","chair"],["water","milk","juice","oil","honey","soda"],["air","steam","helium","oxygen","vapor","carbon dioxide","gas"]],"Solid: a rock. Liquid: water. Gas: air (or steam)."));
+  sa.push(SA("Why can you pour a liquid but not a solid?",[["shape","take the shape","container","indefinite","flow","move","slide","not fixed"]],"A liquid has an indefinite shape and its particles can slide past each other, so it flows. A solid has a definite shape."));
+  sa.push(SA("What happens to the particles of a solid when it is heated until it melts?",[["energy","faster","move","vibrat","loose","free","slide","apart","spread"]],"The particles gain energy and move faster until they can slide past each other. The solid becomes a liquid."));
+  sa.push(SA("Why is steam less dense than liquid water?",[["apart","spread","space","farther","far","more room","further"],["particle","gas","matter","density","dense"]],"In steam (a gas), the particles are far apart, so there is less matter in the same volume.",1));
+  sa.push(SA("Compare the volume of a liquid and the volume of a gas.",[["liquid"],["gas"],["definite","same","fixed"],["indefinite","container","fill","spread","change"]],"A liquid has a definite volume. A gas has an indefinite volume and takes the volume of its container.",3));
+  sa.push(SA("What happens to temperature, density and energy as matter changes from a liquid to a gas?",[["temperature","hotter","higher temperature","warmer","heat"],["density","lower","less dense"],["energy","higher","more energy","increase","gain"]],"The temperature gets higher, the density gets lower and the energy gets higher.",2));
+  sa.push(SA("Why does a balloon full of helium look the same shape as the balloon?",[["gas","fill","container","spread","indefinite","takes the shape","expand"]],"Helium is a gas, so it takes the shape and volume of its container and fills the whole balloon."));
+  return{mc:mc,sa:sa}}
+
+/* ---- physical and chemical changes ---- */
+var CHEM2=[["An apple turning brown after it is cut","The apple reacts with air and makes a new brown substance."],["Bread dough baking into a loaf","Heat causes a chemical reaction that makes new substances."],["An antacid tablet fizzing in water","It reacts and makes a new gas."],["A copper roof turning green","The copper reacts with air and water to make a new green substance."],["A leaf making food by photosynthesis","The leaf makes new substances (sugar and oxygen)."],["Gasoline burning in a car engine","Burning makes new substances."],["Food growing mold and spoiling","New substances form as the food rots."],["A firecracker exploding","The chemicals react and make new substances, heat, light and sound."]];
+var PHYS2=[["Stretching a rubber band","The rubber band changes shape, but it is still rubber."],["Sharpening a pencil","The wood is only cut into shavings."],["Cutting paper with scissors","The paper is still paper."],["Pouring water into a glass","Only the shape of the water changes."],["Melting chocolate","The chocolate changes state, and it can harden again."],["A puddle evaporating","The water is still water, just a gas."],["Making ice cubes","Liquid water becomes solid water, but it is still water."],["Grinding pepper","The pepper is only broken into smaller pieces."],["Mixing sand and water","The two substances are only mixed. Each is still the same substance."],["Bending a paper clip","The paper clip only changes shape."],["Blowing up a balloon","The balloon only changes shape and size."],["Stirring sugar into tea","The sugar dissolves but is still sugar."]];
+var SIGN=["Bubbles of a new gas form","Heat or light is given off","A new smell appears","A new solid forms in a liquid","The color changes in a way that cannot be reversed"];
+var NOSIGN=["The object changes shape","The object breaks into smaller pieces","The object changes size","A solid melts into a liquid","A liquid freezes into a solid"];
+function xChanges(R){var mc=[],sa=[];
+  R.sample(CHEM2,4).forEach(function(c){mc.push(MC(R,"Is <b>"+c[0].toLowerCase()+"</b> a physical change or a chemical change?","Chemical change",["Physical change"],c[1],{key:"c2"+c[0]}))});
+  R.sample(PHYS2,4).forEach(function(c){mc.push(MC(R,"Is <b>"+c[0].toLowerCase()+"</b> a physical change or a chemical change?","Physical change",["Chemical change"],c[1],{key:"p2"+c[0]}))});
+  mc.push(MC(R,"Which observation is a clue of a <b>chemical change</b>?",R.pick(SIGN),R.sample(NOSIGN,3),"New substances form in a chemical change.",{key:"sign"+R.int(0,99)}));
+  mc.push(MC(R,"Which observation is <b>not</b> a sign of a chemical change?",R.pick(NOSIGN),R.sample(SIGN,3),"Changes in shape, size or state are physical changes.",{key:"nosign"+R.int(0,99)}));
+  mc.push(MC(R,"A student mixes sand and iron filings, then separates them with a magnet. This is a ______ change.","physical",["chemical","nuclear","electrical"],"The sand and iron stay the same substances, so it is a physical change."));
+  mc.push(MC(R,"Which change can be <b>easily undone</b>?","Freezing water to make ice",["Baking a cake","Burning a log","Rotting a banana"],"A physical change can usually be undone. You can melt the ice."));
+  mc.push(MC(R,"Which change <b>cannot</b> be undone physically?","Burning a match",["Folding paper","Melting ice","Breaking glass"],"Burning makes new substances, so it cannot be undone physically."));
+  mc.push(MC(R,"When iron rusts, what kind of change is it and why?","Chemical, because a new substance (rust) forms",["Physical, because the iron changes color","Chemical, because the iron gets smaller","Physical, because it is a solid"],"The iron reacts with oxygen and forms rust, a new substance."));
+  mc.push(MC(R,"Dissolving sugar in water is a physical change because ______.","the sugar is still sugar and can be recovered",["a new gas forms","the sugar is destroyed","heat is given off"],"No new substance forms."));
+  mc.push(MC(R,"Cooking an egg is a chemical change because ______.","the egg turns into something new that cannot be uncooked",["the egg changes shape","the egg gets hot","the egg gets bigger"],"A new substance forms, so it cannot be undone."));
+  mc.push(MC(R,"Which is a <b>physical change that is also a state change</b>?","Boiling water",["Baking a cake","Rusting iron","Burning wood"],"Water changes from liquid to gas, but it is still water."));
+  mc.push(MC(R,"Which is a physical change that is <b>not</b> a state change?","Cutting hair",["Melting ice","Boiling water","Freezing juice"],"Cutting hair only changes its size."));
+  sa.push(SA("How can you tell whether a change is physical or chemical?",[["new substance","new material","something new","different substance","new kind"],["physical","same","looks","undone","undo","shape","state"]],"If a new substance is made, it is a chemical change. If only the way it looks changes, such as shape or state, it is a physical change.",1));
+  sa.push(SA("Give an example of a chemical change and explain how you know.",[["rust","burn","cook","bak","rot","firework","electroplat","vinegar","tarnish","spoil","toast","fizz"],["new","creat","cannot","can't","undo","react","different","make"]],"Burning wood is a chemical change because it makes new substances (ash, smoke and gases) that cannot be changed back.",2));
+  sa.push(SA("Give an example of a physical change and explain how you know.",[["melt","freez","break","cut","fold","shred","mix","dissolv","boil","tear","chop","crush","bend","stretch"],["same","still","only","no new","not a new","undo","just","shape","state","look"]],"Melting ice is a physical change because the ice is still water, just in a different state.",2));
+  sa.push(SA("Name two signs that a chemical change might have happened.",[["gas","bubble","fizz"],["heat","light","warm","hot","fire"],["smell","odor"],["color","colour"],["solid","precipitate"],["new substance","new material"]],"Signs include new gas bubbles, heat or light, a new smell, a color change, or a new solid.",2));
+  var xc=R.pick(CHEM2),xp=R.pick(PHYS2);
+  sa.push(SA("Is <b>"+xc[0].toLowerCase()+"</b> a physical or a chemical change? Explain.",[["chemical"],["new","creat","cannot","can't","undo","react","different"]],"It is a chemical change. "+xc[1],2,{key:"sax"+xc[0]}));
+  sa.push(SA("Is <b>"+xp[0].toLowerCase()+"</b> a physical or a chemical change? Explain.",[["physical"],["same","still","only","no new","not a new","undo","just","shape","state","look"]],"It is a physical change. "+xp[1],2,{key:"saxp"+xp[0]}));
+  sa.push(SA("Name a physical change that is <b>not</b> a change in state.",[["cut","break","fold","shred","tear","chop","crush","bend","stretch","mix","dissolv","grind","sharpen","hair","glass","paper","wood"]],"Examples: cutting hair, folding paper, shredding paper, breaking glass or chopping wood."));
+  sa.push(SA("Why can the burning of a log not be reversed?",[["new","ash","smoke","gas","carbon","different","created"]],"Burning makes new substances such as ash, smoke and gases. A chemical change cannot be undone physically."));
+  return{mc:mc,sa:sa}}
+
+/* ---- state changes ---- */
+var SCEN2=[["Fog turns into drops of water on a window.","condensation"],["Wet footprints dry up on a hot sidewalk.","evaporation"],["A candle's wax turns liquid near the flame.","melting"],["Water in a pond turns to ice in winter.","freezing"],["Dry ice shrinks without leaving any liquid.","sublimation"],["White frost appears on a cold car window from water vapor.","deposition"],["Chocolate in your hand turns into a liquid.","melting"],["A cold soda can gets wet on the outside on a hot day.","condensation"],["Sweat dries from your skin.","evaporation"],["Liquid wax in a mold turns hard.","freezing"],["Ice cream on a warm day turns into a puddle.","melting"],["A pool of water slowly shrinks in the summer sun.","evaporation"],["Water vapor in cold air forms snowflakes directly.","deposition"],["Steam hits a cold lid and forms water drops.","condensation"]];
+var OPP={"condensation":"evaporation","evaporation":"condensation","melting":"freezing","freezing":"melting","sublimation":"deposition","deposition":"sublimation"};
+var ADD=["melting","evaporation","sublimation"],REM=["freezing","condensation","deposition"];
+function xStateChanges(R){var mc=[],sa=[],names=SC.map(function(s){return s[0]});
+  R.sample(SCEN2,6).forEach(function(s){mc.push(MC(R,s[0]+" This is an example of ______.",s[1],names.filter(function(x){return x!==s[1]}),"This is "+s[1]+".",{key:"sc2"+s[0].slice(0,14)}))});
+  R.sample(names,3).forEach(function(n){mc.push(MC(R,"Which state change is the <b>reverse</b> of <b>"+n+"</b>?",OPP[n],names.filter(function(x){return x!==OPP[n]&&x!==n}),Cap(OPP[n])+" is the opposite of "+n+".",{key:"opp"+n}))});
+  R.sample(SC,4).forEach(function(s){var add=ADD.indexOf(s[0])>=0;mc.push(MC(R,"When matter goes through <b>"+s[0]+"</b>, is heat energy added or taken away?",add?"Energy (heat) is added":"Energy (heat) is taken away",[add?"Energy (heat) is taken away":"Energy (heat) is added"],add?"Going toward a gas means higher energy, so energy is added.":"Going toward a solid means lower energy, so energy is taken away.",{key:"en"+s[0]}))});
+  SC.forEach(function(s){mc.push(MC(R,"What state does matter turn into after <b>"+s[0]+"</b>?",Cap(s[3]),["Solid","Liquid","Gas"].filter(function(x){return x.toLowerCase()!==s[3]}),Cap(s[0])+" changes "+s[1]+".",{key:"after"+s[0]}));
+    mc.push(MC(R,"What state does matter start in before <b>"+s[0]+"</b>?",Cap(s[2]),["Solid","Liquid","Gas"].filter(function(x){return x.toLowerCase()!==s[2]}),Cap(s[0])+" changes "+s[1]+".",{key:"before"+s[0]}))});
+  mc.push(MC(R,"In the diagram, which state change is shown by the arrow from GAS to LIQUID?","Condensation",["Evaporation","Deposition","Freezing"],"Gas to liquid is condensation."));
+  mc.push(MC(R,"In the diagram, which state change is shown by the arrow from LIQUID to GAS?","Evaporation",["Condensation","Melting","Sublimation"],"Liquid to gas is evaporation."));
+  mc.push(MC(R,"In the diagram, which state change is shown by the arrow from SOLID to LIQUID?","Melting",["Freezing","Sublimation","Deposition"],"Solid to liquid is melting."));
+  mc.push(MC(R,"Which two state changes skip the liquid state?","Sublimation and deposition",["Melting and freezing","Evaporation and condensation","Boiling and melting"],"They go straight between solid and gas."));
+  mc.push(MC(R,"Water vapor changes directly into frost on a cold window. Which state change is this?","Deposition",["Condensation","Freezing","Sublimation"],"Gas to solid is deposition."));
+  sa.push(SA("Explain what happens to a puddle of water on a hot, sunny day.",[["evaporat","dry","gas","vapor","disappear"],["heat","sun","energy","warm","hot"]],"The sun's heat gives the water energy, so the liquid water evaporates into water vapor (a gas).",1));
+  sa.push(SA("What happens to the energy of water when it freezes?",[["lose","taken away","less","lower","decrease","removed","goes down","cool","cold"]],"Energy is taken away from the water, so it changes from a liquid to a solid."));
+  sa.push(SA("Which state changes happen when heat is <b>added</b> to matter? Name two.",[["melt"],["evaporat","boil"],["sublim"]],"Melting, evaporation (boiling) and sublimation happen when energy is added.",2));
+  sa.push(SA("What is the name of the state change that makes frost on a window, and what are the starting and ending states?",[["deposition"],["gas","vapor"],["solid","frost","ice"]],"Deposition. A gas (water vapor) changes directly into a solid (frost).",2));
+  sa.push(SA("Describe what happens to the particles when ice melts.",[["energy","faster","move","loose","free","slide","apart","spread","vibrat","liquid"]],"The particles gain energy and move faster, so they slide past each other. The solid becomes a liquid."));
+  sa.push(SA("Compare melting and freezing.",[["melt"],["freez"],["solid","liquid"],["opposite","reverse","energy","added","taken","heat"]],"Melting changes a solid to a liquid. Freezing changes a liquid to a solid. They are opposites, with heat added in melting and taken away in freezing.",3));
+  var sc3=R.pick(SCEN2);
+  sa.push(SA(sc3[0]+" What state change is this, and what are the starting and ending states?",[[sc3[1]],["solid","liquid","gas","vapor","ice","water","steam"]],"This is "+sc3[1]+". It changes "+SC.filter(function(x){return x[0]===sc3[1]})[0][1]+".",2,{key:"sa3"+sc3[0].slice(0,14)}));
+  return{mc:mc,sa:sa}}
+
+/* ---- atoms, substances, electricity, energy ---- */
+var ELEM2=[["hydrogen","H"],["oxygen","O"],["carbon","C"],["nitrogen","N"],["potassium","K"],["sulfur","S"],["aluminum","Al"],["lithium","Li"],["gold","Au"],["silver","Ag"],["lead","Pb"],["calcium","Ca"],["sodium","Na"],["iron","Fe"],["helium","He"],["neon","Ne"],["zinc","Zn"],["copper","Cu"]];
+var SUBS2=[["a diamond (pure carbon)","element","It is made of only one type of atom, carbon."],["a copper wire","element","It is made of only one type of atom, copper."],["sugar (C₁₂H₂₂O₁₁)","compound","It is made of one type of molecule."],["baking soda","compound","It is made of one type of molecule."],["air","mixture","It is a mix of gases (nitrogen, oxygen and others) that are not bonded together."],["orange juice","mixture","It is a mixture of water, sugar and other things."],["helium in a balloon","element","It is made of only one type of atom, helium."],["an iron nail","element","It is made of only one type of atom, iron."],["soil","mixture","It is a mix of sand, clay and bits of plants."],["a pizza","mixture","It is different foods mixed together."],["hydrogen peroxide (H₂O₂)","compound","It is made of one type of molecule."],["a bowl of cereal and milk","mixture","It is two things mixed but not bonded."]];
+var COND2=[["a silver spoon","conductor"],["a copper pot","conductor"],["a metal paper clip","conductor"],["a wooden spoon","insulator"],["a sheet of paper","insulator"],["a rubber eraser","insulator"],["a foam cup","insulator"],["a plastic spoon","insulator"],["a steel key","conductor"],["a glass bottle","insulator"]];
+var EN2=[["A battery stores","chemical"],["A magnet pulling a paper clip uses","magnetic"],["An apple at the top of a tree has","gravitational"],["A speaker playing music gives off","sound"],["A hot stove gives off","thermal"],["The nucleus of an atom stores","nuclear"],["The flow of electrons in a wire is","electric"],["Sunlight is","light"]];
+var ENALL=["chemical","nuclear","magnetic","gravitational","thermal","light","sound","mechanical","electric"];
+var TRANS=[["a light bulb","electric energy","light and heat"],["a toaster","electric energy","heat"],["a speaker","electric energy","sound"],["a campfire","chemical energy","heat and light"],["a flashlight","chemical energy in the battery","electric energy and then light"],["a solar panel","light energy","electric energy"]];
+function xAtoms(R){var mc=[],sa=[];
+  R.sample(ELEM2,3).forEach(function(e){var sym=e[1],wr=[sym.toUpperCase(),sym.toLowerCase(),sym.length>1?sym[0].toLowerCase()+sym[1].toUpperCase():"o"+sym];
+    mc.push(MC(R,"Which is the correct symbol for <b>"+e[0]+"</b>?",sym,wr.filter(function(x){return x!==sym}).concat(["Xx"]),"A symbol has a capital first letter and a lower case second letter, if there is one.",{key:"xsym"+e[0]}))});
+  R.sample(ELEM2.filter(function(e){return e[1].length===2}),2).forEach(function(e){var sym=e[1],bad=sym.toUpperCase();
+    mc.push(MC(R,"Which symbol is written <b>incorrectly</b>?",bad,[sym,"He","Na","Ca","Mg"].filter(function(x){return x!==bad&&x!==sym}).slice(0,3).concat([sym]).slice(0,3),"The second letter must be lower case, so "+bad+" is wrong. It should be "+sym+".",{key:"badsym"+e[0]}))});
+  [["Which particle has a <b>positive</b> charge?","Proton",["Electron","Neutron"]],["Which particle has a <b>negative</b> charge?","Electron",["Proton","Neutron"]],["Which particle has <b>no charge</b>?","Neutron",["Proton","Electron"]],["Which particle is found <b>outside</b> the nucleus?","Electron",["Proton","Neutron"]]].forEach(function(p,i){mc.push(MC(R,p[0],p[1],p[2].concat(["Molecule"]),"Protons are positive, neutrons are neutral, and electrons are negative and outside the nucleus.",{key:"charge"+i}))});
+  mc.push(MC(R,"Which two particles have about the <b>same mass</b>?","Proton and neutron",["Proton and electron","Neutron and electron","Electron and molecule"],"A neutron has the same mass as a proton. Electrons are much smaller."));
+  var Z=R.pick([3,5,7,9,11,13,15,17,19]),N=R.pick([4,6,8,10,12,14,16]);
+  mc.push(MC(R,"An atom has an atomic number of "+Z+" and "+N+" neutrons. About what is its atomic mass?",String(Z+N),[String(Z),String(N),String(Z+N+Z),String(Z*N)],"Atomic mass is about the protons plus the neutrons: "+Z+" + "+N+" = "+(Z+N)+".",{key:"mass2"+Z+"-"+N}));
+  var M=R.pick([14,16,23,27,32,35,40]),Z2=R.pick([6,7,8,11,12,13,16,17,18,20].filter(function(v){return v<M}));
+  mc.push(MC(R,"An atom has an atomic mass of about "+M+" and "+Z2+" protons. About how many neutrons does it have?",String(M-Z2),[String(M),String(Z2),String(M+Z2),String(M-Z2+3)],M+" &minus; "+Z2+" = "+(M-Z2)+".",{key:"neut"+M+"-"+Z2}));
+  R.sample(SUBS2,4).forEach(function(s){mc.push(MC(R,"Is <b>"+s[0]+"</b> an element, a compound or a mixture?",s[1],["element","compound","mixture"].filter(function(x){return x!==s[1]}),s[2],{key:"sub2"+s[0]}))});
+  R.sample(COND2,3).forEach(function(c){mc.push(MC(R,"Is <b>"+c[0]+"</b> a conductor or an insulator of electricity?",c[1],["conductor","insulator"].filter(function(x){return x!==c[1]}),c[1]==="conductor"?"Metals let electricity flow.":"It does not let electricity flow through.",{key:"cond2"+c[0]}))});
+  R.sample(EN2,4).forEach(function(e){mc.push(MC(R,e[0]+" ______ energy.",e[1],ENALL,"This is "+e[1]+" energy.",{key:"en2"+e[0]}))});
+  R.sample(TRANS,3).forEach(function(t){mc.push(MC(R,"In "+t[0]+", "+t[1]+" is changed into ______.",t[2],TRANS.map(function(x){return x[2]}).concat(["sound","magnetic energy","nuclear energy","gravitational energy"]).filter(function(o){return["heat","light","sound","electric"].every(function(w){return !(t[2].indexOf(w)>=0&&o.indexOf(w)>=0)})}),"Energy cannot be created or destroyed. It changes form: "+t[1]+" to "+t[2]+".",{key:"tr"+t[0]}))});
+  mc.push(MC(R,"Which type of energy is stored in a battery?","Chemical energy",["Sound energy","Light energy","Thermal energy"],"A battery stores chemical energy, which is potential energy."));
+  mc.push(MC(R,"A switch turns a light off by ______.","opening the circuit so the loop is broken",["destroying the electrons","making the wire longer","closing the circuit"],"Electricity only flows through a closed loop."));
+  mc.push(MC(R,"Which circuit will light a bulb?","A battery, wire and bulb connected in a closed loop",["A battery and bulb with a gap in the wire","A bulb with no battery","A battery with a wire that is cut in half"],"The circuit must be a closed loop."));
+  mc.push(MC(R,"What makes the electric current in a wire?","The flow of electrons",["The flow of protons","The flow of neutrons","The flow of molecules"],"Electricity is the movement or flow of electrons."));
+  mc.push(MC(R,"Where in the periodic table can you find the <b>atomic mass</b> of an element?","At the bottom of the element's box",["At the top of the box","In the symbol","Nowhere"],"The atomic number is at the top and the atomic mass is at the bottom."));
+  sa.push(SA("Why does it matter whether you write <b>Co</b> or <b>CO</b>?",[["cobalt","element","metal"],["carbon monoxide","compound","carbon","oxygen","two","gas","different"]],"Co is the element cobalt. CO is carbon monoxide, a compound made of carbon and oxygen. Capital and lower case letters matter.",2));
+  sa.push(SA("What is the difference between atomic number and atomic mass?",[["proton","protons"],["neutron","neutrons","protons and neutrons","average"]],"The atomic number is the number of protons. The atomic mass is about the number of protons plus neutrons.",2));
+  sa.push(SA("Give two examples of conductors and one example of an insulator.",[["copper","metal","iron","silver","aluminum","steel","gold","wire","nail","foil"],["rubber","plastic","wood","glass","paper","cloth","foam","ceramic"]],"Conductors: copper wire, metal. Insulator: rubber or plastic.",2));
+  sa.push(SA("Name one type of potential energy and one type of kinetic energy.",[["chemical","nuclear","magnetic","gravitational"],["thermal","heat","light","sound","mechanical","electric"]],"Potential: chemical, nuclear, magnetic or gravitational. Kinetic: thermal, light, sound, mechanical or electric.",2));
+  sa.push(SA("Compare an element and a compound.",[["one type of atom","one kind of atom","same atom","only one"],["molecule","bonded","two or more","different atoms","combined","more than one"]],"An element is made of one type of atom. A compound is made of one type of molecule, which has different atoms bonded together.",2));
+  var tr=R.pick(TRANS);
+  sa.push(SA("Which law says that energy cannot be created or destroyed, only changed from one form to another?",[["conservation"],["energy"]],"The Law of Conservation of Energy.",2,{key:"salaw"}));
+  sa.push(SA("In "+tr[0]+", "+tr[1]+" is changed into other forms of energy. Does any energy disappear? Explain.",[["no","not"],["change","form","convert","transform","conserv","same","created","destroyed"]],"No. Energy cannot be created or destroyed. It only changes form, here into "+tr[2]+".",2,{key:"satr"+tr[0]}));
+  sa.push(SA("Explain how a magnet and electricity are connected.",[["magnet","magnetic"],["electric","current","electricity"]],"Magnets can generate electricity, and an electric current can create a magnetic field (an electromagnet).",2));
+  sa.push(SA("Where are the protons, neutrons and electrons in an atom?",[["nucleus","center","middle"],["outside","around","orbit","outer","circle"]],"Protons and neutrons are in the nucleus (the center). Electrons are outside the nucleus.",2));
+  sa.push(SA("What is the periodic table and what does it show?",[["element","atoms"],["all","table","known","every","organized","order","atomic number"]],"The periodic table is a table of all known elements, organized in order of atomic number."));
+  sa.push(SA("Why must an electric circuit be a closed loop?",[["flow","electron","electricity","current","go around","travel","path","through"],["closed","loop","gap","break","open","complete"]],"Electrons can only flow through a complete path. A gap in the loop stops the flow of electricity.",1));
+  return{mc:mc,sa:sa}}
+
+/* ---- merge extras into the topic pools ---- */
+var poolMatter0=poolMatter,poolProps0=poolProps,poolStates0=poolStates,poolChanges0=poolChanges,poolStateChanges0=poolStateChanges,poolAtoms0=poolAtoms;
+poolMatter=merge(poolMatter0,xMatter);poolProps=merge(poolProps0,xProps);poolStates=merge(poolStates0,xStates);
+poolChanges=merge(poolChanges0,xChanges);poolStateChanges=merge(poolStateChanges0,xStateChanges);poolAtoms=merge(poolAtoms0,xAtoms);
+
 var TOPICS=[
  {id:"matter",name:"Matter and Conservation of Matter",desc:"What matter is and why the mass of the reactants equals the mass of the products.",pool:poolMatter},
  {id:"props",name:"Properties of Matter",desc:"Physical and chemical properties, metals and density.",pool:poolProps},
@@ -289,30 +480,32 @@ var TOPICS=[
  {id:"statechg",name:"State Changes",desc:"Condensation, evaporation, melting, freezing, sublimation and deposition.",pool:poolStateChanges},
  {id:"atoms",name:"Atoms, Substances, Periodic Table, Electricity and Energy",desc:"Atom, molecule, element, compound, mixture, parts of an atom, circuits and types of energy.",pool:poolAtoms},
  {id:"mixed",name:"Mixed Review: All of Unit 1",desc:"Questions from every topic.",pool:null}];
-function build(t,R){
-  if(t.id==="mixed"){var all=TOPICS.filter(function(x){return x.pool}).map(function(x){return x.pool(R)}),mc=[],sa=[];
-    all.forEach(function(p){mc=mc.concat(R.sample(p.mc,2));sa=sa.concat(R.sample(p.sa,1))});
-    mc=R.sample(mc,12);sa=R.sample(sa,6);mc.forEach(function(q){q.part="Part A: Multiple choice"});sa.forEach(function(q){q.part="Part B: Short answer"});return mc.concat(sa)}
-  var p=t.pool(R),m=R.sample(p.mc,8),s=R.sample(p.sa,4);
-  m.forEach(function(q){q.part="Part A: Multiple choice"});s.forEach(function(q){q.part="Part B: Short answer"});return m.concat(s)}
+var FORCE=null;
+function seenMap(){return lsGet("sc_seen",{})}
+/* pick n from arr: least-recently-seen first, random among ties; FORCE (resume) returns exactly the saved questions */
+function pickN(R,arr,n,seen){var sh=R.shuffle(arr);
+  if(FORCE){return FORCE.map(function(p){return sh.filter(function(q){return q.plain===p})[0]}).filter(Boolean)}
+  return sh.map(function(q,i){return{q:q,i:i,c:seen[q.plain]||0}}).sort(function(x,y){return x.c-y.c||x.i-y.i}).slice(0,n).map(function(o){return o.q})}
+function build(t,R,seen){
+  var mc,sa;
+  if(t.id==="mixed"){mc=[];sa=[];var f=FORCE;
+    TOPICS.filter(function(x){return x.pool}).forEach(function(x){var p=x.pool(R);FORCE=null;mc=mc.concat(pickN(R,p.mc,3,seen));sa=sa.concat(pickN(R,p.sa,2,seen));FORCE=f});
+    mc=pickN(R,mc,12,seen);sa=pickN(R,sa,6,seen)}
+  else{var p=t.pool(R);mc=pickN(R,p.mc,8,seen);sa=pickN(R,p.sa,4,seen)}
+  mc.forEach(function(q){q.part="Part A: Multiple choice"});sa.forEach(function(q){q.part="Part B: Short answer"});return mc.concat(sa)}
 function topicById(id){return TOPICS.filter(function(t){return t.id===id})[0]}
-TOPICS.forEach(function(t){t.gen=function(R){return build(t,R)}});
+TOPICS.forEach(function(t){t.gen=function(R){return build(t,R,seenMap())}});
 
 /* ---------- seeds, history, state ---------- */
 var app=document.getElementById("app");
 var S={view:"home",topic:null,seed:0,Q:[],i:0,res:[],picks:[],U:null};
-var NCAND=20;
-function genSet(t,seed){var key=t.id+"_"+seed,pk=lsGet("sc_pick",{});
-  if(pk[key]!==undefined)return t.gen(RNG(seed*31+pk[key]));
-  var avoid={},h=lsGet("sc_hist",{})[t.id]||[];h.forEach(function(p){avoid[p]=1});
-  var best=0,bs=1e9,bq=null;
-  for(var k=0;k<NCAND;k++){var Q=t.gen(RNG(seed*31+k)),sc=0;Q.forEach(function(q){if(avoid[q.plain])sc++});
-    if(sc<bs){bs=sc;best=k;bq=Q;if(sc===0)break}}
-  var ks=Object.keys(pk);if(ks.length>80){ks.slice(0,ks.length-60).forEach(function(x){delete pk[x]})}
-  pk[key]=best;lsSet("sc_pick",pk);return bq}
-function rememberSet(t,Q){var h=lsGet("sc_hist",{}),a=h[t.id]||[];
-  Q.forEach(function(q){if(a.indexOf(q.plain)<0)a.push(q.plain)});
-  if(a.length>120)a=a.slice(a.length-120);h[t.id]=a;lsSet("sc_hist",h)}
+
+function genSet(t,seed,plains){FORCE=plains&&plains.length?plains:null;
+  try{return build(t,RNG(seed),seenMap())}finally{FORCE=null}}
+function rememberSet(t,Q){var h=seenMap();
+  Q.forEach(function(q){h[q.plain]=(h[q.plain]||0)+1});
+  var ks=Object.keys(h);if(ks.length>1500){ks.sort(function(a,b){return h[a]-h[b]}).slice(0,ks.length-1200).forEach(function(k){delete h[k]})}
+  lsSet("sc_seen",h)}
 function seedFor(id){var m=lsGet("sc_seeds",{});if(!m[id]){m[id]=Math.floor(Math.random()*1e9)+1;lsSet("sc_seeds",m)}return m[id]}
 function newSeed(id){var m=lsGet("sc_seeds",{});m[id]=Math.floor(Math.random()*1e9)+1;lsSet("sc_seeds",m);return m[id]}
 function newU(){return{choice:null,text:"",checked:false,ok:false,overridden:false}}
@@ -330,9 +523,9 @@ function home(){S.view="home";S.topic=null;
   app.querySelectorAll("[data-new]").forEach(function(b){b.onclick=function(){newSeed(b.dataset.new);home()}})}
 
 function mpeOpts(t){return{key:t.id,
-  getState:function(){if(S.view==="test"&&S.topic&&S.i<S.Q.length)return{label:"question "+(S.i+1)+" of "+S.Q.length,topic:t.id,seed:S.seed,i:S.i,res:S.res,picks:S.picks};return null},
+  getState:function(){if(S.view==="test"&&S.topic&&S.i<S.Q.length)return{label:"question "+(S.i+1)+" of "+S.Q.length,topic:t.id,seed:S.seed,i:S.i,res:S.res,picks:S.picks,plains:S.Q.map(function(q){return q.plain})};return null},
   resume:function(st){var tp=topicById(st.topic);if(!tp)return;S.topic=tp;S.seed=st.seed;
-    S.Q=genSet(tp,st.seed);S.i=st.i;S.res=st.res||[];S.picks=st.picks||[];S.view="test";S.U=newU();renderQ()},
+    S.Q=genSet(tp,st.seed,st.plains);S.i=st.i;S.res=st.res||[];S.picks=st.picks||[];S.view="test";S.U=newU();renderQ()},
   exit:function(){home()}}}
 function start(id,seed){var t=topicById(id);S.topic=t;S.seed=seed;MPE.begin(mpeOpts(t));
   S.Q=genSet(t,seed);rememberSet(t,S.Q);S.i=0;S.res=[];S.picks=[];S.view="test";S.U=newU();renderQ()}
@@ -365,7 +558,7 @@ function results(){S.view="results";var n=S.Q.length,sc=S.res.reduce(function(a,
   document.getElementById("again").onclick=function(){start(S.topic.id,S.seed)};
   document.getElementById("hm").onclick=home}
 
-window.__sci={TOPICS:TOPICS,RNG:RNG,genSet:genSet,gradeSA:gradeSA,state:function(){return S},topicById:topicById};
+window.__sci={rememberSet:rememberSet,TOPICS:TOPICS,RNG:RNG,genSet:genSet,gradeSA:gradeSA,state:function(){return S},topicById:topicById};
 home();
 })();
 </script>
