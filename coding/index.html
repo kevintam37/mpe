@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coding Quest</title>
+<style>
+:root{--bg:#FBF7EC;--ink:#26304A;--card:#fff;--line:#E4DCC9;--indigo:#2B3A67;--onind:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D;--onind:#1D2233}}
+:root[data-theme="dark"]{--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D;--onind:#1D2233}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:52px 12px 80px}h1{color:var(--indigo);margin:0 0 6px;font-size:26px}h2{color:var(--indigo);font-size:17px;margin:14px 0 6px}
+button{font:inherit;color:var(--ink);cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-weight:700}
+button:disabled{opacity:.4}.main{background:var(--indigo);color:var(--onind);border-color:var(--indigo)}
+.big{display:block;width:100%;text-align:left;margin:9px 0;padding:16px;font-size:19px}.big small{display:block;font-weight:400;opacity:.7;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.on{background:var(--indigo);color:var(--onind);border-color:var(--indigo)}
+#grid{display:grid;gap:3px;max-width:430px;margin:8px auto}.cell{aspect-ratio:1;border-radius:7px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:clamp(16px,5vw,28px);position:relative}
+.cell.wall{background:#6b7280}
+.bot{width:78%;height:78%;border-radius:30%;background:#2A9D8F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.prog{min-height:60px;border:3px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.blk{background:#FFD166;color:#26304A;border-color:#c99a20;min-width:46px}.blk.run{outline:4px solid #E76F51}
+.loop{display:flex;flex-wrap:wrap;gap:5px;align-items:center;border:3px solid #9b6bd6;border-radius:12px;padding:5px}.loop.sel{background:rgba(155,107,214,.2)}
+#msg{min-height:26px;font-weight:800;margin:6px 0}#sync{font-size:12px;opacity:.7}
+</style>
+<script src="../mpe-theme.js"></script>
+<script src="../mpe-track.js"></script>
+</head><body><div class="w" id="app"></div>
+<script>
+var SHEET='https://script.google.com/macros/s/AKfycbzYbphEL-as7_IXZVugZyFBBYPhNQ-kRBnNbNj1hDU8MJNu9kbFM_LsYn4L0C_1EmoR/exec';
+var KIDS={Haylen:0,Winston:1,Evelyn:1,Levin:2},DIFF=['Easy','Medium','Hard','Expert'];
+var WORLDS=['Sequence: reach the star','Planning: collect every gem','Repeat loops: long paths, few blocks'];
+var DV=[[0,-1],[1,0],[0,1],[-1,0]];
+var LABEL={F:'⬆ Forward',L:'↺ Turn left',R:'↻ Turn right',N:'⬆ Up',E:'➡ Right',S:'⬇ Down',W:'⬅ Left'};
+var app=document.getElementById('app'),kid=null,S=null,L=null,cur=-1,running=0,fails=0,hintN=0,cloud='';
+function $(i){return document.getElementById(i)}
+function esc(){return Array.from(arguments).join('')}
+function say(t){if(kid==='Haylen'&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}}
+
+/* ---------- levels: the same world, difficulty and number always give the same level on every device ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function make(w,d,n){
+ for(var tries=0;;tries++){
+  var r=rng(w*1000003+d*10007+n*101+tries*7+5),ri=function(a,b){return a+Math.floor(r()*(b-a+1))};
+  var size=Math.min(9,4+d+Math.floor((n-1)/4)+(w===2?1:0));
+  var x=ri(0,size-1),y=ri(0,size-1),dir=ri(0,3),start={x:x,y:y,dir:dir},seen={},path=[],moves=[],ok=true,sol=[];
+  seen[x+','+y]=1;
+  var step=function(m){if(m==='L'){dir=(dir+3)%4;return true}if(m==='R'){dir=(dir+1)%4;return true}
+   var nx=x+DV[dir][0],ny=y+DV[dir][1];if(nx<0||ny<0||nx>=size||ny>=size||seen[nx+','+ny])return false;x=nx;y=ny;seen[x+','+y]=1;path.push([x,y]);moves.push(dir);return true};
+  var arrows=function(a){return a.map(function(k){return {c:'NESW'[k]}})};
+  if(w<2){
+   var want=Math.min(size*size-3,3+d*2+Math.floor((n-1)/2)+(w?2:0)),acts=[];
+   for(var g=0;g<300&&path.length<want;g++){var m=['F','F','F','L','R'][ri(0,4)];
+    if(m!=='F'&&acts.length&&'LR'.indexOf(acts[acts.length-1])>=0)continue;if(step(m))acts.push(m)}
+   while(acts.length&&acts[acts.length-1]!=='F')acts.pop();
+   ok=path.length>=Math.min(want,3+d);
+   sol=d===0?arrows(moves):acts.map(function(c){return {c:c}});
+  }else{
+   var body,times=ri(3,Math.min(6,3+Math.floor((n-1)/3)+(d>1?1:0)));
+   if(d===0){var a=ri(0,3),b=(a+(r()<.5?1:3))%4;body=n<3?[a]:[a,b];
+    for(var t=0;t<times&&ok;t++)body.forEach(function(k){dir=k;if(ok)ok=step('F')});
+    sol=[{c:'P',n:times,body:arrows(body)}];
+   }else{
+    var turn=r()<.5?'L':'R',other=turn==='L'?'R':'L';
+    var shapes=[['F',turn,'F',other],['F','F',turn,'F',other],['F',turn,'F','F',other],['F','F',turn,'F','F',other]];
+    body=n<3?['F']:shapes[ri(0,Math.min(3,d-1+Math.floor((n-3)/3)))];
+    for(var t2=0;t2<times&&ok;t2++)body.forEach(function(m){if(ok)ok=step(m)});
+    sol=[{c:'P',n:times,body:body.map(function(c){return {c:c}})}];
+    if(d>1&&ok){var tail=r()<.5?'L':'R';if(step(tail)&&step('F')){sol.push({c:tail},{c:'F'});if(step('F'))sol.push({c:'F'})}else ok=false}
+   }
+  }
+  if(!ok||path.length<2){if(tries>3000)n=Math.max(1,n-1),tries=0;continue}
+  var goal=path[path.length-1],gems=[];
+  if(w>0){var ng=Math.min(path.length-1,w===1?2+Math.floor(d/2)+Math.floor(n/5):3);
+   for(var i=1;i<=ng;i++){var p=path[Math.floor(i*(path.length-1)/(ng+1))],k=p[0]+','+p[1];if(gems.indexOf(k)<0)gems.push(k)}}
+  var walls={},density=Math.min(.75,[.2,.35,.5,.62][d]+n*.01);
+  for(var cx=0;cx<size;cx++)for(var cy=0;cy<size;cy++)if(!seen[cx+','+cy]&&r()<density)walls[cx+','+cy]=1;
+  var count=blocks(sol),slack=[5,3,1,0][d];
+  return {size:size,start:start,goal:goal[0]+','+goal[1],gems:gems,walls:walls,sol:sol,best:count,limit:w===0?count+slack+3:count+slack,arrows:d===0,loop:w===2};
+ }
+}
+function blocks(p){return p.reduce(function(s,b){return s+1+(b.body?b.body.length:0)},0)}
+
+/* ---------- saving: this device first, then the family Google Sheet ---------- */
+function fresh(){return {v:1,diff:KIDS[kid],world:0,level:1,open:{},stars:{},prog:[],progKey:'',updated:0}}
+function lkey(){return 'mpe_cq_'+kid}
+function readLocal(){try{return JSON.parse(localStorage.getItem(lkey()))}catch(e){return null}}
+function writeLocal(){try{localStorage.setItem(lkey(),JSON.stringify(S))}catch(e){}}
+function merge(a,b){var n=a.updated>=b.updated?a:b,o=JSON.parse(JSON.stringify(n));
+ ['open','stars'].forEach(function(f){[a,b].forEach(function(s){for(var k in s[f])o[f][k]=Math.max(o[f][k]||0,s[f][k])})});return o}
+var syncing=0,again=0,timer=0;
+function note(t){cloud=t;if($('sync'))$('sync').textContent=t}
+function get(url){var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);return r.json()})}
+/* Loads the cloud copy, merges it, and uploads only if this device has something newer.
+   Nothing is uploaded unless the script answers cloud:true, so an old script never gets save data. */
+function sync(){
+ if(!kid)return Promise.resolve();if(syncing){again=1;return syncing}
+ var who=kid;note('☁️ Syncing…');
+ syncing=get(SHEET+'?action=load&game=codingquest&who='+who).then(function(j){
+  if(!j||!j.cloud){note('Saved on this device (cloud save is not set up yet)');return}
+  if(who!==kid)return;
+  var remote=j.data?JSON.parse(j.data):null;
+  if(remote){var before=S.progKey+S.updated,m=merge(S,remote);
+   var extra=JSON.stringify([m.open,m.stars])!==JSON.stringify([remote.open,remote.stars]);
+   if(extra&&remote.updated>=S.updated)m.updated=remote.updated+1;S=m;writeLocal();
+   if(S.updated<=remote.updated){note('☁️ Saved to the cloud');return}}
+  if(!S.updated){note('☁️ Cloud save ready');return}
+  return fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true,
+    body:JSON.stringify({type:'gamesave',game:'codingquest',child:who,updated:S.updated,data:JSON.stringify(S)})})
+   .then(function(){return get(SHEET+'?action=load&game=codingquest&who='+who)})
+   .then(function(k){note(k.data&&JSON.parse(k.data).updated>=S.updated?'☁️ Saved to the cloud':'Saved on this device, cloud will retry')})
+ }).catch(function(){note('Saved on this device (offline), cloud will retry')}).then(function(){syncing=0;if(again){again=0;later()}});
+ return syncing}
+function later(){clearTimeout(timer);timer=setTimeout(sync,2500)}
+function save(){S.updated=Math.max(Date.now(),S.updated+1);writeLocal();later()}
+window.addEventListener('online',function(){sync()});
+setInterval(function(){if(kid&&cloud.indexOf('retry')>=0)sync()},30000);
+
+/* ---------- screens ---------- */
+function home(){running++;kid=null;clearTimeout(timer);
+ app.innerHTML='<p><a href="../">← MPE home</a></p><h1>🤖 Coding Quest</h1><p>Who is coding?</p>'+Object.keys(KIDS).map(function(k){return '<button class="big" data-k="'+k+'">'+k+'</button>'}).join('');
+ app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){kid=b.dataset.k;S=readLocal()||fresh();app.innerHTML='<h1>Loading '+kid+'’s game…</h1>';
+  var done=0,go=function(){if(!done){done=1;menu()}};sync().then(go);setTimeout(go,5000)}})}
+function unlocked(w,d){return (S.open[w+'-'+d]||1)}
+function menu(){running++;
+ app.innerHTML='<h1>Hi, '+kid+'!</h1><div id="sync">'+cloud+'</div>'+(S.updated?'<button class="big main" id="cont">▶ Continue<small>World '+(S.world+1)+' · Level '+S.level+' · '+DIFF[S.diff]+'</small></button>':'')+
+ '<h2>Difficulty (change anytime)</h2><div class="row">'+DIFF.map(function(n,i){return '<button data-d="'+i+'" class="'+(i===S.diff?'on':'')+'">'+n+'</button>'}).join('')+'</div><h2>Pick a world</h2>'+
+ WORLDS.map(function(t,w){var s=0;for(var k in S.stars)if(k.indexOf(w+'-'+S.diff+'-')===0)s+=S.stars[k];return '<button class="big" data-w="'+w+'">World '+(w+1)+'<small>'+t+' · up to level '+unlocked(w,S.diff)+' · ⭐ '+s+'</small></button>'}).join('')+'<button id="who">Change child</button>';
+ if($('cont'))$('cont').onclick=function(){play(S.world,S.level)};
+ app.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){S.diff=+b.dataset.d;S.level=unlocked(S.world,S.diff);save();menu()}});
+ app.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){levels(+b.dataset.w)}});$('who').onclick=function(){sync();home()}}
+function levels(w){var m=unlocked(w,S.diff),h='';for(var i=1;i<=m;i++)h+='<button data-n="'+i+'">'+i+' '+'⭐'.repeat(S.stars[w+'-'+S.diff+'-'+i]||0)+'</button>';
+ app.innerHTML='<button id="back">← Menu</button><h1>World '+(w+1)+' · '+DIFF[S.diff]+'</h1><p>'+WORLDS[w]+'. Levels never run out.</p><div class="row">'+h+'</div>';
+ $('back').onclick=menu;app.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){play(w,+b.dataset.n)}})}
+var bot;
+function play(w,n){running++;var key=w+'-'+S.diff+'-'+n;L=make(w,S.diff,n);fails=0;hintN=0;cur=-1;
+ S.world=w;S.level=n;if(S.progKey!==key){S.progKey=key;S.prog=[]}save();
+ if(window.MPE)MPE.begin({fixed:kid});
+ var pal=(L.arrows?['N','E','S','W']:['F','L','R']).map(function(c){return '<button class="blk" data-add="'+c+'">'+LABEL[c]+'</button>'}).join('')+(L.loop?'<button data-add="P" style="border-color:#9b6bd6">🔁 Repeat</button>':'');
+ var goal=w===0?'Guide the robot to the star.':'Collect every gem, then reach the star.'+(L.loop?' Use Repeat.':'');
+ app.innerHTML='<div class="row"><button id="back">← Menu</button><b>World '+(w+1)+' · Level '+n+' · '+DIFF[S.diff]+'</b></div><div id="sync">'+cloud+'</div><p>'+goal+'</p><div id="grid"></div><div id="msg" aria-live="polite"></div><div class="row">'+pal+'</div><h2>My program <span id="cnt"></span></h2><div class="prog" id="prog"></div><div class="row"><button class="main" id="run">▶ Run</button><button id="undo">⌫ Undo</button><button id="clear">Clear</button><button id="hint">💡 Hint</button></div><div id="next"></div>';
+ $('back').onclick=function(){sync();menu()};$('run').onclick=run;
+ $('undo').onclick=function(){if(busy)return;var p=S.prog;if(cur>=0&&p[cur]&&p[cur].body.length)p[cur].body.pop();else{p.pop();cur=-1}save();drawProg()};
+ $('clear').onclick=function(){if(busy)return;S.prog=[];cur=-1;save();drawProg();reset()};
+ $('hint').onclick=hint;
+ app.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){add(b.dataset.add)}});
+ busy=0;reset();drawProg();say(goal)}
+function add(c){if(busy)return;if(blocks(S.prog)>=L.limit){msg('No blocks left. Remove one or use a loop.');return}
+ if(c==='P'){S.prog.push({c:'P',n:2,body:[]});cur=S.prog.length-1;msg('Add blocks inside the loop. Press Done when finished.')}
+ else{(cur>=0&&S.prog[cur]?S.prog[cur].body:S.prog).push({c:c});msg('')}save();drawProg();reset()}
+function msg(t){$('msg').textContent=t;if(t)say(t)}
+function drawProg(){var p=$('prog');p.innerHTML='';
+ var btn=function(parent,text,id,fn,cls){var b=document.createElement('button');b.textContent=text;b.className=cls||'blk';if(id)b.dataset.id=id;b.onclick=function(e){e.stopPropagation();if(!busy)fn()};parent.appendChild(b)};
+ S.prog.forEach(function(x,i){
+  if(x.c!=='P')return btn(p,LABEL[x.c],''+i,function(){S.prog.splice(i,1);cur=-1;save();drawProg();reset()});
+  var d=document.createElement('div');d.className='loop'+(cur===i?' sel':'');p.appendChild(d);
+  btn(d,'−',0,function(){x.n=Math.max(2,x.n-1);save();drawProg()},'x');var s=document.createElement('b');s.textContent='🔁 '+x.n+' times';d.appendChild(s);
+  btn(d,'+',0,function(){x.n=Math.min(9,x.n+1);save();drawProg()},'x');
+  x.body.forEach(function(y,j){btn(d,LABEL[y.c],i+'.'+j,function(){x.body.splice(j,1);save();drawProg();reset()})});
+  btn(d,cur===i?'✓ Done':'✎ Add here',0,function(){cur=cur===i?-1:i;drawProg()},'x');
+  btn(d,'✕',0,function(){S.prog.splice(i,1);cur=-1;save();drawProg();reset()},'x')});
+ if(!S.prog.length)p.textContent='Tap blocks to build your program. Tap a block here to remove it.';
+ $('cnt').textContent='('+blocks(S.prog)+' of '+L.limit+' blocks)'}
+function reset(){bot={x:L.start.x,y:L.start.y,dir:L.start.dir,got:{}};drawGrid()}
+function drawGrid(){var g=$('grid');g.style.gridTemplateColumns='repeat('+L.size+',1fr)';var h='';
+ for(var y=0;y<L.size;y++)for(var x=0;x<L.size;x++){var k=x+','+y,c='';
+  if(bot.x===x&&bot.y===y)c='<div class="bot">'+(L.arrows?'🙂':'▲▶▼◀'[bot.dir])+'</div>';else if(L.goal===k)c='⭐';else if(L.gems.indexOf(k)>=0&&!bot.got[k])c='💎';
+  h+='<div class="cell'+(L.walls[k]?' wall':'')+'">'+c+'</div>'}g.innerHTML=h}
+function flat(p){var o=[];p.forEach(function(x,i){if(x.c==='P'){for(var t=0;t<x.n;t++)x.body.forEach(function(y,j){o.push([y.c,i+'.'+j])})}else o.push([x.c,''+i])});return o}
+var busy=0,DELAY=380;
+function run(){if(busy)return;var s=flat(S.prog);if(!s.length){msg('Add some blocks first.');return}
+ reset();busy=1;$('next').innerHTML='';msg('');var me=++running,i=0;
+ (function tick(){if(me!==running)return;
+  app.querySelectorAll('.blk.run').forEach(function(b){b.classList.remove('run')});
+  if(i>=s.length)return finish(false,bot.x+','+bot.y===L.goal?'Almost! Collect every gem.':'Not at the star yet. Change your program and try again.');
+  var c=s[i][0],el=app.querySelector('[data-id="'+s[i][1]+'"]');if(el)el.classList.add('run');i++;
+  if(c==='L')bot.dir=(bot.dir+3)%4;else if(c==='R')bot.dir=(bot.dir+1)%4;else{
+   if(c!=='F')bot.dir='NESW'.indexOf(c);var nx=bot.x+DV[bot.dir][0],ny=bot.y+DV[bot.dir][1];
+   if(nx<0||ny<0||nx>=L.size||ny>=L.size||L.walls[nx+','+ny]){drawGrid();return finish(false,'Bonk! The robot hit a wall. Which block needs fixing?')}
+   bot.x=nx;bot.y=ny;if(L.gems.indexOf(nx+','+ny)>=0)bot.got[nx+','+ny]=1}
+  drawGrid();
+  if(bot.x+','+bot.y===L.goal&&L.gems.every(function(k){return bot.got[k]}))return finish(true);
+  setTimeout(tick,DELAY)})()}
+function finish(won,why){busy=0;
+ if(!won){fails++;msg(why+(fails>=3?' Try the Hint button.':''));return}
+ var used=blocks(S.prog),stars=used<=L.best&&!hintN?3:used<=L.best+2?2:1,key=S.progKey,w=S.world,n=S.level,d=S.diff,first=!S.stars[key];
+ S.stars[key]=Math.max(S.stars[key]||0,stars);S.open[w+'-'+d]=Math.max(unlocked(w,d),n+1);S.level=n+1;S.progKey=w+'-'+d+'-'+(n+1);S.prog=[];
+ var shown=$('prog').innerHTML;save();S.prog=[];writeLocal();
+ if(window.MPE&&first)MPE.finish({child:kid,test:'Coding Quest',section:'World '+(w+1)+' · Level '+n+' · '+DIFF[d],score:stars,total:3});
+ msg('🎉 You did it! '+'⭐'.repeat(stars));busy=1;sync();
+ $('next').innerHTML='<button class="main" id="go">Next level →</button>';$('go').onclick=function(){play(w,n+1)}}
+function hint(){if(busy)return;if(fails<1){msg('Try running your program once first.');return}
+ var words=[];L.sol.forEach(function(x){if(x.c==='P')words.push('Repeat '+x.n+' times: '+x.body.map(function(y){return LABEL[y.c]}).join(', '));else words.push(LABEL[x.c])});
+ hintN=Math.min(words.length,hintN+(L.loop?1:2));msg('One way starts: '+words.slice(0,hintN).join(' → '))}
+home();
+</script></body></html>
