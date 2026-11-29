@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Skills: Meet Windows 11</title>
+<style>
+:root{--bg:#FBF7EC;--ink:#26304A;--card:#fff;--line:#E4DCC9;--indigo:#2B3A67;--onind:#fff;--teal:#2A9D8F;--coral:#E76F51}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D;--onind:#1D2233}}
+:root[data-theme="dark"]{--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D;--onind:#1D2233}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:52px 14px 80px}h1{color:var(--indigo);font-size:26px;margin:0 0 4px}h2{color:var(--indigo);font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--indigo)}
+.btn{display:inline-block;margin:6px 6px 0 0;padding:13px 18px;border-radius:12px;border:2px solid var(--indigo);background:var(--indigo);color:var(--onind);font-weight:800}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.big{display:block;width:100%;text-align:left;margin:10px 0;padding:18px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:19px}
+.big small{display:block;font-weight:400;opacity:.65;font-size:13px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;font-size:18px;line-height:1.5}
+.ic{font-size:48px}.tip{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:15px}
+.pc{position:relative;height:430px;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#9fd3f5,#4a78c2);color:#1d2433;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.dicon{position:absolute;left:12px;top:12px;width:90px;border:2px solid transparent;border-radius:8px;background:none;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000}
+.dicon span{display:block;font-size:38px}.dicon.sel{background:rgba(255,255,255,.25);border-color:#fff}
+.bar{position:absolute;left:0;right:0;bottom:0;height:52px;background:#eef2f8;display:flex;justify-content:center;align-items:center;gap:8px}
+.tb{border:0;background:#fff;color:#1d2433;border-radius:8px;padding:9px 14px;font-weight:800}
+.menu{position:absolute;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:10px;z-index:5}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:#1d2433;padding:11px 14px;border-radius:8px}.menu button:hover{background:#e6eefb}
+.start{left:50%;transform:translateX(-50%);bottom:60px;width:270px}
+.win{position:absolute;left:12%;top:60px;width:76%;height:240px;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.35);overflow:hidden}
+.win.max{left:0;top:0;width:100%;height:378px;border-radius:0}
+.tt{display:flex;justify-content:space-between;align-items:center;background:#eef2f8;padding-left:12px;font-weight:700}
+.tt button{border:0;background:none;color:#1d2433;width:46px;height:40px;font-size:17px}.tt button:hover{background:#dbe3ef}.tt .x:hover{background:#d93636;color:#fff}
+.off{position:absolute;inset:0;background:#05070d;color:#fff;display:flex;align-items:center;justify-content:center;z-index:9;font-size:20px}
+.task{background:var(--card);border:3px solid var(--indigo);border-radius:14px;padding:12px;margin:10px 0;font-weight:800;font-size:18px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:17px}
+.opt.ok{border-color:var(--teal);background:rgba(42,157,143,.2)}.opt.no{border-color:var(--coral);background:rgba(231,111,81,.2)}
+label.m{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;font-size:17px}
+label.m input{width:24px;height:24px;flex:none}
+</style>
+<script src="../mpe-theme.js"></script>
+<script src="../mpe-track.js"></script>
+</head><body><div class="w" id="app"></div>
+<script>
+var app=document.getElementById('app'),kid=null,lv=1;
+var KIDS={Haylen:[1,'Starter: big steps with read-aloud'],Winston:[2,'Explorer'],Evelyn:[2,'Explorer'],Levin:[3,'Challenge: includes keyboard shortcuts']};
+function h(s){app.innerHTML=s;window.scrollTo(0,0)}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}
+function $(i){return document.getElementById(i)}
+function on(i,f){$(i).onclick=f}
+function nav(){return '<button class="btn alt" id="menuBtn">← Lesson menu</button>'}
+function wireNav(){on('menuBtn',menu)}
+function home(){if(window.speechSynthesis)speechSynthesis.cancel();
+ h('<p><a href="../">← MPE home</a></p><h1>Computer Skills</h1><p>Lesson 1: Meet Windows 11. Who is learning?</p>'+Object.keys(KIDS).map(function(k){return '<button class="big" data-k="'+k+'">'+k+'<small>'+KIDS[k][1]+'</small></button>'}).join(''));
+ app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){kid=b.dataset.k;lv=KIDS[kid][0];menu()}})}
+function menu(){if(window.speechSynthesis)speechSynthesis.cancel();
+ h('<h1>Hi, '+kid+'!</h1><p>Do these in order.</p><button class="big" id="a">1. Learn<small>Picture cards</small></button><button class="big" id="b">2. Practice<small>A pretend Windows desktop</small></button><button class="big" id="c">3. Quiz<small>Show what you know</small></button><button class="big" id="d">4. Real mission<small>On a real Windows 11 computer, with a grown-up</small></button><button class="btn alt" id="e">Change child</button>');
+ on('a',function(){learn(0)});on('b',practice);on('c',quiz);on('d',mission);on('e',home)}
+var CARDS=[
+['🖥️','Windows is the manager','Windows is the operating system. It runs your apps, saves your files and works the screen and keyboard.','Your Chromebook has its own manager called ChromeOS.',1],
+['🔘','Start button','The Start button is on the taskbar at the bottom. Click it to find apps. The Windows key on the keyboard opens it too.','On a Chromebook you use the Launcher.',1],
+['🖱️','Click, double-click, right-click','Click picks something. Double-click opens a desktop icon. Right-click shows a list of choices.','On a Chromebook touchpad, tap with two fingers to right-click.',1],
+['📏','Taskbar','The taskbar shows the apps that are open. Click an app there to bring it back.','The Chromebook shelf does the same job.',1],
+['🪟','Window buttons','At the top right of a window: the line hides it (minimize), the square makes it big (maximize), and the X closes it.','Chromebook windows have these three buttons too.',1],
+['⏻','Turning it off safely','Click Start, then Power, then Shut down. Sleep is a short rest. Restart turns it off and on again.','Save your work before you shut down.',1],
+['⌨️','Shortcuts','Windows key + D shows the desktop. Windows key + L locks the computer. Alt + Tab switches between open apps.','Locking protects your work when you walk away.',3]];
+function learn(i){var c=CARDS.filter(function(x){return x[4]<=lv}),x=c[i];
+ h(nav()+'<h2>Card '+(i+1)+' of '+c.length+'</h2><div class="card"><div class="ic">'+x[0]+'</div><b>'+x[1]+'</b><p>'+x[2]+'</p><div class="tip">💡 '+x[3]+'</div></div><button class="btn alt" id="r">🔊 Read to me</button>'+(i?'<button class="btn alt" id="p">Back</button>':'')+'<button class="btn" id="n">'+(i<c.length-1?'Next':'Start practice')+'</button>');
+ wireNav();var t=x[1]+'. '+x[2]+' '+x[3];on('r',function(){say(t)});if(i)on('p',function(){learn(i-1)});on('n',function(){i<c.length-1?learn(i+1):practice()});if(lv===1)say(t)}
+function practice(){
+ var T=[['open-start','Click the Start button.'],['open-notes','In the Start menu, click Notepad.'],['min','Hide the window with the minimize button (the line).'],['restore','Bring Notepad back from the taskbar.']];
+ if(lv>1)T.push(['max','Make the window big with the square button.']);
+ T.push(['close','Close the window with the X.'],['dbl','Double-click the My Pictures folder.'],['close','Close the window with the X.']);
+ if(lv>1)T.push(['right','Right-click an empty spot on the blue desktop.'],['refresh','Choose Refresh from the list.']);
+ T.push(['open-start','Time to finish. Click the Start button.'],['power','Click Power.'],['shut','Click Shut down.']);
+ var n=0;
+ h(nav()+'<div class="task" id="task" aria-live="polite"></div><button class="btn alt" id="r">🔊 Read it</button><div class="pc" id="pc"><button class="dicon" id="folder"><span>📁</span>My Pictures</button><div class="bar" id="bar"><button class="tb" id="startBtn">▦ Start</button></div></div><p>Use a mouse or touchpad.</p>');
+ wireNav();var pc=$('pc');
+ function show(){$('task').textContent=n<T.length?'Step '+(n+1)+' of '+T.length+': '+T[n][1]:'🎉 You did every step!';if(lv===1)say($('task').textContent)}
+ function did(a){if(n<T.length&&T[n][0]===a){n++;show();if(n===T.length){var b=document.createElement('button');b.className='btn';b.textContent='Take the quiz';b.onclick=quiz;app.appendChild(b)}return true}return false}
+ function want(a){return n<T.length&&T[n][0]===a}
+ function closeMenus(){pc.querySelectorAll('.menu').forEach(function(m){m.remove()})}
+ function menuBox(cls,items){closeMenus();var m=document.createElement('div');m.className='menu '+cls;items.forEach(function(it){var b=document.createElement('button');b.textContent=it[0];b.onclick=function(e){e.stopPropagation();it[1]()};m.appendChild(b)});pc.appendChild(m);return m}
+ function openWin(name,body){if($('win'))return;var w=document.createElement('div');w.className='win';w.id='win';
+  w.innerHTML='<div class="tt"><span>'+name+'</span><span><button aria-label="Minimize" id="mn">─</button><button aria-label="Maximize" id="mx">□</button><button class="x" aria-label="Close" id="cl">✕</button></span></div><div style="padding:14px">'+body+'</div>';
+  pc.appendChild(w);var t=document.createElement('button');t.className='tb';t.id='app1';t.textContent=name;$('bar').appendChild(t);
+  /* window buttons only work when the step asks for them, so a child cannot get stuck */
+  $('mn').onclick=function(){if(did('min'))w.style.display='none'};
+  $('mx').onclick=function(){w.classList.toggle('max');did('max')};
+  $('cl').onclick=function(){if(did('close')){w.remove();t.remove()}};
+  t.onclick=function(){w.style.display='';did('restore')}}
+ $('startBtn').onclick=function(e){e.stopPropagation();if(pc.querySelector('.start')){if(!want('power')&&!want('shut'))closeMenus();return}
+  menuBox('start',[['📝 Notepad',function(){if(want('open-notes')){closeMenus();openWin('Notepad','Hello, '+kid+'!');did('open-notes')}}],['⏻ Power',function(){if(did('power'))menuBox('start',[['🌙 Sleep',function(){}],['⏻ Shut down',function(){if(want('shut')){closeMenus();var o=document.createElement('div');o.className='off';o.textContent='Computer is off. Great job!';pc.appendChild(o);did('shut')}}],['🔄 Restart',function(){}]])}]]);did('open-start')};
+ $('folder').onclick=function(e){e.stopPropagation();this.classList.add('sel')};
+ $('folder').ondblclick=function(){if(want('dbl')){openWin('My Pictures','🌄 🐶 🎂');did('dbl')}};
+ pc.oncontextmenu=function(e){e.preventDefault();if(e.target!==pc||!(want('right')||want('refresh')))return;var r=pc.getBoundingClientRect(),m=menuBox('',[['👁️ View',function(){}],['🔄 Refresh',function(){if(want('refresh')){closeMenus();did('refresh')}}]]);m.style.left=Math.min(e.clientX-r.left,r.width-160)+'px';m.style.top=Math.min(e.clientY-r.top,260)+'px';did('right')};
+ pc.onclick=function(e){if(e.target===pc){$('folder').classList.remove('sel');if(!want('power')&&!want('shut')&&!want('open-notes'))closeMenus()}};
+ show()}
+/* question, answers (first is correct), lowest level */
+var Q=[
+['Which button do you click to find apps?',['Start','X','Shut down'],1],
+['Which button closes a window?',['X','The line','The square'],1],
+['How do you open a folder on the desktop?',['Double-click it','Drag it away','Press Shut down'],1],
+['Where do you see the apps that are open?',['Taskbar','Power button','Mouse'],1],
+['How do you turn the computer off safely?',['Start, Power, Shut down','Pull out the plug','Close your eyes'],1],
+['What does the minimize button (the line) do?',['Hides the window','Deletes the app','Turns off the computer'],2],
+['What does right-click do?',['Shows a list of choices','Shuts down','Types a letter'],2],
+['What is Windows?',['An operating system','A website','A keyboard'],2],
+['What does the maximize button (the square) do?',['Makes the window big','Closes the window','Saves a file'],2],
+['What does Restart do?',['Turns off and on again','Deletes your files','Locks the screen'],2],
+['Which keys lock the computer?',['Windows key + L','Windows key + D','Alt + Tab'],3],
+['Which keys show the desktop?',['Windows key + D','Windows key + L','Alt + Tab'],3],
+['Which keys switch between open apps?',['Alt + Tab','Windows key + L','Shift + Enter'],3]];
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function quiz(){
+ var pool=Q.filter(function(q){return q[2]<=lv}),list=lv===3?mix(mix(pool.filter(function(q){return q[2]===3})).concat(mix(pool.filter(function(q){return q[2]<3})).slice(0,7))):mix(pool).slice(0,lv===1?5:8),i=0,score=0,miss=[];
+ if(window.MPE)MPE.begin({fixed:kid});
+ function ask(){var q=list[i],o=mix(q[1]),done=false;
+  h(nav()+'<h2>Question '+(i+1)+' of '+list.length+'</h2><div class="card">'+q[0]+'</div><button class="btn alt" id="r">🔊 Read to me</button><div id="os"></div><div id="after"></div>');
+  wireNav();var read=q[0]+' '+o.join('. ');on('r',function(){say(read)});if(lv===1)say(read);
+  o.forEach(function(a){var b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=function(){if(done)return;done=true;var ok=a===q[1][0];if(ok)score++;else miss.push(q);
+   $('os').childNodes.forEach(function(x){if(x.textContent===q[1][0])x.classList.add('ok')});if(!ok)b.classList.add('no');
+   $('after').innerHTML='<p><b>'+(ok?'✓ Correct!':'✗ The answer is: '+q[1][0])+'</b></p><button class="btn" id="n">Next</button>';on('n',function(){i++;i<list.length?ask():end()})};$('os').appendChild(b)})}
+ function end(){if(window.MPE)MPE.finish({child:kid,test:'Computer Skills: Meet Windows 11',section:'Lesson 1 quiz',score:score,total:list.length});
+  h(nav()+'<h1>'+score+' out of '+list.length+'</h1>'+(miss.length?'<h2>Review</h2>'+miss.map(function(q){return '<p>'+q[0]+'<br><b>Answer: '+q[1][0]+'</b></p>'}).join(''):'<p>🎉 Perfect score!</p>')+'<button class="btn" id="again">New quiz</button><button class="btn alt" id="m">Real mission</button>');
+  wireNav();on('again',quiz);on('m',mission)}
+ ask()}
+function mission(){
+ var M=[['Find the Start button and open the Start menu.',1],['Open Notepad and type your first name.',1],['Minimize Notepad, then bring it back from the taskbar.',1],['Close Notepad. If it asks about saving, ask your grown-up.',1],['Right-click an empty spot on the desktop. Close the list by clicking somewhere else.',2],['Open File Explorer, make it big, then close it.',2],['Lock the computer with Windows key + L, then sign back in with a grown-up.',3],['Open two apps and switch between them with Alt + Tab.',3],['Shut down the computer from the Start menu.',1]].filter(function(m){return m[1]<=lv});
+ var key='mpe_comp1_'+kid,s={};try{s=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+ h(nav()+'<h2>Real mission for '+kid+'</h2><p>Grown-up: check each box after you see it done. Keep this list open on another device, because the last step shuts down the PC.</p>'+M.map(function(m,i){return '<label class="m"><input type="checkbox" data-t="'+i+'"'+(s[m[0]]?' checked':'')+'><span>'+m[0]+'</span></label>'}).join('')+'<p id="won"></p>');
+ wireNav();function chk(){$('won').textContent=M.every(function(m){return s[m[0]]})?'🏆 Lesson 1 complete!':''}
+ app.querySelectorAll('[data-t]').forEach(function(c){c.onchange=function(){s[M[c.dataset.t][0]]=c.checked;try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}chk()}});chk()}
+home();
+</script></body></html>
