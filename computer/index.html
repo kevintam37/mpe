@@ -47,7 +47,7 @@ function on(i,f){$(i).onclick=f}
 function nav(){return '<button class="btn alt" id="menuBtn">← Lesson menu</button>'}
 function wireNav(){on('menuBtn',menu)}
 function home(){if(window.speechSynthesis)speechSynthesis.cancel();
- h('<p><a href="../">← MPE home</a></p><h1>Computer Skills</h1><p>Lesson 1: Meet Windows 11. Who is learning?</p>'+Object.keys(KIDS).map(function(k){return '<button class="big" data-k="'+k+'">'+k+'<small>'+KIDS[k][1]+'</small></button>'}).join(''));
+ h('<p><a href="../">← MPE home</a></p><h1>Computer Skills</h1><p>Lesson 1: Meet Windows 11. Who is learning?</p>'+Object.keys(KIDS).map(function(k){return '<button class="big" data-k="'+k+'">'+k+'<small>'+KIDS[k][1]+'</small></button>'}).join('')+'<p><a href="lessons.html">Go to Lessons 2 to 7 →</a></p>');
  app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){kid=b.dataset.k;lv=KIDS[kid][0];menu()}})}
 function menu(){if(window.speechSynthesis)speechSynthesis.cancel();
  h('<h1>Hi, '+kid+'!</h1><p>Do these in order.</p><button class="big" id="a">1. Learn<small>Picture cards</small></button><button class="big" id="b">2. Practice<small>A pretend Windows desktop</small></button><button class="big" id="c">3. Quiz<small>Show what you know</small></button><button class="big" id="d">4. Real mission<small>On a real Windows 11 computer, with a grown-up</small></button><button class="btn alt" id="e">Change child</button>');

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Skills: Lessons 2 to 7</title>
+<style>
+:root{--bg:#FBF7EC;--ink:#26304A;--card:#fff;--line:#E4DCC9;--indigo:#2B3A67;--onind:#fff;--teal:#2A9D8F;--coral:#E76F51}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D;--onind:#1D2233}}
+:root[data-theme="dark"]{--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D;--onind:#1D2233}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:52px 14px 80px}h1{color:var(--indigo);font-size:26px;margin:0 0 4px}h2{color:var(--indigo);font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--indigo)}
+.btn{display:inline-block;margin:6px 6px 0 0;padding:13px 18px;border-radius:12px;border:2px solid var(--indigo);background:var(--indigo);color:var(--onind);font-weight:800}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.big{display:block;width:100%;text-align:left;margin:10px 0;padding:18px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:19px}
+.big small{display:block;font-weight:400;opacity:.65;font-size:13px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;font-size:18px;line-height:1.5}
+.ic{font-size:48px}.tip{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:15px}
+.pc{position:relative;height:430px;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#9fd3f5,#4a78c2);color:#1d2433;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.dicon{position:absolute;left:12px;top:12px;width:90px;border:2px solid transparent;border-radius:8px;background:none;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000}
+.dicon span{display:block;font-size:38px}.dicon.sel{background:rgba(255,255,255,.25);border-color:#fff}
+.bar{position:absolute;left:0;right:0;bottom:0;height:52px;background:#eef2f8;display:flex;justify-content:center;align-items:center;gap:8px}
+.tb{border:0;background:#fff;color:#1d2433;border-radius:8px;padding:9px 14px;font-weight:800}
+.menu{position:absolute;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:10px;z-index:5}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:#1d2433;padding:11px 14px;border-radius:8px}.menu button:hover{background:#e6eefb}
+.start{left:50%;transform:translateX(-50%);bottom:60px;width:270px}
+.win{position:absolute;left:12%;top:60px;width:76%;height:240px;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.35);overflow:hidden}
+.win.max{left:0;top:0;width:100%;height:378px;border-radius:0}
+.tt{display:flex;justify-content:space-between;align-items:center;background:#eef2f8;padding-left:12px;font-weight:700}
+.tt button{border:0;background:none;color:#1d2433;width:46px;height:40px;font-size:17px}.tt button:hover{background:#dbe3ef}.tt .x:hover{background:#d93636;color:#fff}
+.off{position:absolute;inset:0;background:#05070d;color:#fff;display:flex;align-items:center;justify-content:center;z-index:9;font-size:20px}
+.task{background:var(--card);border:3px solid var(--indigo);border-radius:14px;padding:12px;margin:10px 0;font-weight:800;font-size:18px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:17px}
+.opt.ok{border-color:var(--teal);background:rgba(42,157,143,.2)}.opt.no{border-color:var(--coral);background:rgba(231,111,81,.2)}
+label.m{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;font-size:17px}
+label.m input{width:24px;height:24px;flex:none}
+.stage{position:relative;height:420px;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#9fd3f5,#4a78c2);color:#1d2433;user-select:none;-webkit-user-select:none}
+.drag{position:absolute;touch-action:none;cursor:grab}.tgt{position:absolute;border:3px dashed #fff;border-radius:12px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center}
+.panel{background:#fff;color:#1d2433;border-radius:14px;padding:12px;border:2px solid var(--line)}.panel button{color:#1d2433;background:#eef2f8;border:2px solid #cfd8e6;border-radius:10px;padding:9px 12px;margin:3px;font-weight:700}.panel button.sel{background:#bcd6ff;border-color:#2B6CD9}
+.in{width:100%;font:inherit;font-size:19px;padding:12px;border-radius:10px;border:3px solid #2B3A67;margin:6px 0;background:#fff;color:#1d2433}
+.scroll{height:150px;overflow:auto;border:2px solid #cfd8e6;border-radius:10px}.scroll button{display:block;width:95%}
+</style>
+<script src="../mpe-theme.js"></script>
+<script src="../mpe-track.js"></script>
+</head><body><div class="w" id="app"></div>
+<script>
+var app=document.getElementById('app'),kid=null,lv=1,cur=null;
+var KIDS={Haylen:1,Winston:2,Evelyn:2,Levin:3};
+function $(i){return document.getElementById(i)}
+function h(s){app.innerHTML=s;window.scrollTo(0,0)}
+function on(i,f){$(i).onclick=f}
+function hush(){if(window.speechSynthesis)speechSynthesis.cancel()}
+function say(t){if(!window.speechSynthesis)return;hush();var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}
+function nav(){return '<button class="btn alt" id="menuBtn">← Lesson menu</button>'}
+function wireNav(){on('menuBtn',menu)}
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function home(){hush();h('<p><a href="./">← Lesson 1</a></p><h1>Computer Skills</h1><p>Windows 11, Lessons 2 to 7. Who is learning?</p>'+Object.keys(KIDS).map(function(k){return '<button class="big" data-k="'+k+'">'+k+'</button>'}).join(''));
+ app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){kid=b.dataset.k;lv=KIDS[kid];lessons()}})}
+function lessons(){hush();var mine=L.filter(function(l){return l.min<=lv});
+ h('<h1>Hi, '+kid+'!</h1><p>Your lessons:</p>'+mine.map(function(l){var d=0;try{d=localStorage.getItem('mpe_comp'+l.n+'_done_'+kid)}catch(e){}return '<button class="big" data-l="'+l.n+'">'+l.icon+' Lesson '+l.n+': '+l.title+(d?' ✅':'')+'</button>'}).join('')+'<button class="btn alt" id="c">Change child</button>');
+ app.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){cur=L.filter(function(l){return l.n==b.dataset.l})[0];menu()}});on('c',home)}
+function menu(){hush();h('<h1>Lesson '+cur.n+': '+cur.title+'</h1><button class="big" id="a">1. Learn<small>Picture cards</small></button><button class="big" id="b">2. Practice<small>Try it in the browser</small></button><button class="big" id="c">3. Quiz<small>Show what you know</small></button><button class="big" id="d">4. Real mission<small>On a Windows 11 computer, with a grown-up</small></button>'+(cur.n===3?'<p><a href="../school/typing/">⌨️ Open Typing Quest</a> for more typing practice.</p>':'')+'<button class="btn alt" id="e">All lessons</button>');
+ on('a',function(){learn(0)});on('b',practice);on('c',quiz);on('d',mission);on('e',lessons)}
+function pick(a){return a.filter(function(x){return x[x.length-1]<=lv})}
+function learn(i){var c=pick(cur.cards),x=c[i];
+ h(nav()+'<h2>Card '+(i+1)+' of '+c.length+'</h2><div class="card"><div class="ic">'+x[0]+'</div><b>'+x[1]+'</b><p>'+x[2]+'</p></div><button class="btn alt" id="r">🔊 Read to me</button>'+(i?'<button class="btn alt" id="p">Back</button>':'')+'<button class="btn" id="n">'+(i<c.length-1?'Next':'Start practice')+'</button>');
+ wireNav();var t=x[1]+'. '+x[2];on('r',function(){say(t)});if(i)on('p',function(){learn(i-1)});on('n',function(){i<c.length-1?learn(i+1):practice()});if(lv===1)say(t)}
+/* Practice: each lesson gives a list of steps; step[1] draws or watches, and calls next() when the child succeeds. */
+function practice(){h(nav()+'<div class="task" id="task" aria-live="polite"></div><button class="btn alt" id="r">🔊 Read it</button><div id="box"></div><p id="fb" aria-live="polite"></p>');wireNav();
+ var box=$('box'),steps=cur.practice(box),n=0;on('r',function(){say($('task').textContent)});
+ function show(){$('fb').textContent='';if(n>=steps.length){$('task').textContent='🎉 You did every step!';box.innerHTML='<button class="btn" id="tq">Take the quiz</button>';on('tq',quiz);return}
+  $('task').textContent='Step '+(n+1)+' of '+steps.length+': '+steps[n][0];if(lv===1)say(steps[n][0]);var me=n,t=$('task');
+  steps[n][1](function(){if(me===n&&t.isConnected){n++;setTimeout(function(){if(t.isConnected)show()},250)}})}
+ show()}
+function tip(t){if($('fb'))$('fb').textContent=t}
+function quiz(){var n=[0,5,8,10][lv],pool=pick(cur.quiz),hard=mix(pool.filter(function(q){return q[2]===lv})),rest=mix(pool.filter(function(q){return q[2]<lv})),list=mix(hard.concat(rest).slice(0,n)),i=0,score=0,miss=[];
+ if(window.MPE)MPE.begin({fixed:kid});
+ function ask(){var q=list[i],o=mix(q[1]),done=false;h(nav()+'<h2>Question '+(i+1)+' of '+list.length+'</h2><div class="card">'+q[0]+'</div><button class="btn alt" id="r">🔊 Read to me</button><div id="os"></div><div id="after"></div>');
+  wireNav();var read=q[0]+' '+o.join('. ');on('r',function(){say(read)});if(lv===1)say(read);
+  o.forEach(function(a){var b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=function(){if(done)return;done=true;var ok=a===q[1][0];if(ok)score++;else miss.push(q);
+   $('os').childNodes.forEach(function(x){if(x.textContent===q[1][0])x.classList.add('ok')});if(!ok)b.classList.add('no');
+   $('after').innerHTML='<p><b>'+(ok?'✓ Correct!':'✗ The answer is: '+esc(q[1][0]))+'</b></p><button class="btn" id="nx">Next</button>';on('nx',function(){i++;i<list.length?ask():end()})};$('os').appendChild(b)})}
+ function end(){if(window.MPE)MPE.finish({child:kid,test:'Computer Skills: '+cur.title,section:'Lesson '+cur.n+' quiz',score:score,total:list.length});
+  h(nav()+'<h1>'+score+' out of '+list.length+'</h1>'+(miss.length?'<h2>Review</h2>'+miss.map(function(q){return '<p>'+q[0]+'<br><b>Answer: '+esc(q[1][0])+'</b></p>'}).join(''):'<p>🎉 Perfect score!</p>')+'<button class="btn" id="again">New quiz</button><button class="btn alt" id="m">Real mission</button>');wireNav();on('again',quiz);on('m',mission)}
+ ask()}
+function mission(){var M=pick(cur.mission),key='mpe_comp'+cur.n+'_'+kid,s={};try{s=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+ h(nav()+'<h2>Real mission for '+kid+'</h2><p>Grown-up: check each box after you see it done.</p>'+M.map(function(m,i){return '<label class="m"><input type="checkbox" data-t="'+i+'"'+(s[m[0]]?' checked':'')+'><span>'+m[0]+'</span></label>'}).join('')+'<p id="won"></p>');wireNav();
+ function chk(){var all=M.every(function(m){return s[m[0]]});$('won').textContent=all?'🏆 Lesson '+cur.n+' complete!':'';try{all?localStorage.setItem('mpe_comp'+cur.n+'_done_'+kid,'1'):localStorage.removeItem('mpe_comp'+cur.n+'_done_'+kid)}catch(e){}}
+ app.querySelectorAll('[data-t]').forEach(function(c){c.onchange=function(){s[M[c.dataset.t][0]]=c.checked;try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}chk()}});chk()}
+
+/* ---------- practice activities ---------- */
+function drag(el,stage,end){el.onpointerdown=function(e){e.preventDefault();el.setPointerCapture(e.pointerId);var sx=e.clientX-el.offsetLeft,sy=e.clientY-el.offsetTop;
+ el.onpointermove=function(v){el.style.left=Math.max(0,Math.min(v.clientX-sx,stage.clientWidth-el.offsetWidth))+'px';el.style.top=Math.max(0,Math.min(v.clientY-sy,stage.clientHeight-40))+'px'};
+ el.onpointerup=function(v){el.onpointermove=el.onpointerup=null;end(v)}}}
+function center(a,b){var x=a.offsetLeft+a.offsetWidth/2,y=a.offsetTop+a.offsetHeight/2;return x>b.offsetLeft&&x<b.offsetLeft+b.offsetWidth&&y>b.offsetTop&&y<b.offsetTop+b.offsetHeight}
+function mouse(box){
+ function stage(inner){box.innerHTML='<div class="stage" id="st">'+inner+'</div>';return $('st')}
+ var win=function(style){return '<div class="win drag" id="w" style="'+style+'"><div class="tt" id="tt" style="height:40px">My Window</div><div style="padding:10px">Hello!</div></div>'};
+ var S=[
+ ['Drag the star into the box.',function(next){var s=stage('<div class="tgt" id="t" style="right:10%;bottom:12%;width:130px;height:130px">Box</div><div class="drag" id="s" style="left:20px;top:20px;font-size:60px">⭐</div>');drag($('s'),s,function(){center($('s'),$('t'))?next():tip('Hold the button down until the star is inside the box.')})}],
+ ['Move the window onto the dotted box. Grab it and drag.',function(next){var s=stage('<div class="tgt" id="t" style="right:4%;bottom:20px;width:55%;height:200px">Here</div>'+win('left:8px;top:8px;width:45%;height:130px'));drag($('w'),s,function(){center($('w'),$('t'))?next():tip('Almost! Drag the middle of the window into the dotted box.')})}],
+ ['Scroll down the list and click the turtle 🐢.',function(next){var a=['🐶','🐱','🐭','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐢','🐙'];box.innerHTML='<div class="panel"><div class="scroll">'+a.map(function(x){return '<button>'+x+'</button>'}).join('')+'</div></div>';box.querySelectorAll('button').forEach(function(b){b.onclick=function(){b.textContent==='🐢'?next():tip('Keep looking for the turtle.')}})}]];
+ if(lv>1)S.push(['Make the window bigger. Drag the corner ◢ down and to the right.',function(next){var s=stage('<div class="win" id="w" style="left:10px;top:10px;width:40%;height:130px"><div class="tt" style="height:40px">My Window</div><div class="drag" id="g" style="right:0;bottom:0;font-size:30px">◢</div></div>'),w=$('w'),g=$('g');
+   g.onpointerdown=function(e){e.preventDefault();g.setPointerCapture(e.pointerId);g.onpointermove=function(v){var r=s.getBoundingClientRect();w.style.width=Math.max(120,Math.min(v.clientX-r.left,r.width-10))+'px';w.style.height=Math.max(90,Math.min(v.clientY-r.top,r.height-10))+'px'};g.onpointerup=function(){g.onpointermove=null;w.offsetWidth>s.clientWidth*.7&&w.offsetHeight>240?next():tip('Make it even bigger.')}}}],
+  ['Snap the window: drag it all the way to the LEFT edge, then let go.',function(next){var s=stage(win('left:45%;top:60px;width:45%;height:150px'));drag($('w'),s,function(){var w=$('w');if(w.offsetLeft<=8){w.style.cssText='left:0;top:0;width:50%;height:100%;border-radius:0';next()}else tip('Push it right up to the left edge.')})}]);
+ return S}
+function typing(box){
+ function type(text,start){return function(next){box.innerHTML='<div class="panel"><p style="font-size:22px"><b>'+esc(text)+'</b></p><input class="in" id="in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type here"><p>Press Enter when done.</p></div>';var i=$('in');i.value=start||'';i.focus();i.setSelectionRange(i.value.length,i.value.length);
+   i.onkeydown=function(e){if(e.key==='Enter'){i.value.replace(/[’‘]/g,"'")===text?next():tip('Not quite. Check spelling, capitals, spaces and dots.')}}}}
+ var S=[['Type your first name with a capital letter. Hold Shift for the capital.',type(kid)],['Fix the word. Use Backspace, then type it correctly.',type('computer','compuxx')],['Type this sentence with a capital and a period.',type('I like to learn.')],['Type this question. Shift + / makes a question mark.',type('Can you help me?')],['Type these numbers and words.',type('We have 4 chairs.')]];
+ if(lv>2)S.push(['Type this longer sentence carefully.',type("Today, Mia's team saved 25 files at 3:00!")]);return S}
+function files(box){
+ var items,here,sel,clip,watch,naming;
+ function reset(){items=[{n:'picture.jpg',t:'f',p:'Documents'},{n:'old note.txt',t:'f',p:'Documents'}];here='Documents';sel=null;clip=null;naming=null}
+ reset();
+ function draw(){var list=items.filter(function(x){return x.p===here});
+  box.innerHTML='<div class="panel"><b>📍 '+esc(here)+'</b><div>'+['⬅ Back','📂 Open','➕ New folder','📄 New file','✂️ Cut','📋 Paste','✏️ Rename','🗑️ Delete','♻️ Recycle Bin','↩️ Restore'].map(function(a,i){return '<button data-a="'+i+'">'+a+'</button>'}).join('')+'</div>'+(naming?'<input class="in" id="nm" aria-label="Name" placeholder="Type a name, then press Enter">':'')+'<hr><div>'+(list.map(function(x){return '<button data-i="'+items.indexOf(x)+'" class="'+(sel===x?'sel':'')+'">'+(x.t==='d'?'📁 ':'📄 ')+esc(x.n)+'</button>'}).join('')||'<i>Empty</i>')+'</div></div>';
+  box.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){sel=items[b.dataset.i];draw()};b.ondblclick=function(){var x=items[b.dataset.i];if(x.t==='d'){here=x.n;sel=null;draw();check()}}});
+  box.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){act(+b.dataset.a)}});
+  if(naming){var i=$('nm');i.value=naming.item?naming.item.n:'';i.focus();i.onkeydown=function(e){if(e.key!=='Enter')return;var v=i.value.trim().slice(0,30);if(!v)return;
+    if(items.some(function(x){return x.n.toLowerCase()===v.toLowerCase()&&x!==naming.item})||v==='Documents'||v==='Recycle Bin')return tip('That name is taken. Try another.');
+    if(naming.item){items.forEach(function(x){if(x.p===naming.item.n)x.p=v;if(x.from===naming.item.n)x.from=v});naming.item.n=v}else items.push({n:v,t:naming.t,p:here});naming=null;draw();check()}}}
+ function act(a){tip('');
+  if(a===0){here='Documents';sel=null}
+  if(a===1){if(!sel||sel.t!=='d')return tip('Click a folder first.');here=sel.n;sel=null}
+  if(a===2||a===3){if(here==='Recycle Bin')return tip('Go Back first.');naming={t:a===2?'d':'f'}}
+  if(a===4){if(!sel||sel.t==='d')return tip('Click a file first.');clip=sel;tip('Cut! Now open a folder and Paste.')}
+  if(a===5){if(!clip||here==='Recycle Bin')return tip('Cut a file first, then open a folder.');clip.p=here;clip=null;sel=null}
+  if(a===6){if(!sel)return tip('Click something first.');naming={item:sel}}
+  if(a===7){if(!sel||here==='Recycle Bin')return tip('Click something first.');if(sel.t==='d')return tip('Keep your folders for this lesson.');sel.from=sel.p;sel.p='Recycle Bin';sel=null}
+  if(a===8){here='Recycle Bin';sel=null}
+  if(a===9){if(!sel||here!=='Recycle Bin')return tip('Open the Recycle Bin and click a file.');sel.p=sel.from;sel=null}
+  draw();check()}
+ function check(){if(watch&&watch.f())watch.next()}
+ function find(n){return items.filter(function(x){return x.n.toLowerCase().indexOf(n.toLowerCase())===0})[0]||{}}
+ function step(text,f){return [text,function(next){watch={f:f,next:next};draw();check()}]}
+ var mine=function(){return find(kid)};
+ var S=[step('Make a new folder named '+kid+'.',function(){return mine().t==='d'&&mine().n.toLowerCase()===kid.toLowerCase()}),
+  step('Open your folder. Click it, then press Open.',function(){return here===mine().n}),
+  step('Make a new file named story.',function(){return find('story').p===mine().n}),
+  step('Go Back to Documents.',function(){return here==='Documents'}),
+  step('Move picture.jpg into your folder: Cut it, open your folder, then Paste.',function(){return find('picture').p===mine().n}),
+  step('Go Back and delete old note.txt.',function(){return find('old note').p==='Recycle Bin'}),
+  step('Oops, we need it! Open the Recycle Bin and Restore old note.txt.',function(){return find('old note').p==='Documents'})];
+ if(lv>2)S.push(step('Go Back and rename old note.txt to "ideas.txt".',function(){return find('ideas').p==='Documents'}));return S}
+function keys(box){
+ var A,B,watch;
+ box.innerHTML='<div class="panel"><b>Box A</b><textarea class="in" id="ta" rows="2">Windows is fun.</textarea><b>Box B</b><textarea class="in" id="tb" rows="2"></textarea><p>Use a real keyboard.</p></div>';A=$('ta');B=$('tb');
+ [A,B].forEach(function(t){t.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(!(e.ctrlKey||e.metaKey))return;if(k==='s')e.preventDefault();var w=watch;if(w&&w.k===k&&(!w.box||w.box===t))setTimeout(function(){if(w.ok())w.next();else tip('Check the step and try again.')},60)})});
+ function step(text,k,which,ok){return [text,function(next){watch={k:k,box:which==='A'?A:which==='B'?B:null,ok:ok||function(){return true},next:next}}]}
+ var S=[step('Click in Box A. Press Ctrl + A to select all.','a','A'),step('Press Ctrl + C to copy.','c','A'),step('Click in Box B. Press Ctrl + V to paste.','v','B',function(){return B.value.indexOf('Windows')>=0}),step('Oops! In Box B, press Ctrl + Z to undo.','z','B',function(){return B.value===''}),step('Press Ctrl + Y to redo.','y','B',function(){return B.value!==''}),step('In Box B, press Ctrl + A to select all.','a','B'),step('Press Ctrl + X to cut.','x','B',function(){return B.value===''}),step('Press Ctrl + V to put it back.','v','B',function(){return B.value!==''}),step('Press Ctrl + S to save.','s')];
+ return S}
+function safety(box){
+ function scene(q,opts,why){return [q,function(next){var o=mix(opts);box.innerHTML='<div class="panel">'+o.map(function(a){return '<button style="display:block;width:98%;text-align:left">'+a+'</button>'}).join('')+'</div>';box.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.textContent===opts[0]){box.innerHTML='<div class="panel"><p>✅ '+why+'</p><button id="ok">Got it</button></div>';on('ok',next)}else tip('Think again. What keeps you safe?')}})}]}
+ return [
+  scene('A pop-up says "You won a free tablet! Click now!" What do you do?',['Close it and tell a grown-up','Click it fast','Type your address to claim it'],'Surprise prizes are a common trick.'),
+  scene('Someone you only know from a game asks where you go to school.',['Do not answer, and tell a grown-up','Tell them the school name','Send a photo of your school'],'Keep personal facts private.'),
+  scene('An email says your account will be deleted unless you send your password.',['Do not reply, and show a grown-up','Send the password quickly','Forward it to friends'],'Rushing you and asking for passwords are warning signs.'),
+  scene('A website asks you to download a file to watch a video.',['Do not download it; ask a grown-up','Download it','Turn off the virus protection'],'Unknown downloads can harm the computer.'),
+  ['Make up a PRETEND strong password (never type a real one). Use 12 or more characters, a capital, a number and a symbol. No names.',function(next){box.innerHTML='<div class="panel"><input class="in" id="pw" autocomplete="off" spellcheck="false" aria-label="Pretend password"><ul id="ck"></ul><button id="go">Check it</button></div>';
+    var tests=[['12 or more characters',function(v){return v.length>=12}],['A capital letter',function(v){return /[A-Z]/.test(v)}],['A number',function(v){return /\d/.test(v)}],['A symbol',function(v){return /[^A-Za-z0-9 ]/.test(v)}],['No family names or "password"',function(v){return !/levin|winston|evelyn|haylen|password/i.test(v)}]];
+    function show(){var v=$('pw').value;$('ck').innerHTML=tests.map(function(t){return '<li>'+(v&&t[1](v)?'✅':'⬜')+' '+t[0]+'</li>'}).join('')}$('pw').oninput=show;show();
+    on('go',function(){var v=$('pw').value;tests.every(function(t){return t[1](v)})?next():tip('Not strong enough yet.')})}],
+  scene('A friend asks for your password so they can help you in a game.',['Say no. Passwords are only shared with parents','Share it, they are a friend','Post it in the game chat'],'Only your parents should help with passwords.'),
+  scene('Someone online says something that makes you feel scared or upset.',['Stop replying and tell a grown-up right away','Keep it a secret','Argue back'],'Telling a grown-up is always the right move. You are not in trouble.')]}
+function settings(box){
+ var page='System',st={vol:80,wifi:'',theme:'Light',upd:false,tm:false,sel:'',ended:false},watch;
+ function draw(){var p='';
+  if(st.tm)p='<b>Task Manager</b><div>'+['Windows Explorer','Notepad'].concat(st.ended?[]:['Puzzle Game (Not responding)']).map(function(a){return '<button data-p="'+a+'" class="'+(st.sel===a?'sel':'')+'" style="display:block;width:98%;text-align:left">'+a+'</button>'}).join('')+'</div><button id="end">End task</button><button id="tmx">Close Task Manager</button>';
+  else{if(page==='System')p='<b>System › Sound</b><p>Volume: <span id="vv">'+st.vol+'</span></p><input type="range" id="vol" min="0" max="100" step="5" value="'+st.vol+'" style="width:95%">';
+   if(page==='Network & internet')p='<b>Wi-Fi</b><div>'+['Home Wi-Fi 🔒','FREE PRIZE WIFI','Unknown Network'].map(function(a){return '<button data-w="'+a+'" class="'+(st.wifi===a?'sel':'')+'">'+a+'</button>'}).join('')+'</div>';
+   if(page==='Personalization')p='<b>Colors › Choose your mode</b><div>'+['Light','Dark'].map(function(a){return '<button data-m="'+a+'" class="'+(st.theme===a?'sel':'')+'">'+a+'</button>'}).join('')+'</div>';
+   if(page==='Windows Update')p='<b>Windows Update</b><p>'+(st.upd?'✅ You are up to date':'Last checked: a while ago')+'</p><button id="chk">Check for updates</button>';
+   p='<div>'+['System','Network & internet','Personalization','Windows Update'].map(function(a){return '<button data-g="'+a+'" class="'+(page===a?'sel':'')+'">'+a+'</button>'}).join('')+'<button id="tmo">Task Manager</button></div><hr>'+p}
+  box.innerHTML='<div class="panel"'+(st.theme==='Dark'?' style="background:#222a3a;color:#fff"':'')+'>'+p+'</div>';
+  var each=function(a,f){box.querySelectorAll('['+a+']').forEach(function(b){b.onclick=function(){f(b.getAttribute(a));draw();check()}})};
+  each('data-g',function(v){page=v});each('data-w',function(v){st.wifi=v;if(v.indexOf('Home')<0)tip('Only join networks your family knows.')});each('data-m',function(v){st.theme=v});each('data-p',function(v){st.sel=v});
+  if($('vol'))$('vol').onchange=function(){st.vol=+this.value;$('vv').textContent=st.vol;check()},$('vol').oninput=function(){$('vv').textContent=this.value};
+  if($('chk'))on('chk',function(){st.upd=true;draw();check()});if($('tmo'))on('tmo',function(){st.tm=true;draw();check()});if($('tmx'))on('tmx',function(){st.tm=false;draw();check()});
+  if($('end'))on('end',function(){if(st.sel.indexOf('Puzzle')===0){st.ended=true;st.sel='';draw();check()}else tip('Only end the app that is not responding.')})}
+ function check(){if(watch&&watch.f())watch.next()}
+ function step(t,f){return [t,function(next){watch={f:f,next:next};draw();check()}]}
+ return [step('In System, turn the volume down to 30.',function(){return !st.tm&&st.vol===30}),step('In Network & internet, connect to your family Wi-Fi.',function(){return st.wifi.indexOf('Home')===0}),step('In Personalization, choose Dark mode.',function(){return st.theme==='Dark'}),step('In Windows Update, check for updates.',function(){return st.upd}),step('The Puzzle Game is frozen! Open Task Manager.',function(){return st.tm}),step('Select the frozen game and press End task.',function(){return st.ended}),step('Close Task Manager.',function(){return !st.tm})]}
+
+/* ---------- lessons: cards [icon,title,text,level]; quiz [question,[right,wrong,wrong],level]; mission [task,level] ---------- */
+var L=[
+{n:2,icon:'🖱️',title:'Mouse and windows',min:1,practice:mouse,cards:[
+['✊','Drag and drop','Press and hold the mouse button, move, then let go.',1],['🪟','Move a window','Drag the bar at the top of a window to move it.',1],['↕️','Scroll','Turn the mouse wheel, or slide two fingers on a touchpad, to see more.',1],['◢','Resize','Drag an edge or corner of a window to change its size.',2],['◧','Snap','Drag a window to the left or right edge to fill half the screen.',2],['⌨️','Snap with keys','Hold the Windows key and press the Left or Right arrow.',3]],
+quiz:[['How do you drag something?',['Hold the button, move, let go','Click twice fast','Press Shut down'],1],['Which part do you drag to move a window?',['The top bar','The X','The Start button'],1],['How do you see more of a long list?',['Scroll','Shut down','Close it'],1],['What happens when you let go after dragging?',['The item drops there','The computer turns off','A letter is typed'],1],['Which button closes a window?',['X','The square','The line'],1],['How do you make a window bigger by a little?',['Drag its corner','Double-click the desktop','Press Backspace'],2],['What happens if you drag a window to the left edge?',['It snaps to half the screen','It is deleted','It locks the PC'],2],['Why snap two windows?',['To see both side by side','To delete one','To save battery'],2],['Which keys snap a window to the left?',['Windows key + Left arrow','Windows key + L','Alt + Tab'],3],['Which keys snap a window to the right?',['Windows key + Right arrow','Windows key + D','Ctrl + R'],3],['What does double-clicking a window\'s top bar usually do?',['Maximizes or restores it','Deletes it','Shuts down'],3]],
+mission:[['Drag an icon to a new spot on the desktop.',1],['Open Notepad and drag the window to another spot.',1],['Open Settings and scroll to the bottom and back up.',1],['Resize Notepad by dragging a corner.',2],['Snap two windows side by side.',2],['Snap a window using the Windows key and an arrow key.',3]]},
+{n:3,icon:'⌨️',title:'Typing',min:2,practice:typing,cards:[
+['🏠','Home row','Rest your left fingers on A S D F and your right fingers on J K L ;',2],['👆','Find F and J','The small bumps on F and J help you find your place without looking.',2],['⬆️','Shift','Hold Shift while typing a letter to make it a capital.',2],['⌫','Backspace and Delete','Backspace erases to the left. Delete erases to the right.',2],['␣','Space and Enter','Thumbs press the Space bar. Enter starts a new line or confirms.',2],['🔒','Caps Lock','Caps Lock keeps capitals on. Check it if a password will not work.',3]],
+quiz:[['Which keys have small bumps?',['F and J','A and L','Q and P'],2],['Where do your left fingers rest?',['A S D F','Q W E R','Z X C V'],2],['How do you type one capital letter?',['Hold Shift and press the letter','Press Enter','Press the space bar'],2],['What does Backspace do?',['Erases to the left','Erases to the right','Saves'],2],['Which fingers press the space bar?',['Thumbs','Little fingers','Index fingers'],2],['What does Enter often do?',['Starts a new line','Erases everything','Turns off the screen'],2],['Where do your right fingers rest?',['J K L ;','U I O P','N M , .'],2],['Good typing posture means…',['Sit up, wrists relaxed','Lie on the keyboard','Type with one finger'],2],['What does the Delete key do?',['Erases to the right','Erases to the left','Types a space'],3],['Everything types in capitals. What is probably on?',['Caps Lock','Num Lock','Wi-Fi'],3],['What does the Tab key often do in a form?',['Moves to the next box','Closes the form','Prints'],3]],
+mission:[['Open Notepad and type your name with a capital.',2],['Type three sentences with home-row fingers.',2],['Fix a mistake using Backspace.',2],['Play one lesson in Typing Quest.',2],['Type a five-sentence paragraph and check it for mistakes.',3]]},
+{n:4,icon:'📁',title:'Files and folders',min:2,practice:files,cards:[
+['📄','File','A file holds one thing, like a picture or a story.',2],['📁','Folder','A folder holds files and other folders, to keep them organized.',2],['🗂️','File Explorer','File Explorer is the app for finding files. Windows key + E opens it.',2],['✏️','Names','Give clear names. Right-click a file to rename it.',2],['✂️','Move or copy','Cut then Paste moves a file. Copy then Paste makes a second one.',2],['♻️','Recycle Bin','Deleted files usually go to the Recycle Bin. You can restore them from there.',2],['🔤','File types','The ending shows the type: .jpg is a picture, .txt is text, .docx is a Word document.',3]],
+quiz:[['What does a folder do?',['Holds files','Prints pages','Charges the PC'],2],['Which app helps you find files?',['File Explorer','Calculator','Clock'],2],['Where do deleted files usually go?',['Recycle Bin','Start menu','Taskbar'],2],['How do you get a deleted file back?',['Restore it from the Recycle Bin','Restart twice','Unplug the PC'],2],['Cut then Paste will…',['Move the file','Make two copies','Print it'],2],['Copy then Paste will…',['Make a second copy','Delete the file','Rename the PC'],2],['Which is the clearest file name?',['Dog story','asdfgh','New file 7'],2],['Which keys open File Explorer?',['Windows key + E','Windows key + L','Ctrl + E twice'],2],['What kind of file ends in .jpg?',['A picture','A song','A game'],3],['What kind of file ends in .txt?',['Plain text','A video','A photo'],3],['What does F2 do to a selected file?',['Rename it','Delete it','Copy it'],3]],
+mission:[['Open File Explorer and go to Documents.',2],['Make a folder with your name.',2],['Save a Notepad file into that folder.',2],['Copy the file, paste it, and rename the copy.',2],['Delete the copy, then restore it from the Recycle Bin.',2],['With a grown-up, find the file again using search.',3]]},
+{n:5,icon:'⚡',title:'Shortcuts',min:2,practice:keys,cards:[
+['🤝','What is a shortcut?','Keys pressed together to do a job fast. Hold the first key, then tap the second.',2],['📋','Copy and paste','Ctrl + C copies. Ctrl + V pastes.',2],['✂️','Cut and select all','Ctrl + X cuts. Ctrl + A selects everything.',2],['↩️','Undo and redo','Ctrl + Z undoes. Ctrl + Y redoes.',2],['💾','Save','Ctrl + S saves your work. Do it often.',2],['🪟','Windows key','Windows + D shows the desktop. Windows + L locks. Alt + Tab switches apps.',2],['🔎','More','Ctrl + F finds words. Ctrl + P prints. Ctrl + Shift + Esc opens Task Manager.',3]],
+quiz:[['What does Ctrl + C do?',['Copy','Close','Cut'],2],['What does Ctrl + V do?',['Paste','Save','View'],2],['What does Ctrl + X do?',['Cut','Exit the PC','Copy'],2],['What does Ctrl + Z do?',['Undo','Zoom','Shut down'],2],['What does Ctrl + S do?',['Save','Search','Sleep'],2],['What does Ctrl + A do?',['Select all','Add a file','Open apps'],2],['Which keys lock the computer?',['Windows key + L','Ctrl + L twice','Alt + Tab'],2],['Which keys switch between apps?',['Alt + Tab','Ctrl + V','Shift + Enter'],2],['Which keys show the desktop?',['Windows key + D','Ctrl + D twice','Alt + D'],2],['What does Ctrl + F do?',['Find words','Format the PC','Make a folder'],3],['What does Ctrl + P do?',['Print','Paste','Power off'],3],['Which keys open Task Manager?',['Ctrl + Shift + Esc','Ctrl + Alt + P','Windows key + L'],3]],
+mission:[['Copy a sentence in Notepad and paste it twice.',2],['Undo and redo a change.',2],['Save with Ctrl + S.',2],['Switch between two apps with Alt + Tab.',2],['Lock the PC with Windows key + L, then sign in with a grown-up.',2],['Use Ctrl + F to find a word on a web page.',3]]},
+{n:6,icon:'🛡️',title:'Internet safety',min:3,practice:safety,cards:[
+['🤫','Private facts','Keep your full name, address, school, phone number and photos private.',3],['🔑','Passwords','Use long passwords, a different one for each account. Share them only with parents.',3],['🎣','Phishing','Fake messages try to rush you into clicking or giving a password.',3],['⬇️','Downloads','Ask a grown-up before downloading or installing anything.',3],['🔍','Check sources','Not everything online is true. Compare trusted sites.',3],['🗣️','Speak up','If something feels wrong, stop and tell a grown-up.',3]],
+quiz:[['Which should stay private?',['Your home address','A favorite color','A made-up game name'],3],['Which password is strongest?',['Blue!Tiger7Rides#Far','levin123','password'],3],['A message says "Act now or lose your account!" This is likely…',['A trick','Homework','A system update'],3],['Who may know your password?',['Your parents','Any friend','A player online'],3],['Before downloading a game, you should…',['Ask a grown-up','Turn off protection','Click every button'],3],['Same password for every account?',['No, use different ones','Yes, always','Only on Fridays'],3],['An online friend wants to meet in person. You should…',['Tell a parent right away','Go alone','Keep it secret'],3],['How can you check if a fact is true?',['Compare trusted sources','Trust the first video','Count the likes'],3],['A link looks strange. You should…',['Not click it and ask','Click to find out','Send it to friends'],3],['Before posting a photo, you should…',['Ask a parent','Add your address','Tag strangers'],3],['On a shared computer, when you finish you should…',['Sign out','Leave it open','Save your password for others'],3]],
+mission:[['With a grown-up, practice spotting two warning signs in a sample ad or message.',3],['Make up a strong passphrase on paper, then throw the paper away.',3],['Lock the PC when you walk away.',3],['Name two grown-ups you would tell if something online upset you.',3]]},
+{n:7,icon:'⚙️',title:'Settings',min:3,practice:settings,cards:[
+['⚙️','Settings app','Windows key + I opens Settings.',3],['🔊','Sound','System, then Sound, changes volume and speakers.',3],['📶','Wi-Fi','Network & internet shows Wi-Fi. Join only networks your family knows.',3],['🎨','Personalization','Change the background and choose light or dark colors.',3],['🔄','Windows Update','Updates fix problems and security holes. Ask before restarting.',3],['🥶','Frozen app','Wait a moment. Then Ctrl + Shift + Esc opens Task Manager, where you can end that one app. Unsaved work may be lost.',3],['🙋','Ask first','Ask a grown-up before changing settings you do not understand.',3]],
+quiz:[['Which keys open Settings?',['Windows key + I','Windows key + L','Ctrl + I twice'],3],['Where do you change volume in Settings?',['System, then Sound','Windows Update','Accounts'],3],['Where do you find Wi-Fi?',['Network & internet','Personalization','Time & language'],3],['Where do you change the background?',['Personalization','Network & internet','Windows Update'],3],['Why install updates?',['To fix problems and security holes','To delete your files','To slow the PC'],3],['An app is frozen. What can you try after waiting?',['End it in Task Manager','Pull the power cord','Delete your folders'],3],['Which keys open Task Manager?',['Ctrl + Shift + Esc','Windows key + D','Alt + Tab'],3],['What might you lose by ending a frozen app?',['Unsaved work','The keyboard','Your desk'],3],['Which Wi-Fi should you join?',['One your family knows','FREE PRIZE WIFI','Any with a strong signal'],3],['Not sure what a setting does?',['Ask a grown-up first','Change it anyway','Reset the PC'],3]],
+mission:[['Open Settings with Windows key + I.',3],['With a grown-up, change the volume and set it back.',3],['Find the name of the Wi-Fi you are connected to.',3],['Switch to dark mode, then back to how it was.',3],['With a grown-up, open Windows Update and check for updates.',3],['Open Task Manager, look at the list, and close it without ending anything.',3]]}];
+home();
+</script></body></html>
