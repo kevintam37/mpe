@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CogAT Practice Test (Origins)</title>
+<style>
+:root{--btnink:#fff;--bg:#FBF7EC;--ink:#26304A;--card:#fff;--line:#E4DCC9;--indigo:#2B3A67;--coral:#E76F51;--teal:#2A9D8F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--btnink:#1D2233;--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D}}
+:root[data-theme="dark"]{--btnink:#1D2233;--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0)}
+.w{max-width:680px;margin:0 auto;padding:52px 16px 60px}
+h1{font-size:22px;margin:0 0 2px;color:var(--indigo)}h2{font-size:17px;margin:22px 0 8px;color:var(--indigo)}
+.sub{font-size:14px;opacity:.7;margin:0 0 12px}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{padding:12px 16px;border:none;border-radius:12px;background:var(--indigo);color:var(--btnink);font-weight:700;font-size:16px}
+.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.back{background:none;border:none;color:var(--indigo);font-weight:700;font-size:14px;padding:0 0 10px;text-decoration:none;display:inline-block}
+.sec{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;margin-bottom:9px}
+.sec small{font-weight:400;opacity:.65;font-size:13px}
+.sec .last{font-size:12px;font-weight:600;color:var(--teal);opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 12px}.bar i{display:block;height:100%;background:var(--teal)}
+.tag{font-size:12px;font-weight:700;color:var(--coral)}
+.dir{font-size:14px;opacity:.8;margin:0 0 10px;line-height:1.4}
+.stem{font-size:19px;font-weight:700;line-height:1.5;margin:6px 0 14px}
+.qimg{cursor:zoom-in;width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:17px}
+.opt b{min-width:22px}
+.opt.sel{border-color:var(--indigo);background:rgba(128,128,128,.14)}
+.opt.right{border-color:var(--teal);background:rgba(42,157,143,.18)}.opt.wrong{border-color:var(--coral);background:rgba(231,111,81,.18)}
+.letters{display:grid;gap:8px;margin-top:12px}
+.letters .opt{justify-content:center;font-size:20px;font-weight:800;padding:12px 4px}
+.hint{font-size:13px;opacity:.7;margin:10px 0 0;text-align:center}
+.fb{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.45}
+.fb.good{background:rgba(42,157,143,.16)}.fb.bad{background:rgba(231,111,81,.16)}
+.fb b{display:block;margin-bottom:2px}
+.score{font-size:36px;font-weight:800;color:var(--indigo)}
+.review .ri{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.review .ri.okr{border-left:6px solid var(--teal)}.review .ri.nor{border-left:6px solid var(--coral)}
+.review .rh{font-size:14px;margin-bottom:4px}.review .rvq img{width:100%;height:auto;border-radius:6px;background:#fff;margin:4px 0}
+#zm{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out;padding:8px}#zm img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+.note{font-size:12px;opacity:.65;margin-top:22px;line-height:1.4}
+</style><script src="../mpe-theme.js"></script></head><body><div class="w" id="app"></div>
+<script src="../mpe-track.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.COGAT,app=document.getElementById("app"),LT=["A","B","C","D","E"];
+var S={view:"home",t:null,i:0,res:[],picks:[],U:null};
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function byId(id){return D.filter(function(x){return x.id===id})[0]}
+function tname(t){return "CogAT Practice Test (Origins)"}
+function lastFor(t){var l=MPE.log().filter(function(r){return r.test===tname(t)&&r.section===t.name});var r=l[l.length-1];
+  return r?"Last on this device: "+r.score+" of "+r.total+" ("+Math.round(r.score/r.total*100)+"%)"+(r.child?" by "+r.child:""):""}
+function opts(t){return{key:t.id,
+  getState:function(){return(S.view==="test"&&S.t&&S.i<S.t.q.length)?{label:"question "+(S.i+1)+" of "+S.t.q.length,id:S.t.id,i:S.i,res:S.res,picks:S.picks}:null},
+  resume:function(st){var t=byId(st.id);if(!t)return;S.t=t;S.i=st.i;S.res=st.res||[];S.picks=st.picks||[];S.view="test";S.U={c:null,checked:false};show()},
+  exit:function(){home()}}}
+function home(){S.view="home";S.t=null;
+  var h='<a class="back" href="../">&larr; MPE home</a> &nbsp; <a class="back" href="../scores/">My Scores</a><h1>CogAT Practice Test</h1><p class="sub">Level 9 (Grade 3), Forms 7 and 8, Origins Publications. One full practice test split by topic into 9 short tests. 170 questions in all.</p>';
+  D.forEach(function(t){
+    var lf=lastFor(t);
+    h+='<button class="sec" data-go="'+t.id+'">'+esc(t.name)+'<small>'+t.q.length+' questions</small>'+(lf?'<span class="last">'+esc(lf)+'</span>':'')+'</button>'});
+  h+='<p class="note">Questions and pictures are scanned from the Origins Publications CogAT Grade 3 Level 9 practice test for family practice. Answer keys come from the book.</p>';
+  app.innerHTML=h;
+  [].forEach.call(app.querySelectorAll("[data-go]"),function(b){b.onclick=function(){start(byId(b.getAttribute("data-go")))}})}
+function start(t){S.t=t;S.i=0;S.res=[];S.picks=[];S.view="test";S.U={c:null,checked:false};MPE.begin(opts(t));show()}
+function show(){window.scrollTo(0,0);var t=S.t,q=t.q[S.i],U=S.U,n=t.q.length;
+  var h='<div class="row" style="justify-content:space-between"><button class="btn ghost" id="quit">Home</button><span class="tag">'+esc(t.name)+' &middot; '+(S.i+1)+' of '+n+'</span></div><div class="bar"><i style="width:'+Math.round(S.i/n*100)+'%"></i></div><section class="card">';
+  if(S.i===0&&!U.checked)h+='<p class="dir"><b>Directions:</b> '+esc(t.dir)+'</p>';
+  if(q.k==="txt"){
+    h+='<div class="stem">'+esc(q.q)+'</div><div class="opts">'+q.o.map(function(o,j){var c="opt";if(U.checked){if(j===q.a)c+=" right";else if(j===U.c)c+=" wrong"}else if(j===U.c)c+=" sel";
+      return '<button class="'+c+'" data-o="'+j+'"'+(U.checked?" disabled":"")+'><b>'+LT[j]+'</b><span>'+esc(o)+'</span></button>'}).join("")+'</div>'}
+  else{
+    h+='<img class="qimg" src="'+q.img+'" alt="Question picture">';
+    h+='<div class="letters" style="grid-template-columns:repeat('+q.n+',1fr)">'+LT.slice(0,q.n).map(function(l,j){var c="opt";if(U.checked){if(j===q.a)c+=" right";else if(j===U.c)c+=" wrong"}else if(j===U.c)c+=" sel";
+      return '<button class="'+c+'" data-o="'+j+'"'+(U.checked?" disabled":"")+'>'+l+'</button>'}).join("")+'</div><p class="hint">Tap the picture to enlarge. Choices go left to right: A'+(q.n===4?' to D':' to E')+'.</p>'}
+  if(U.checked){var ok=U.c===q.a;h+='<div class="fb '+(ok?"good":"bad")+'"><b>'+(ok?"Correct!":"Not quite. The answer is "+LT[q.a]+(q.k==="txt"?": "+esc(q.o[q.a]):"")+".")+'</b>'+(q.e?esc(q.e):"")+'</div>'}
+  h+='<div class="row" style="margin-top:14px">'+(U.checked?'<button class="btn" id="next">'+(S.i+1>=n?"See my score":"Next")+'</button>':'<button class="btn" id="check"'+(U.c===null?" disabled":"")+'>Check</button>')+'</div></section>';
+  app.innerHTML=h;
+  document.getElementById("quit").onclick=function(){if(confirm("Go back home? Use the yellow Save button first if you want to continue later."))home()};
+  if(!U.checked)[].forEach.call(app.querySelectorAll("[data-o]"),function(b){b.onclick=function(){U.c=+b.getAttribute("data-o");show()}});
+  var ck=document.getElementById("check");if(ck)ck.onclick=function(){U.checked=true;S.res[S.i]=U.c===q.a?1:0;S.picks[S.i]=U.c;MPE.autosave();show()};
+  var nx=document.getElementById("next");if(nx)nx.onclick=function(){S.i++;S.U={c:null,checked:false};if(S.i>=n)results();else{MPE.autosave();show()}}}
+function results(){S.view="results";window.scrollTo(0,0);var t=S.t,n=t.q.length,sc=S.res.reduce(function(a,b){return a+(b||0)},0),pct=Math.round(sc/n*100);
+  MPE.finish({test:tname(t),section:t.name,score:sc,total:n});
+  var rows=t.q.map(function(q,i){
+    var item=q.k==="txt"?{t:"mc",q:esc(q.q),opts:q.o.map(esc),a:q.a,exp:q.e?esc(q.e):""}
+      :{t:"mc",q:'<img src="'+q.img+'" alt="">',opts:LT.slice(0,q.n).map(function(l){return "Picture "+l}),a:q.a,exp:q.e?esc(q.e):""};
+    return MPE.reviewItem(item,{ok:S.res[i]===1,sel:S.picks[i]},i,{LT:LT})}).join("");
+  var msg=pct===100?"Perfect score!":pct>=90?"Excellent work!":pct>=70?"Good job. A little more practice.":"Keep practicing. Look at the answers below, then try again.";
+  var nxt=D[D.indexOf(t)+1];
+  app.innerHTML='<section class="card"><div class="tag">'+esc(tname(t))+' &middot; '+esc(t.name)+'</div><div class="score">'+sc+' / '+n+' &middot; '+pct+'%</div><h2 style="margin-top:4px">'+msg+'</h2>'+
+   '<div class="row"><button class="btn" id="again">Try again</button>'+(nxt?'<button class="btn ghost" id="nx">Next: '+esc(nxt.name)+'</button>':'')+'<button class="btn ghost" id="hm">Home</button></div></section>'+
+   '<h2>Review of your answers</h2><p class="sub">Green is the correct answer. Red is what you picked.</p><div class="review">'+rows+'</div>';
+  document.getElementById("again").onclick=function(){start(t)};
+  var nb=document.getElementById("nx");if(nb)nb.onclick=function(){start(nxt)};
+  document.getElementById("hm").onclick=home}
+document.addEventListener('click',function(e){var im=e.target;if(im&&im.classList&&im.classList.contains('qimg')){var z=document.createElement('div');z.id='zm';z.innerHTML='<img src="'+im.src+'">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
+window.__cog={D:D,state:function(){return S}};
+home();
+})();
+</script></body></html>
