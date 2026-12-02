@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CogAT Practice Book</title>
+<title>Cogat 3rd grade Gifted and Talented Test Preparation</title>
 <style>
 :root{--btnink:#fff;--bg:#FBF7EC;--ink:#26304A;--card:#fff;--line:#E4DCC9;--indigo:#2B3A67;--coral:#E76F51;--teal:#2A9D8F}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--btnink:#1D2233;--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D}}
@@ -53,7 +53,7 @@ var D=window.COGAT,app=document.getElementById("app"),LT=["A","B","C","D","E"];
 var S={view:"home",t:null,i:0,res:[],picks:[],U:null};
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function byId(id){return D.filter(function(x){return x.id===id})[0]}
-function tname(t){return "CogAT Practice Test "+t.test}
+function tname(t){return "Cogat 3rd grade Gifted and Talented Test Preparation, Test "+t.test}
 function lastFor(t){var l=MPE.log().filter(function(r){return r.test===tname(t)&&r.section===t.name});var r=l[l.length-1];
   return r?"Last on this device: "+r.score+" of "+r.total+" ("+Math.round(r.score/r.total*100)+"%)"+(r.child?" by "+r.child:""):""}
 function opts(t){return{key:t.id,
@@ -61,7 +61,7 @@ function opts(t){return{key:t.id,
   resume:function(st){var t=byId(st.id);if(!t)return;S.t=t;S.i=st.i;S.res=st.res||[];S.picks=st.picks||[];S.view="test";S.U={c:null,checked:false};show()},
   exit:function(){home()}}}
 function home(){S.view="home";S.t=null;
-  var h='<a class="back" href="../">&larr; MPE home</a> &nbsp; <a class="back" href="../scores/">My Scores</a><h1>CogAT Practice Book</h1><p class="sub">Level 9 (Grade 3), Gateway Gifted Resources workbook. Each test is one section of the book. 341 questions in all.</p>';
+  var h='<a class="back" href="../">&larr; MPE home</a> &nbsp; <a class="back" href="../scores/">My Scores</a><h1>Cogat 3rd grade Gifted and Talented Test Preparation</h1><p class="sub">Level 9 (Grade 3), Gateway Gifted Resources workbook. Each test is one section of the book. 341 questions in all.</p>';
   [1,2].forEach(function(n){
     h+='<h2>Practice Test '+n+(n===1?' (Workbook Format)':'')+'</h2>';
     D.filter(function(t){return t.test===n}).forEach(function(t){
