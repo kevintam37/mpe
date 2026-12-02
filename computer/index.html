@@ -39,7 +39,7 @@ label.m input{width:24px;height:24px;flex:none}
 </head><body><div class="w" id="app"></div>
 <script>
 var app=document.getElementById('app'),kid=null,lv=1;
-var KIDS={Haylen:[1,'Starter: big steps with read-aloud'],Winston:[2,'Explorer'],Evelyn:[2,'Explorer'],Levin:[3,'Challenge: includes keyboard shortcuts']};
+var KIDS={Haylen:[1,'Starter: big steps with read-aloud'],Winston:[2,'Explorer'],Evelyn:[2,'Explorer'],Levin:[3,'Challenge: includes keyboard shortcuts'],Elaine:[2,'Explorer'],Kevin:[3,'Challenge: includes keyboard shortcuts']};
 function h(s){app.innerHTML=s;window.scrollTo(0,0)}
 function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}
 function $(i){return document.getElementById(i)}

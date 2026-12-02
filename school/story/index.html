@@ -67,7 +67,7 @@ const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=rnd(i+
 const sample=(a,n)=>shuffle(a).slice(0,n);
 
 /* ---------- saved data (one profile per child) ---------- */
-const NAMES=['Winston','Evelyn'];
+const NAMES=['Winston','Evelyn','Elaine','Kevin'];
 const blank=()=>({title:'',who:'',want:'',but:'',so:'',bw:'',bl:'',bt:'',bp:'',e1:'',e2:'',e3:'',t1:'First',t2:'Next',t3:'Then',fix:'',feel:'',db:'',dm:'',de:'',chk:{},step:1});
 let DB={cur:'Winston',tab:'example',p:{}};
 try{const j=JSON.parse(localStorage.getItem('ss_v1')||'null');if(j&&typeof j==='object')DB=Object.assign(DB,j)}catch(e){}
