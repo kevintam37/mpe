@@ -48,7 +48,7 @@ select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);
 .ri img{width:100%;height:auto;border-radius:6px;background:#fff;margin:6px 0;cursor:zoom-in}
 .ri pre{white-space:pre-wrap;font:inherit;margin:4px 0}
 .model{background:rgba(42,157,143,.12);border-radius:10px;padding:8px 10px;margin:6px 0}
-.exp{font-size:14px;line-height:1.45;opacity:.9;white-space:pre-wrap;margin-top:6px}
+.exp{font-size:14px;line-height:1.45;opacity:.9;white-space:pre-wrap;margin-top:6px}.exp .eh{font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:10px 0 2px;opacity:.75}.exp .eh:first-child{margin-top:0}.expl{margin-top:8px}.expl summary{cursor:pointer;font-weight:700}
 #zm{position:fixed;inset:0;background:rgba(0,0,0,.88);overflow:auto;z-index:99999;cursor:zoom-out;padding:8px}#zm img{width:min(1000px,100%);display:block;margin:0 auto;background:#fff;border-radius:8px}
 .note{font-size:12px;opacity:.65;margin-top:22px;line-height:1.4}
 </style><script src="../mpe-theme.js"></script></head><body><div class="w" id="app"></div>
@@ -134,7 +134,7 @@ function results(){S.view="results";saved=false;window.scrollTo(0,0);var p=S.p,t
     else{r+='<div class="ri na"><b>'+(q.lab?esc(q.lab):'Question '+q.n+' - Written answer (not graded)')+'</b>'+(S.tx[q.n]&&S.tx[q.n].trim()?'<div class="fl">You wrote:</div><pre>'+esc(S.tx[q.n])+'</pre>':'<div class="fl">You did not type an answer.</div>')+'<div class="fl">Compare your answer with the book key below.</div>'}
     if(q.tw)r+='<div class="fl">'+esc(q.tw)+' (written, not graded). '+(S.tx[q.n+"b"]&&S.tx[q.n+"b"].trim()?'You wrote:</div><pre>'+esc(S.tx[q.n+"b"])+'</pre>':'You did not type an answer.</div>');
     if(q.xi&&k!=="s")r+='<details><summary>Book explanation</summary><img src="'+q.xi+'" alt="Explanation"></details>';
-    if(q.x)r+='<details><summary>Explanation</summary><div class="exp">'+esc(q.x)+'</div></details>';
+    if(q.x){var ba=q.fx||q.st||"";r+='<details class="expl"><summary>Explanation</summary><div class="exp"><div class="eh">Question</div>'+(q.xt?esc(q.xt):"")+'<div class="eh">Book answer</div>'+esc(ba.replace(/^#\s*/,""))+'<div class="eh">How to solve it</div>'+esc(q.x)+'</div></details>'}
     return r+'</div>'}).join("")+kh;
   function upd(){var ty=tally();document.getElementById("sc").textContent=ty.sc+" / "+ty.tot+" · "+(ty.tot?Math.round(ty.sc/ty.tot*100):0)+"%";
     var pct=ty.tot?ty.sc/ty.tot*100:0;document.getElementById("msg").innerHTML='<h2 style="margin-top:4px">'+(needSelf&&!saved?"Mark the check-yourself questions, then save.":pct===100?"Perfect score!":pct>=90?"Excellent work!":pct>=70?"Good job. A little more practice.":"Keep practicing. Look at the answers below, then try again.")+'</h2>';
