@@ -122,7 +122,7 @@ function results(){S.view="results";saved=false;window.scrollTo(0,0);var p=S.p,t
     else if(k==="o"){var ok2=correct(q);r+='<div class="ri '+(ok2?"ok":"no")+'"><b>Question '+q.n+(ok2?" - correct":" - not quite")+'</b><div class="fl">Correct order: '+q.od.split("").join(", ")+(ok2?"":" &middot; you put: "+esc(((S.a[q.n]||[]).join(", "))||"nothing"))+'</div>'}
     else if(k==="s"){r+='<div class="ri na" data-self="'+q.n+'"><b>Question '+q.n+' - Check yourself</b>'+(S.tx[q.n]?'<div class="fl">You wrote:</div><pre>'+esc(S.tx[q.n])+'</pre>':'')+'<div class="model"><b>Model answer</b><pre>'+esc(q.s)+'</pre></div><div class="row"><button class="btn ghost" data-m="1" data-n="'+q.n+'">I got it right</button><button class="btn ghost" data-m="0" data-n="'+q.n+'">I missed it</button></div>'}
     else{r+='<div class="ri na"><b>Question '+q.n+' - Written answer (not graded)</b>'+(S.tx[q.n]&&S.tx[q.n].trim()?'<div class="fl">You wrote:</div><pre>'+esc(S.tx[q.n])+'</pre>':'<div class="fl">You did not type an answer.</div>')+'<div class="fl">Compare your answer with the book key below.</div>'}
-    if(q.xi&&k!=="w")r+='<details><summary>Book explanation</summary><img src="'+q.xi+'" alt="Explanation"></details>';
+    if(q.xi)r+='<details><summary>Book explanation</summary><img src="'+q.xi+'" alt="Explanation"></details>';
     if(q.x)r+='<details><summary>Explanation</summary><div class="exp">'+esc(q.x)+'</div></details>';
     return r+'</div>'}).join("")+kh;
   function upd(){var ty=tally();document.getElementById("sc").textContent=ty.sc+" / "+ty.tot+" · "+(ty.tot?Math.round(ty.sc/ty.tot*100):0)+"%";
