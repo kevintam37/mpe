@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NJSLA Grade 4 Full-Length Math Tests</title>
+<style>
+:root{--btnink:#fff;--bg:#FBF7EC;--ink:#26304A;--card:#fff;--line:#E4DCC9;--indigo:#2B3A67;--coral:#E76F51;--teal:#2A9D8F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--btnink:#1D2233;--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D}}
+:root[data-theme="dark"]{--btnink:#1D2233;--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0)}
+input.fi{width:100%;max-width:260px;box-sizing:border-box;margin-top:6px;padding:8px;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit}
+.model img{max-width:100%;display:block;margin-top:6px}
+textarea.tx{width:100%;box-sizing:border-box;margin-top:6px;padding:8px;font:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit;resize:vertical;min-height:70px}
+.w{max-width:700px;margin:0 auto;padding:52px 16px 60px}
+.w.wide{max-width:1180px}
+h1{font-size:22px;margin:0 0 2px;color:var(--indigo)}h2{font-size:17px;margin:22px 0 8px;color:var(--indigo)}h3{font-size:15px;margin:16px 0 6px}
+.sub{font-size:14px;opacity:.7;margin:0 0 12px}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{padding:12px 16px;border:none;border-radius:12px;background:var(--indigo);color:var(--btnink);font-weight:700;font-size:16px}
+.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.back{background:none;border:none;color:var(--indigo);font-weight:700;font-size:14px;padding:0 0 10px;text-decoration:none;display:inline-block}
+.sec{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;margin-bottom:9px}
+.sec small{font-weight:400;opacity:.65;font-size:13px}
+.sec .last{font-size:12px;font-weight:600;color:var(--teal);opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
+.tag{font-size:12px;font-weight:700;color:var(--coral)}
+.lay{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:1000px){.lay{grid-template-columns:minmax(0,1fr) 380px}.sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.pgs img{width:100%;height:auto;display:block;background:#fff;border-radius:8px;border:1px solid var(--line);margin:0 0 10px;cursor:zoom-in}
+.q{border-top:1px solid var(--line);padding:10px 0}
+.q:first-of-type{border-top:none}
+.qn{font-weight:800;font-size:15px;margin-bottom:6px}
+.fl{font-size:13px;opacity:.75;margin:6px 0 4px}
+.lt{display:flex;gap:6px;flex-wrap:wrap}
+.opt{min-width:42px;padding:9px 6px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:17px;font-weight:800;text-align:center}
+.opt.sel{border-color:var(--indigo);background:rgba(128,128,128,.18)}
+.opt.right{border-color:var(--teal);background:rgba(42,157,143,.2)}.opt.wrong{border-color:var(--coral);background:rgba(231,111,81,.2)}
+.pick{font-size:12px;opacity:.65;margin-left:4px;align-self:center}
+textarea,input[type=text]{width:100%;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:60px}
+select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.score{font-size:36px;font-weight:800;color:var(--indigo)}
+.ri{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.ri.ok{border-left:6px solid var(--teal)}.ri.no{border-left:6px solid var(--coral)}.ri.na{border-left:6px solid var(--line)}
+.ri img{width:100%;height:auto;border-radius:6px;background:#fff;margin:6px 0;cursor:zoom-in}
+.ri pre{white-space:pre-wrap;font:inherit;margin:4px 0}
+.model{background:rgba(42,157,143,.12);border-radius:10px;padding:8px 10px;margin:6px 0}
+.exp{font-size:14px;line-height:1.45;opacity:.9;white-space:pre-wrap;margin-top:6px}
+#zm{position:fixed;inset:0;background:rgba(0,0,0,.88);overflow:auto;z-index:99999;cursor:zoom-out;padding:8px}#zm img{width:min(1000px,100%);display:block;margin:0 auto;background:#fff;border-radius:8px}
+.note{font-size:12px;opacity:.65;margin-top:22px;line-height:1.4}
+</style><script src="../mpe-theme.js"></script></head><body><div class="w" id="app"></div>
+<script src="../mpe-track.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.G4FM,app=document.getElementById("app"),BOOK="NJSLA Grade 4 Full-Length Math Tests";
+var S={view:"home",t:null,p:null,a:{},tx:{},self:{}};
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function find(id){for(var i=0;i<D.sections.length;i++)for(var j=0;j<D.sections[i].tests.length;j++){var t=D.sections[i].tests[j];for(var k=0;k<t.parts.length;k++)if(t.parts[k].id===id)return{t:t,p:t.parts[k]}}}
+function tname(t){return BOOK+", "+t.chap}
+function lastFor(t,p){var l=MPE.log().filter(function(r){return r.test===tname(t)&&r.section===p.name});var r=l[l.length-1];
+  return r?"Last on this device: "+r.score+" of "+r.total+" ("+Math.round(r.score/r.total*100)+"%)"+(r.child?" by "+r.child:""):""}
+function qkind(q){return q.sc?"s":q.fx!=null?"x":q.w||q.sw?"w":q.s!=null?"s":q.od?"o":"c"}
+function graded(q){var k=qkind(q);return k!=="w"}
+function setEq(a,b){a=(a||"").split("").sort().join("");b=(b||"").split("").sort().join("");return a===b}
+function nm(s){return String(s==null?"":s).toLowerCase().replace(/[\u00d7*]/g,"x").replace(/[\s,$]/g,"").replace(/(degrees?|\u00b0|units?|miles?|feet|foot|ft|inches|inch|cm|mm|km|kg|g|m|in)$/,"")}
+function xok(q){var t=S.tx[q.n]||"";if(!t.trim())return false;var d=String(q.fx),acc=[nm(d),nm(d.split("=").pop())];return acc.indexOf(nm(t))>=0||acc.indexOf(nm(t.split("=").pop()))>=0}
+function correct(q){var A=S.a[q.n]||[],k=qkind(q);
+  if(k==="c")return q.f.every(function(f,i){return setEq(A[i],f.k)});
+  if(k==="o")return q.od.split("").every(function(c,i){return A[i]===c});
+  if(k==="x")return xok(q)||S.self[q.n]===1;
+  if(k==="s")return S.self[q.n]===1;return false}
+function opts(p){return{key:p.id,
+  getState:function(){return(S.view==="test")?{label:p.name,id:p.id,a:S.a,tx:S.tx}:null},
+  resume:function(st){var f=find(st.id);if(!f)return;S.t=f.t;S.p=f.p;S.a=st.a||{};S.tx=st.tx||{};S.self={};S.view="test";show()},
+  exit:function(){home()}}}
+function qrange(p){return p.q[0].n+"-"+p.q[p.q.length-1].n}
+function home(){S.view="home";S.t=S.p=null;
+  var h='<a class="back" href="../">&larr; MPE home</a> &nbsp; <a class="back" href="../scores/">My Scores</a><h1>'+esc(BOOK)+'</h1><p class="sub">Seven full-length practice tests from the Horace J. Sullivan book, scanned for family practice. Each test has 36 questions. Read the scanned pages, then tap or type your answers on the answer sheet.</p>';
+  D.sections.forEach(function(sec){h+='<h2>'+esc(sec.name)+'</h2>';
+    sec.tests.forEach(function(t){var p=t.parts[0],lf=lastFor(t,p),g=p.q.filter(function(q){return graded(q)}).length,w=p.q.length-g;
+      h+='<button class="sec" data-go="'+p.id+'">'+esc(t.name)+'<small>'+p.q.length+' questions</small>'+(lf?'<span class="last">'+esc(lf)+'</span>':'')+'</button>'})});
+  h+='<p class="note">Pages and answer keys come from the book. Typed answers are checked by the computer when they match the book answer exactly; you can count your own if it means the same. Tables, drawings and explanations are marked by you after you compare with the book answer.</p>';
+  app.className="w";app.innerHTML=h;
+  [].forEach.call(app.querySelectorAll("[data-go]"),function(b){b.onclick=function(){var f=find(b.getAttribute("data-go"));start(f.t,f.p)}})}
+function start(t,p){S.t=t;S.p=p;S.a={};S.tx={};S.self={};S.view="test";MPE.begin(opts(p));show()}
+function letters(q,fi,f,pre){var A=(S.a[q.n]=S.a[q.n]||[]),cur=A[fi]||"",m=f.k.length;
+  return '<div class="lt">'+f.o.split("").map(function(l){var c="opt";if(pre){if(f.k.indexOf(l)>=0)c+=" right";else if(cur.indexOf(l)>=0)c+=" wrong"}else if(cur.indexOf(l)>=0)c+=" sel";
+    return '<button class="'+c+'"'+(pre?" disabled":' data-q="'+q.n+'" data-f="'+fi+'" data-l="'+l+'"')+'>'+l+'</button>'}).join("")+(m>1&&!pre?'<span class="pick">pick '+m+'</span>':'')+'</div>'}
+function sheet(){var p=S.p,h='<section class="card sheet"><div class="tag">Answer sheet &middot; '+esc(p.name)+'</div>';
+  p.q.forEach(function(q){var k=qkind(q);h+='<div class="q"><div class="qn">'+q.n+'</div>';
+    if(k==="c")q.f.forEach(function(f,i){if(f.l)h+='<div class="fl">'+esc(f.l)+'</div>';h+=letters(q,i,f,false)});
+    else if(k==="o"){h+='<div class="fl">Put the steps in order (1 to '+q.od.length+')</div><div class="row">';
+      q.od.split("").forEach(function(c,i){var A=S.a[q.n]||[];h+='<label>'+(i+1)+' <select data-o="'+q.n+'" data-i="'+i+'"><option value="">-</option>'+"ABCDE".slice(0,q.od.length).split("").map(function(l){return '<option'+(A[i]===l?" selected":"")+'>'+l+'</option>'}).join("")+'</select></label>'});h+='</div>'}
+    else if(k==="x"){h+='<div class="fl">Type your answer</div><input type="text" class="fi" data-tx="'+q.n+'" value="'+esc(S.tx[q.n]||"")+'" placeholder="Answer" autocomplete="off">'}
+    else if(k==="s"){h+='<div class="fl">Type or write your answer. After you check, compare it with the book answer and mark yourself.</div><textarea class="tx" rows="3" placeholder="Type your answer (or do it on paper)" data-tx="'+q.n+'">'+esc(S.tx[q.n]||"")+'</textarea>'}
+    else{h+='<div class="fl">Written answer (not graded). Type your answer here, then compare it with the book key after you check.</div><textarea class="tx" rows="3" placeholder="Type your answer or sentence" data-tx="'+q.n+'">'+esc(S.tx[q.n]||"")+'</textarea>'}
+    if(q.tw)h+='<div class="fl">'+esc(q.tw)+' (written, not graded). Type your answer:</div><textarea class="tx" rows="3" placeholder="Type your answer or sentence" data-tx="'+q.n+'b">'+esc(S.tx[q.n+"b"]||"")+'</textarea>';
+    h+='</div>'});
+  h+='<div class="row" style="margin-top:10px"><button class="btn" id="chk">Check my answers</button><button class="btn ghost" id="quit">Home</button></div></section>';return h}
+function show(){window.scrollTo(0,0);var p=S.p;
+  var h='<a class="back" href="#" id="bk">&larr; Back</a> <span class="tag">'+esc(S.t.chap)+' &middot; '+esc(p.name)+'</span><div class="lay"><div class="pgs"><p class="sub">Tap a page to enlarge it.</p>'+p.pages.map(function(u){return '<img loading="lazy" class="pg" src="'+u+'" alt="Book page">'}).join("")+'</div>'+sheet()+'</div>';
+  app.className="w wide";app.innerHTML=h;
+  document.getElementById("bk").onclick=function(e){e.preventDefault();if(confirm("Go back home? Use the yellow Save button first if you want to continue later."))home()};
+  bind()}
+function rerenderSheet(){var old=document.querySelector(".sheet"),sc=old.scrollTop,y=window.pageYOffset;var d=document.createElement("div");d.innerHTML=sheet();var n=d.firstChild;old.parentNode.replaceChild(n,old);n.scrollTop=sc;window.scrollTo(0,y);bind()}
+function bind(){var p=S.p;
+  [].forEach.call(app.querySelectorAll(".sheet [data-l]"),function(b){b.onclick=function(){var q=p.q.filter(function(x){return x.n==b.getAttribute("data-q")})[0],fi=+b.getAttribute("data-f"),f=q.f[fi],A=(S.a[q.n]=S.a[q.n]||[]),cur=A[fi]||"",l=b.getAttribute("data-l");
+    if(f.k.length===1)cur=cur===l?"":l;else{cur=cur.indexOf(l)>=0?cur.replace(l,""):cur+l;if(cur.length>f.k.length)cur=cur.slice(1)}
+    A[fi]=cur;MPE.autosave();rerenderSheet()}});
+  [].forEach.call(app.querySelectorAll(".sheet [data-o]"),function(s){s.onchange=function(){var n=s.getAttribute("data-o"),A=(S.a[n]=S.a[n]||[]);A[+s.getAttribute("data-i")]=s.value;MPE.autosave()}});
+  [].forEach.call(app.querySelectorAll(".sheet [data-tx]"),function(t){t.oninput=function(){S.tx[t.getAttribute("data-tx")]=t.value}});
+  document.getElementById("chk").onclick=function(){var un=p.q.filter(function(q){var k=qkind(q);if(k==="c")return q.f.some(function(f,i){return !((S.a[q.n]||[])[i])});if(k==="o")return q.od.split("").some(function(c,i){return !((S.a[q.n]||[])[i])});if(k==="x")return !(S.tx[q.n]||"").trim();return false}).length;
+    if(un&&!confirm(un+" question"+(un>1?"s have":" has")+" no answer yet. Check anyway?"))return;results()};
+  document.getElementById("quit").onclick=function(){if(confirm("Go back home? Use the yellow Save button first if you want to continue later."))home()}}
+var saved=false;
+function tally(){var p=S.p,tot=0,sc=0;p.q.forEach(function(q){if(graded(q)){tot++;if(correct(q))sc++}});return{sc:sc,tot:tot}}
+function results(){S.view="results";saved=false;window.scrollTo(0,0);var p=S.p,t=S.t;
+  var needSelf=p.q.some(function(q){var k=qkind(q);return k==="s"||(k==="x"&&!xok(q))});
+  var h='<section class="card"><div class="tag">'+esc(tname(t))+' &middot; '+esc(p.name)+'</div><div class="score" id="sc"></div><div id="msg"></div><div class="row" id="acts"></div></section><h2>Review of your answers</h2><p class="sub">Green is the correct answer. Red is what you picked.'+(needSelf?' For the questions marked "Check yourself", compare with the book answer and tap whether you got it right.':'')+'</p><div id="rv"></div>';
+  app.className="w";app.innerHTML=h;
+  var rv=document.getElementById("rv");
+  var kh=p.kp&&p.kp.length?'<h3>Book answer key and explanations</h3><div class="ri">'+p.kp.map(function(u){return '<img loading="lazy" src="'+u+'" alt="Answer key page">'}).join("")+'</div>':'';
+  rv.innerHTML=p.q.map(function(q){var k=qkind(q),r='';
+    if(k==="c"){var ok=correct(q);r+='<div class="ri '+(ok?"ok":"no")+'"><b>Question '+q.n+(ok?" - correct":" - not quite")+'</b>'+q.f.map(function(f,i){return (f.l?'<div class="fl">'+esc(f.l)+'</div>':'')+letters(q,i,f,true)}).join("");
+      r+=q.f.map(function(f,i){var A=(S.a[q.n]||[])[i]||"";return A&&!setEq(A,f.k)?'<div class="fl">'+(f.l?esc(f.l)+': ':'')+'you picked '+esc(A)+', correct is '+esc(f.k)+'</div>':(!A?'<div class="fl">'+(f.l?esc(f.l)+': ':'')+'no answer, correct is '+esc(f.k)+'</div>':'')}).join("")}
+    else if(k==="o"){var ok2=correct(q);r+='<div class="ri '+(ok2?"ok":"no")+'"><b>Question '+q.n+(ok2?" - correct":" - not quite")+'</b><div class="fl">Correct order: '+q.od.split("").join(", ")+(ok2?"":" &middot; you put: "+esc(((S.a[q.n]||[]).join(", "))||"nothing"))+'</div>'}
+    else if(k==="s"){r+='<div class="ri na" data-self="'+q.n+'"><b>Question '+q.n+' - Check yourself</b>'+(S.tx[q.n]&&S.tx[q.n].trim()?'<div class="fl">You wrote:</div><pre>'+esc(S.tx[q.n])+'</pre>':'<div class="fl">You did not type an answer.</div>')+'<div class="model"><b>Book answer</b>'+(q.st?'<pre>'+esc(q.st)+'</pre>':'')+(q.xi?'<img src="'+q.xi+'" alt="Book answer">':'')+'</div><div class="row"><button class="btn ghost" data-m="1" data-n="'+q.n+'">I got it right</button><button class="btn ghost" data-m="0" data-n="'+q.n+'">I missed it</button></div>'}
+    else if(k==="x"){var okx=correct(q);r+='<div class="ri '+(okx?"ok":"no")+'" data-x="'+q.n+'"><b>Question '+q.n+(okx?" - correct":" - not quite")+'</b><div class="fl">You typed: '+esc((S.tx[q.n]||"").trim()||"(nothing)")+'</div><div class="fl">Book answer: '+esc(q.fx)+'</div>'+(xok(q)?'':'<div class="row"><button class="btn ghost" data-cnt="'+q.n+'">My answer means the same: count it right</button></div>')}
+    else{r+='<div class="ri na"><b>Question '+q.n+' - Written answer (not graded)</b>'+(S.tx[q.n]&&S.tx[q.n].trim()?'<div class="fl">You wrote:</div><pre>'+esc(S.tx[q.n])+'</pre>':'<div class="fl">You did not type an answer.</div>')+'<div class="fl">Compare your answer with the book key below.</div>'}
+    if(q.tw)r+='<div class="fl">'+esc(q.tw)+' (written, not graded). '+(S.tx[q.n+"b"]&&S.tx[q.n+"b"].trim()?'You wrote:</div><pre>'+esc(S.tx[q.n+"b"])+'</pre>':'You did not type an answer.</div>');
+    if(q.xi&&k!=="s")r+='<details><summary>Book explanation</summary><img src="'+q.xi+'" alt="Explanation"></details>';
+    if(q.x)r+='<details><summary>Explanation</summary><div class="exp">'+esc(q.x)+'</div></details>';
+    return r+'</div>'}).join("")+kh;
+  function upd(){var ty=tally();document.getElementById("sc").textContent=ty.sc+" / "+ty.tot+" · "+(ty.tot?Math.round(ty.sc/ty.tot*100):0)+"%";
+    var pct=ty.tot?ty.sc/ty.tot*100:0;document.getElementById("msg").innerHTML='<h2 style="margin-top:4px">'+(needSelf&&!saved?"Mark the check-yourself questions, then save.":pct===100?"Perfect score!":pct>=90?"Excellent work!":pct>=70?"Good job. A little more practice.":"Keep practicing. Look at the answers below, then try again.")+'</h2>';
+    [].forEach.call(rv.querySelectorAll("[data-self]"),function(el){var n=+el.getAttribute("data-self"),v=S.self[n];el.className="ri "+(v===1?"ok":v===0?"no":"na");
+      [].forEach.call(el.querySelectorAll("[data-m]"),function(b){b.style.borderColor=(+b.getAttribute("data-m")===v)?"var(--indigo)":""})});
+    [].forEach.call(rv.querySelectorAll("[data-x]"),function(el){var n=+el.getAttribute("data-x"),q=p.q.filter(function(z){return z.n===n})[0],ok=correct(q);el.className="ri "+(ok?"ok":"no");el.querySelector("b").textContent="Question "+n+(ok?" - correct":" - not quite")})}
+  [].forEach.call(rv.querySelectorAll("[data-cnt]"),function(b){b.onclick=function(){if(saved)return;S.self[+b.getAttribute("data-cnt")]=1;b.style.display="none";upd()}});
+  [].forEach.call(rv.querySelectorAll("[data-m]"),function(b){b.onclick=function(){if(saved)return;S.self[+b.getAttribute("data-n")]=+b.getAttribute("data-m");upd()}});
+  function acts(){var nxt=nextPart(),a='';
+    if(!saved)a+='<button class="btn" id="sv">Save my score</button>';
+    a+='<button class="btn ghost" id="again">Try again</button>'+(nxt?'<button class="btn ghost" id="nx">Next: '+esc(nxt.p.name)+'</button>':'')+'<button class="btn ghost" id="hm">Home</button>';
+    var el=document.getElementById("acts");el.innerHTML=a;
+    var sv=document.getElementById("sv");if(sv)sv.onclick=save;
+    document.getElementById("again").onclick=function(){start(t,p)};
+    var nb=document.getElementById("nx");if(nb)nb.onclick=function(){start(nxt.t,nxt.p)};
+    document.getElementById("hm").onclick=home}
+  function save(){var ty=tally();saved=true;MPE.finish({test:tname(t),section:p.name,score:ty.sc,total:ty.tot});upd();acts()}
+  upd();acts();if(!needSelf)save()}
+function nextPart(){var all=[];D.sections.forEach(function(s){s.tests.forEach(function(t){t.parts.forEach(function(p){all.push({t:t,p:p})})})});for(var i=0;i<all.length;i++)if(all[i].p===S.p)return all[i+1];return null}
+document.addEventListener('click',function(e){var im=e.target;if(im&&im.tagName==="IMG"&&(im.classList.contains("pg")||im.closest(".ri"))){var z=document.createElement('div');z.id='zm';z.innerHTML='<img src="'+im.src+'">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
+window.__g4fm={D:D,state:function(){return S}};
+home();
+})();
+</script></body></html>
