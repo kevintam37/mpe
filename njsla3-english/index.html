@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NJSLA Grade 3 English Practice</title>
+<title>NJSLA Grade 3 Practice English</title>
 <style>
 :root{--btnink:#fff;--bg:#FBF7EC;--ink:#26304A;--card:#fff;--line:#E4DCC9;--indigo:#2B3A67;--coral:#E76F51;--teal:#2A9D8F}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--btnink:#1D2233;--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D}}
@@ -74,7 +74,7 @@ function opts(p){return{key:p.id,
   exit:function(){home()}}}
 function qrange(p){return p.q[0].n+"-"+p.q[p.q.length-1].n}
 function home(){S.view="home";S.t=S.p=null;
-  var h='<a class="back" href="../">&larr; MPE home</a> &nbsp; <a class="back" href="../scores/">My Scores</a><h1>'+esc(BOOK)+'</h1><p class="sub">Lumos Learning workbook, scanned for family practice. One short test per lesson, in table of contents order. Read the scanned pages, then tap your answers on the answer sheet.</p>';
+  var h='<a class="back" href="../">&larr; MPE home</a> &nbsp; <a class="back" href="../scores/">My Scores</a><h1>NJSLA Grade 3 Practice English</h1><p class="sub">Lumos Learning workbook, scanned for family practice. One short test per lesson, in table of contents order. Read the scanned pages, then tap your answers on the answer sheet.</p>';
   D.sections.forEach(function(sec){h+='<h2>'+esc(sec.name)+'</h2>';
     sec.tests.forEach(function(t){var p=t.parts[0],lf=lastFor(t,p),g=p.q.filter(function(q){return graded(q)}).length,w=p.q.length-g;
       h+='<button class="sec" data-go="'+p.id+'">'+esc(t.name)+'<small>'+g+' multiple-choice questions'+(w?' &middot; '+w+' written':'')+'</small>'+(lf?'<span class="last">'+esc(lf)+'</span>':'')+'</button>'})});
