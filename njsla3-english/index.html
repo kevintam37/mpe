@@ -9,6 +9,7 @@
 :root[data-theme="dark"]{--btnink:#1D2233;--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0)}
+textarea.tx{width:100%;box-sizing:border-box;margin-top:6px;padding:8px;font:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit;resize:vertical;min-height:70px}
 .w{max-width:700px;margin:0 auto;padding:52px 16px 60px}
 .w.wide{max-width:1180px}
 h1{font-size:22px;margin:0 0 2px;color:var(--indigo)}h2{font-size:17px;margin:22px 0 8px;color:var(--indigo)}h3{font-size:15px;margin:16px 0 6px}
@@ -89,7 +90,7 @@ function sheet(){var p=S.p,h='<section class="card sheet"><div class="tag">Answe
     if(k==="c")q.f.forEach(function(f,i){if(f.l)h+='<div class="fl">'+esc(f.l)+'</div>';h+=letters(q,i,f,false)});
     else if(k==="o"){h+='<div class="fl">Put the steps in order (1 to '+q.od.length+')</div><div class="row">';
       q.od.split("").forEach(function(c,i){var A=S.a[q.n]||[];h+='<label>'+(i+1)+' <select data-o="'+q.n+'" data-i="'+i+'"><option value="">-</option>'+"ABCDE".split("").map(function(l){return '<option'+(A[i]===l?" selected":"")+'>'+l+'</option>'}).join("")+'</select></label>'});h+='</div>'}
-    else{h+='<div class="fl">Written answer: do it on paper (not graded).</div>'}
+    else{h+='<div class="fl">Written answer (not graded). Type your answer here, then compare it with the book key after you check.</div><textarea class="tx" rows="3" placeholder="Type your answer or sentence" data-tx="'+q.n+'">'+esc(S.tx[q.n]||"")+'</textarea>'}
     h+='</div>'});
   h+='<div class="row" style="margin-top:10px"><button class="btn" id="chk">Check my answers</button><button class="btn ghost" id="quit">Home</button></div></section>';return h}
 function show(){window.scrollTo(0,0);var p=S.p;
@@ -120,7 +121,7 @@ function results(){S.view="results";saved=false;window.scrollTo(0,0);var p=S.p,t
       r+=q.f.map(function(f,i){var A=(S.a[q.n]||[])[i]||"";return A&&!setEq(A,f.k)?'<div class="fl">'+(f.l?esc(f.l)+': ':'')+'you picked '+esc(A)+', correct is '+esc(f.k)+'</div>':(!A?'<div class="fl">'+(f.l?esc(f.l)+': ':'')+'no answer, correct is '+esc(f.k)+'</div>':'')}).join("")}
     else if(k==="o"){var ok2=correct(q);r+='<div class="ri '+(ok2?"ok":"no")+'"><b>Question '+q.n+(ok2?" - correct":" - not quite")+'</b><div class="fl">Correct order: '+q.od.split("").join(", ")+(ok2?"":" &middot; you put: "+esc(((S.a[q.n]||[]).join(", "))||"nothing"))+'</div>'}
     else if(k==="s"){r+='<div class="ri na" data-self="'+q.n+'"><b>Question '+q.n+' - Check yourself</b>'+(S.tx[q.n]?'<div class="fl">You wrote:</div><pre>'+esc(S.tx[q.n])+'</pre>':'')+'<div class="model"><b>Model answer</b><pre>'+esc(q.s)+'</pre></div><div class="row"><button class="btn ghost" data-m="1" data-n="'+q.n+'">I got it right</button><button class="btn ghost" data-m="0" data-n="'+q.n+'">I missed it</button></div>'}
-    else{r+='<div class="ri na"><b>Question '+q.n+' - Written answer (not graded)</b><div class="fl">Compare your answer with the book key below.</div>'}
+    else{r+='<div class="ri na"><b>Question '+q.n+' - Written answer (not graded)</b>'+(S.tx[q.n]&&S.tx[q.n].trim()?'<div class="fl">You wrote:</div><pre>'+esc(S.tx[q.n])+'</pre>':'<div class="fl">You did not type an answer.</div>')+'<div class="fl">Compare your answer with the book key below.</div>'}
     if(q.xi&&k!=="w")r+='<details><summary>Book explanation</summary><img src="'+q.xi+'" alt="Explanation"></details>';
     if(q.x)r+='<details><summary>Explanation</summary><div class="exp">'+esc(q.x)+'</div></details>';
     return r+'</div>'}).join("")+kh;
