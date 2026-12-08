@@ -11,6 +11,26 @@
 
   function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function s(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // Test-name translator: old saved names are kept as they are and shown under the new names.
+  var NAME_MAP = [
+    ['NJSLA Grade 5 English, Math & Science 3-in-1', 'NJSLA Grade 5 English & Math & Science 3-in-1'],
+    ['NJSLA Grade 4 Practice English', 'NJSLA Grade 4 English Practice'],
+    ['NJSLA Grade 4 Practice Math', 'NJSLA Grade 4 Math Practice'],
+    ['100 Days of Word Problems: Real-Life Numbers (Addition and Subtraction)', '100 Days of Word Problems: Real-Life Numbers (+-)'],
+    ['100 Days of Word Problems: Real-Life Numbers Book II', '100 Days of Word Problems: Real-Life Numbers Book II (+-x÷)']
+  ];
+  var G3_CH = ['Chapter 1 Operations and Algebraic Thinking', 'Chapter 2 Number & Operations in Base Ten', 'Chapter 3 Number & Operations - Fractions', 'Chapter 4 Measurement and Data', 'Chapter 5 Geometry'];
+  function canon(t) {
+    t = String(t == null ? '' : t);
+    for (var i = 0; i < NAME_MAP.length; i++) {
+      if (t.indexOf(NAME_MAP[i][1]) === 0) return t;
+      if (t.indexOf(NAME_MAP[i][0]) === 0) return NAME_MAP[i][1] + t.slice(NAME_MAP[i][0].length);
+    }
+    if (G3_CH.indexOf(t) >= 0) return 'NJSLA Grade 3 Math Practice, ' + t;
+    return t;
+  }
+  function canonRows(a) { return a.map(function (r) { if (!r || typeof r !== 'object') return r; var c = {}; for (var k in r) c[k] = r[k]; c.test = canon(r.test); return c; }); }
   function jget(k, d) { try { var v = JSON.parse(g(k)); return v == null ? d : v; } catch (e) { return d; } }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function device() {
@@ -232,7 +252,7 @@
         id: A.id,
         ts: new Date().toISOString(),
         child: info.child || A.child || g('mpe_child') || '',
-        test: info.test || document.title,
+        test: canon(info.test || document.title),
         section: info.section || '',
         score: Number(info.score) || 0,
         total: Number(info.total) || 0,
@@ -241,7 +261,7 @@
       };
       var log = jget('mpe_log', []);
       var pct = rec.total ? Math.round(rec.score / rec.total * 100) : null;
-      var prev = log.filter(function (r) { return r.child === rec.child && r.test === rec.test && r.section === rec.section && r.total; })
+      var prev = log.filter(function (r) { return r.child === rec.child && canon(r.test) === rec.test && r.section === rec.section && r.total; })
         .map(function (r) { return Math.round(r.score / r.total * 100); });
       log.push(rec);
       s('mpe_log', JSON.stringify(log.slice(-1000)));
@@ -253,8 +273,9 @@
       toast(msg);
       return rec;
     },
-    log: function () { return jget('mpe_log', []); },
-    queued: function () { return jget('mpe_q', []); },
+    log: function () { return canonRows(jget('mpe_log', [])); },
+    canon: canon,
+    queued: function () { return canonRows(jget('mpe_q', [])); },
     pending: function () { return jget('mpe_q', []).length; },
     flush: flush
   };

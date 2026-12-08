@@ -64,7 +64,7 @@ function fixTime(v){v=String(v==null?'':v);
  var d=new Date(v);if(isNaN(d))return v;
  return new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)}
 function render(rows,from){
- rows=rows.map(function(r){r.date=fixDate(r.date);r.time=fixTime(r.time);return r});
+ rows=rows.map(function(r){r.date=fixDate(r.date);r.time=fixTime(r.time);r.test=MPE.canon(r.test);return r});
  var out=document.getElementById('out');
  if(!rows.length){out.innerHTML='<div class="card"><div class="empty">No test results yet for '+esc(cur)+'.<br>Finish a test and it will show up here.</div></div>';return}
  var withPct=rows.filter(function(r){return r.percent!==''&&r.percent!=null});
