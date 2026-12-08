@@ -20,7 +20,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .back{background:none;border:none;color:var(--indigo);font-weight:700;font-size:14px;padding:0 0 10px;text-decoration:none;display:inline-block}
 .sec{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;margin-bottom:9px}
 .sec small{font-weight:400;opacity:.65;font-size:13px}
-.sec .last{font-size:12px;font-weight:600;color:var(--teal);opacity:1}
+.bts{display:flex;flex-direction:column;gap:3px;margin-top:5px;align-items:center}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}.sec .last{font-size:12px;font-weight:600;color:var(--teal);opacity:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 12px}.bar i{display:block;height:100%;background:var(--teal)}
 .tag{font-size:12px;font-weight:700;color:var(--coral)}
@@ -60,13 +60,18 @@ function opts(t){return{key:t.id,
   getState:function(){return(S.view==="test"&&S.t&&S.i<S.t.q.length)?{label:"question "+(S.i+1)+" of "+S.t.q.length,id:S.t.id,i:S.i,res:S.res,picks:S.picks}:null},
   resume:function(st){var t=byId(st.id);if(!t)return;S.t=t;S.i=st.i;S.res=st.res||[];S.picks=st.picks||[];S.view="test";S.U={c:null,checked:false};show()},
   exit:function(){home()}}}
+var BTC={Levin:"#2F6FDE",Winston:"#17803B",Evelyn:"#D13C87",Haylen:"#7B3FC4",Elaine:"#C26A00",Kevin:"#5B6570"},BTK=["Levin","Winston","Evelyn","Haylen","Elaine","Kevin"],BEST={},BSRC=[];
+function bestAdd(rs){rs.forEach(function(r){if(!r||!r.total||!BTC[r.child])return;var k=MPE.canon(r.test)+"||"+r.section,pc=Math.round(r.score/r.total*100);(BEST[k]=BEST[k]||{})[r.child]=Math.max(BEST[k][r.child]||0,pc)})}
+function bestRebuild(){BEST={};bestAdd(BSRC);bestAdd(MPE.log());bestAdd(MPE.queued())}
+function fillTags(){[].forEach.call(document.querySelectorAll(".bts"),function(e){var b=BEST[e.getAttribute("data-k")]||{};e.innerHTML=BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+b[n]+"%</span>"}).join("")})}
+function loadBest(){bestRebuild();fillTags();var u=MPE.url();if(!u)return;fetch(u).then(function(r){return r.json()}).then(function(j){BSRC=j.rows||[];bestRebuild();fillTags()}).catch(function(){})}
 function home(){S.view="home";S.t=null;
   var h='<a class="back" href="../">&larr; MPE home</a> &nbsp; <a class="back" href="../scores/">My Scores</a><h1>Cogat 3rd grade Practice Test</h1><p class="sub">Level 9 (Grade 3), Forms 7 and 8, Origins Publications. One full practice test split by topic into 9 short tests. 170 questions in all.</p>';
   D.forEach(function(t){
     var lf=lastFor(t);
-    h+='<button class="sec" data-go="'+t.id+'">'+esc(t.name)+'<small>'+t.q.length+' questions</small>'+(lf?'<span class="last">'+esc(lf)+'</span>':'')+'</button>'});
+    h+='<button class="sec" data-go="'+t.id+'">'+esc(t.name)+'<small>'+t.q.length+' questions</small>'+'<span class="bts" data-k="'+esc(tname(t)+'||'+t.name)+'"></span>'+'</button>'});
   h+='<p class="note">Questions and pictures are scanned from the Origins Publications CogAT Grade 3 Level 9 practice test for family practice. Answer keys come from the book.</p>';
-  app.innerHTML=h;
+  app.innerHTML=h;setTimeout(loadBest,0);
   [].forEach.call(app.querySelectorAll("[data-go]"),function(b){b.onclick=function(){start(byId(b.getAttribute("data-go")))}})}
 function start(t){S.t=t;S.i=0;S.res=[];S.picks=[];S.view="test";S.U={c:null,checked:false};MPE.begin(opts(t));show()}
 function show(){window.scrollTo(0,0);var t=S.t,q=t.q[S.i],U=S.U,n=t.q.length;

@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .back{background:none;border:none;color:var(--indigo);font-weight:700;font-size:14px;padding:0 0 10px;text-decoration:none;display:inline-block}
 .sec{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;margin-bottom:9px}
 .sec small{font-weight:400;opacity:.65;font-size:13px}
-.sec .last{font-size:12px;font-weight:600;color:var(--teal);opacity:1}
+.bts{display:flex;flex-direction:column;gap:3px;margin-top:5px;align-items:center}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}.sec .last{font-size:12px;font-weight:600;color:var(--teal);opacity:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
 .tag{font-size:12px;font-weight:700;color:var(--coral)}
 .lay{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
@@ -73,13 +73,18 @@ function opts(p){return{key:p.id,
   resume:function(st){var f=find(st.id);if(!f)return;S.t=f.t;S.p=f.p;S.a=st.a||{};S.tx=st.tx||{};S.self={};S.view="test";show()},
   exit:function(){home()}}}
 function qrange(p){return p.q[0].n+"-"+p.q[p.q.length-1].n}
+var BTC={Levin:"#2F6FDE",Winston:"#17803B",Evelyn:"#D13C87",Haylen:"#7B3FC4",Elaine:"#C26A00",Kevin:"#5B6570"},BTK=["Levin","Winston","Evelyn","Haylen","Elaine","Kevin"],BEST={},BSRC=[];
+function bestAdd(rs){rs.forEach(function(r){if(!r||!r.total||!BTC[r.child])return;var k=MPE.canon(r.test)+"||"+r.section,pc=Math.round(r.score/r.total*100);(BEST[k]=BEST[k]||{})[r.child]=Math.max(BEST[k][r.child]||0,pc)})}
+function bestRebuild(){BEST={};bestAdd(BSRC);bestAdd(MPE.log());bestAdd(MPE.queued())}
+function fillTags(){[].forEach.call(document.querySelectorAll(".bts"),function(e){var b=BEST[e.getAttribute("data-k")]||{};e.innerHTML=BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+b[n]+"%</span>"}).join("")})}
+function loadBest(){bestRebuild();fillTags();var u=MPE.url();if(!u)return;fetch(u).then(function(r){return r.json()}).then(function(j){BSRC=j.rows||[];bestRebuild();fillTags()}).catch(function(){})}
 function home(){S.view="home";S.t=S.p=null;
   var h='<a class="back" href="../">&larr; MPE home</a> &nbsp; <a class="back" href="../scores/">My Scores</a><h1>NJSLA Grade 3 English Practice</h1><p class="sub">Lumos Learning workbook, scanned for family practice. One short test per lesson, in table of contents order. Read the scanned pages, then tap your answers on the answer sheet.</p>';
   D.sections.forEach(function(sec){h+='<h2>'+esc(sec.name)+'</h2>';
     sec.tests.forEach(function(t){var p=t.parts[0],lf=lastFor(t,p),g=p.q.filter(function(q){return graded(q)}).length,w=p.q.length-g;
-      h+='<button class="sec" data-go="'+p.id+'">'+esc(t.name)+'<small>'+g+' multiple-choice questions'+(w?' &middot; '+w+' written':'')+'</small>'+(lf?'<span class="last">'+esc(lf)+'</span>':'')+'</button>'})});
+      h+='<button class="sec" data-go="'+p.id+'">'+esc(t.name)+'<small>'+g+' multiple-choice questions'+(w?' &middot; '+w+' written':'')+'</small>'+'<span class="bts" data-k="'+esc(tname(t)+'||'+p.name)+'"></span>'+'</button>'})});
   h+='<p class="note">Pages and answer keys come from the book. Written-answer questions are not graded by the computer: compare your answer with the book key shown after you check.</p>';
-  app.className="w";app.innerHTML=h;
+  app.className="w";app.innerHTML=h;setTimeout(loadBest,0);
   [].forEach.call(app.querySelectorAll("[data-go]"),function(b){b.onclick=function(){var f=find(b.getAttribute("data-go"));start(f.t,f.p)}})}
 function start(t,p){S.t=t;S.p=p;S.a={};S.tx={};S.self={};S.view="test";MPE.begin(opts(p));show()}
 function letters(q,fi,f,pre){var A=(S.a[q.n]=S.a[q.n]||[]),cur=A[fi]||"",m=f.k.length;
