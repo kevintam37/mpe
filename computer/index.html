@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:var(--indigo)}
 .opt.ok{border-color:var(--teal);background:rgba(42,157,143,.2)}.opt.no{border-color:var(--coral);background:rgba(231,111,81,.2)}
 label.m{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;font-size:17px}
 label.m input{width:24px;height:24px;flex:none}
-</style>
+.bts{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;justify-content:center}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}</style>
 <script src="../mpe-theme.js"></script>
 <script src="../mpe-track.js"></script>
 </head><body><div class="w" id="app"></div>
@@ -49,9 +49,14 @@ function wireNav(){on('menuBtn',menu)}
 function home(){if(window.speechSynthesis)speechSynthesis.cancel();
  h('<p><a href="../">← MPE home</a></p><h1>Computer Skills</h1><p>Lesson 1: Meet Windows 11. Who is learning?</p>'+Object.keys(KIDS).map(function(k){return '<button class="big" data-k="'+k+'">'+k+'<small>'+KIDS[k][1]+'</small></button>'}).join('')+'<p><a href="lessons.html">Go to Lessons 2 to 7 →</a></p>');
  app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){kid=b.dataset.k;lv=KIDS[kid][0];menu()}})}
+var BTC={Levin:"#2F6FDE",Winston:"#17803B",Evelyn:"#D13C87",Haylen:"#7B3FC4",Elaine:"#C26A00",Kevin:"#5B6570"},BTK=["Levin","Winston","Evelyn","Haylen","Elaine","Kevin"];
+function btRows(cb){function loc(){try{return window.MPE?MPE.log().concat(MPE.queued()):[]}catch(e){return[]}}cb(loc());var u=window.MPE&&MPE.url();if(u)fetch(u).then(function(r){return r.json()}).then(function(j){cb((j.rows||[]).concat(loc()))}).catch(function(){})}
+function btChips(b,pre){return BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+(pre||"")+b[n]+(pre?"":"%")+"</span>"}).join("")}
+function btAttr(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function btFill(){btRows(function(rows){var B={};rows.forEach(function(r){if(!r||r.test!=="Computer Skills: Meet Windows 11"||r.section!=="Lesson 1 quiz"||!BTC[r.child]||!r.total)return;var v=Math.round(r.score/r.total*100);B[r.child]=Math.max(B[r.child]||0,v)});[].forEach.call(document.querySelectorAll(".bts[data-q]"),function(e){e.innerHTML=btChips(B)})})}
 function menu(){if(window.speechSynthesis)speechSynthesis.cancel();
- h('<h1>Hi, '+kid+'!</h1><p>Do these in order.</p><button class="big" id="a">1. Learn<small>Picture cards</small></button><button class="big" id="b">2. Practice<small>A pretend Windows desktop</small></button><button class="big" id="c">3. Quiz<small>Show what you know</small></button><button class="big" id="d">4. Real mission<small>On a real Windows 11 computer, with a grown-up</small></button><button class="btn alt" id="e">Change child</button>');
- on('a',function(){learn(0)});on('b',practice);on('c',quiz);on('d',mission);on('e',home)}
+ h('<h1>Hi, '+kid+'!</h1><p>Do these in order.</p><button class="big" id="a">1. Learn<small>Picture cards</small></button><button class="big" id="b">2. Practice<small>A pretend Windows desktop</small></button><button class="big" id="c">3. Quiz<small>Show what you know</small><span class="bts" data-q="1"></span></button><button class="big" id="d">4. Real mission<small>On a real Windows 11 computer, with a grown-up</small></button><button class="btn alt" id="e">Change child</button>');
+ on('a',function(){learn(0)});on('b',practice);on('c',quiz);on('d',mission);on('e',home);setTimeout(btFill,0)}
 var CARDS=[
 ['🖥️','Windows is the manager','Windows is the operating system. It runs your apps, saves your files and works the screen and keyboard.','Your Chromebook has its own manager called ChromeOS.',1],
 ['🔘','Start button','The Start button is on the taskbar at the bottom. Click it to find apps. The Windows key on the keyboard opens it too.','On a Chromebook you use the Launcher.',1],

@@ -52,7 +52,7 @@ canvas{display:block;width:100%;border-radius:14px;background:#0b1030;touch-acti
 .flag{position:absolute;right:2px;top:0;font-size:22px;line-height:34px}
 .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:900;color:var(--indigo);background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:18px}
 .note{font-size:12.5px;opacity:.65;line-height:1.45;margin-top:18px}
-</style><script src="../../mpe-theme.js"></script></head><body>
+.bts{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;justify-content:center}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}</style><script src="../../mpe-theme.js"></script></head><body>
 <div class="wrap" id="app"></div>
 <script src="../../mpe-track.js"></script>
 <script>
@@ -151,6 +151,11 @@ addEventListener('keydown',e=>{
 
 /* ---------- menu ---------- */
 const OPT={rain:{set:'home',speed:'normal'},pop:{set:'home'},race:{lvl:'rookie'}};
+var BTC={Levin:"#2F6FDE",Winston:"#17803B",Evelyn:"#D13C87",Haylen:"#7B3FC4",Elaine:"#C26A00",Kevin:"#5B6570"},BTK=["Levin","Winston","Evelyn","Haylen","Elaine","Kevin"];
+function btRows(cb){function loc(){try{return window.MPE?MPE.log().concat(MPE.queued()):[]}catch(e){return[]}}cb(loc());var u=window.MPE&&MPE.url();if(u)fetch(u).then(function(r){return r.json()}).then(function(j){cb((j.rows||[]).concat(loc()))}).catch(function(){})}
+function btChips(b,pre){return BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+(pre||"")+b[n]+(pre?"":"%")+"</span>"}).join("")}
+function btAttr(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function btFill(){btRows(function(rows){var B={};rows.forEach(function(r){if(!r||r.test!=="Typing Quest"||!BTC[r.child]||!/^Lesson: /.test(r.section||""))return;var k=r.section.slice(8).replace(/ \(\d+ words\/min\)$/,""),v=Math.round(r.score/(r.total||100)*100);(B[k]=B[k]||{})[r.child]=Math.max(B[k][r.child]||0,v)});[].forEach.call(document.querySelectorAll(".bts[data-k]"),function(e){e.innerHTML=btChips(B[e.getAttribute("data-k")]||{})})})}
 function menu(){
  stop();mode='menu';const p=P(),total=Object.values(p.stars).reduce((a,b)=>a+b,0);
  const bestRain=Math.max(0,...Object.keys(p.best).filter(k=>k.startsWith('rain_')).map(k=>p.best[k])),
@@ -161,14 +166,14 @@ function menu(){
  <div class="tip">🧘 <b>Before you start:</b> sit tall, keep your wrists floating, rest your pointer fingers on the bumps on <b>F</b> and <b>J</b>, and look at the screen, not your hands. A little every day (10 to 15 minutes) beats one long session. <b>Accuracy first, speed later.</b> ⭐ ${total} stars so far.</div>
  <h2>Learn the keys</h2><div class="grid">`;
  LESSONS.forEach((L,i)=>{const s=p.stars[L.id]||0,lock=i>0&&!(p.stars[LESSONS[i-1].id]>0)&&!p.unlock;
-  h+=`<button class="card ${lock?'lock':''}" data-a="lesson" data-v="${i}" ${lock?'disabled':''}><span class="ic">${lock?'🔒':L.emoji}</span><b>${i+1}. ${L.name}</b><small>${L.desc}</small><span class="st">${stars(s)}</span></button>`});
+  h+=`<button class="card ${lock?'lock':''}" data-a="lesson" data-v="${i}" ${lock?'disabled':''}><span class="ic">${lock?'🔒':L.emoji}</span><b>${i+1}. ${L.name}</b><small>${L.desc}</small><span class="st">${stars(s)}</span><span class="bts" data-k="${btAttr(L.name)}"></span></button>`});
  h+=`</div><h2>Play games</h2><div class="grid">
  <button class="card game" data-a="setup" data-v="pop"><span class="ic">🎈</span><b>Balloon Pop</b><small>Pop letter balloons. Colors show which finger to use. Great for beginners.</small><small>${bestPop?'Best: '+stars(bestPop):''}</small></button>
  <button class="card game" data-a="setup" data-v="rain"><span class="ic">🚀</span><b>Word Rain</b><small>Zap falling words before they land. Gets faster each level.</small><small>${bestRain?'Best score: '+bestRain:''}</small></button>
  <button class="card game" data-a="setup" data-v="race"><span class="ic">🏎️</span><b>Turbo Race</b><small>Type a sentence to drive your car and beat the bots.</small><small>${bestRace<9?'Best place: '+bestRace:''}</small></button></div>
  <div class="pills" style="margin-top:20px"><button class="pill" data-a="sound">Sound: ${DB.sound?'on':'off'}</button><button class="pill" data-a="kb">Keyboard guide: ${DB.kb?'on':'off'}</button><button class="pill" data-a="unlock">${p.unlock?'Lock lessons again':'Parent: unlock all lessons'}</button></div>
  <p class="note">Each lesson unlocks the next one when you earn at least 1 star (85% accuracy). Press Esc any time to go back to this menu. Progress is saved in this browser for each child.</p>`;
- app.innerHTML=h}
+ app.innerHTML=h;setTimeout(btFill,0)}
 
 function setup(g){
  stop();mode='setup';const D=SETUPS[g],o=OPT[g];

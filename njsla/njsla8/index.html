@@ -57,7 +57,7 @@ details.subj>summary small{display:block;font-weight:400;font-size:13px;color:va
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-size:.95em;margin:0 2px}
 .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
 .opts svg,.pics svg{max-width:100%;height:auto}
-</style><script src="../../mpe-theme.js"></script></head><body>
+.bts{display:flex;flex-direction:column;gap:3px;margin-top:5px;align-items:flex-start}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}</style><script src="../../mpe-theme.js"></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--indigo)" stroke-width="3"/></pattern></defs></svg>
 <div class="wrap">
 <a class="back" id="up" href="../../">← Study Practice</a>
@@ -99,18 +99,23 @@ const isNum=s=>/^-?\d*\.?\d+$/.test(s);
 function txtOK(q,v){const n=normA(v);if(!n)return false;return q.acc.some(a=>{const m=normA(a);return m===n||(q.num&&isNum(n)&&isNum(m)&&Math.abs(parseFloat(n)-parseFloat(m))<1e-9)})}
 const correctText=q=>q.t==='mc'?LT[q.a]+' '+plain(q.opts[q.a]):q.t==='multi'?q.a.map(j=>LT[j]+' '+plain(q.opts[j])).join('; '):q.t==='txt'?q.acc[0]:'(compare with the checklist)';
 
+var BTC={Levin:"#2F6FDE",Winston:"#17803B",Evelyn:"#D13C87",Haylen:"#7B3FC4",Elaine:"#C26A00",Kevin:"#5B6570"},BTK=["Levin","Winston","Evelyn","Haylen","Elaine","Kevin"],BEST={},BSRC=[];
+function bestAdd(rs){rs.forEach(function(r){if(!r||!r.total||!BTC[r.child])return;var k=MPE.canon(r.test)+"||"+r.section,pc=Math.round(r.score/r.total*100);(BEST[k]=BEST[k]||{})[r.child]=Math.max(BEST[k][r.child]||0,pc)})}
+function bestRebuild(){BEST={};bestAdd(BSRC);bestAdd(MPE.log());bestAdd(MPE.queued())}
+function fillTags(){[].forEach.call(document.querySelectorAll(".bts"),function(e){var b=BEST[e.getAttribute("data-k")]||{};e.innerHTML=BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+b[n]+"%</span>"}).join("")})}
+function loadBest(){bestRebuild();fillTags();var u=MPE.url();if(!u)return;fetch(u).then(function(r){return r.json()}).then(function(j){BSRC=j.rows||[];bestRebuild();fillTags()}).catch(function(){})}
 function home(){lesson=null;$('up').style.display='';
  $('sub').textContent='Math, ELA and Science practice · Set #'+seed;
  const sc=loadScores();
- const card=(k,big)=>{const l=LES[k],s=sc[l.id];return `<button class="les${big?' big':''}" onclick="start(${k})"><span>${l.name}</span><small>${l.qs.length} questions${s!=null?' · last score '+s+'%':''}</small></button>`};
+ const card=(k,big)=>{const l=LES[k],s=sc[l.id];return `<button class="les${big?' big':''}" onclick="start(${k})"><span>${l.name}</span><small>${l.qs.length} questions</small><span class="bts" data-k="${esc(MPE.canon(document.title)+'||'+l.name)}"></span></button>`};
  let h=`<div class="newbox"><button class="nb" onclick="newSet()">🔄 New questions</button><div class="small" style="margin-top:8px">Tap for a fresh set of questions any time (daily or weekly). The set stays the same until you tap it again.</div></div>`;
  h+=`<div class="grp">Start here</div><div class="list">${card(0,1)}</div>`;
  NJ.subjects.forEach((s,si)=>{
   const tps=NJ.topics.map((t,ti)=>({t,ti})).filter(x=>x.t.subj===s.id);
-  h+=`<details class="subj"><summary>${s.name}<small>${s.blurb} · ${tps.length} topics</small></summary><div class="list">${card(1+si,1)}${tps.map(x=>{const l=LES[4+x.ti-0+0],sv=sc[x.t.id];return `<button class="les" onclick="start(${4+x.ti})"><span>${x.t.name}</span><small>${x.t.desc} · ${LES[4+x.ti].qs.length} questions${sv!=null?' · last score '+sv+'%':''}</small></button>`}).join('')}</div></details>`;
+  h+=`<details class="subj"><summary>${s.name}<small>${s.blurb} · ${tps.length} topics</small></summary><div class="list">${card(1+si,1)}${tps.map(x=>{const l=LES[4+x.ti-0+0],sv=sc[x.t.id];return `<button class="les" onclick="start(${4+x.ti})"><span>${x.t.name}</span><small>${x.t.desc} · ${LES[4+x.ti].qs.length} questions</small><span class="bts" data-k="${esc(MPE.canon(document.title)+'||'+LES[4+x.ti].name)}"></span></button>`}).join('')}</div></details>`;
  });
  h+=`<p class="note">These practice questions are original and written in the style of the New Jersey Student Learning Assessments (NJSLA) for Grade 8. They are not official test items. Use the topic lists to practice one skill at a time, or take a full practice test.</p>`;
- $('st').innerHTML=h;}
+ $('st').innerHTML=h;setTimeout(loadBest,0)}
 function newSet(){let s=newSeed();while(s===seed)s=newSeed();seed=s;ls('seed',String(seed));LES=buildSets(seed);home();window.scrollTo(0,0)}
 function mpeOpts(k){var L=LES[k];return{key:(L&&L.id)||String(k),
  getState:function(){if(lesson===null||!LES[lesson]||i>=LES[lesson].qs.length)return null;return{label:'question '+(i+1)+' of '+LES[lesson].qs.length,seed:(typeof seed!=='undefined'?seed:0),lesson:lesson,i:i,answered:answered}},
