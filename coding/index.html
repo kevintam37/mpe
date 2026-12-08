@@ -19,7 +19,7 @@ button:disabled{opacity:.4}.main{background:var(--indigo);color:var(--onind);bor
 .blk{background:#FFD166;color:#26304A;border-color:#c99a20;min-width:46px}.blk.run{outline:4px solid #E76F51}
 .loop{display:flex;flex-wrap:wrap;gap:5px;align-items:center;border:3px solid #9b6bd6;border-radius:12px;padding:5px}.loop.sel{background:rgba(155,107,214,.2)}
 #msg{min-height:26px;font-weight:800;margin:6px 0}#sync{font-size:12px;opacity:.7}
-</style>
+.bts{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;justify-content:center}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}</style>
 <script src="../mpe-theme.js"></script>
 <script src="../mpe-track.js"></script>
 </head><body><div class="w" id="app"></div>
@@ -118,14 +118,19 @@ function home(){running++;kid=null;clearTimeout(timer);
  app.innerHTML='<p><a href="../">← MPE home</a></p><h1>🤖 Coding Quest</h1><p>Who is coding?</p>'+Object.keys(KIDS).map(function(k){return '<button class="big" data-k="'+k+'">'+k+'</button>'}).join('');
  app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){kid=b.dataset.k;S=readLocal()||fresh();app.innerHTML='<h1>Loading '+kid+'’s game…</h1>';
   var done=0,go=function(){if(!done){done=1;menu()}};sync().then(go);setTimeout(go,5000)}})}
+var BTC={Levin:"#2F6FDE",Winston:"#17803B",Evelyn:"#D13C87",Haylen:"#7B3FC4",Elaine:"#C26A00",Kevin:"#5B6570"},BTK=["Levin","Winston","Evelyn","Haylen","Elaine","Kevin"];
+function btRows(cb){function loc(){try{return window.MPE?MPE.log().concat(MPE.queued()):[]}catch(e){return[]}}cb(loc());var u=window.MPE&&MPE.url();if(u)fetch(u).then(function(r){return r.json()}).then(function(j){cb((j.rows||[]).concat(loc()))}).catch(function(){})}
+function btChips(b,pre){return BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+(pre||"")+b[n]+(pre?"":"%")+"</span>"}).join("")}
+function btAttr(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function btFill(){var dn=DIFF[S.diff];btRows(function(rows){var B={};rows.forEach(function(r){var m=r&&r.test==="Coding Quest"&&BTC[r.child]&&/^World (\d+) \u00b7 Level (\d+) \u00b7 (.+)$/.exec(r.section||"");if(!m||m[3]!==dn)return;var w=m[1]-1,l=m[2];B[w]=B[w]||{};B[w][r.child]=B[w][r.child]||{};B[w][r.child][l]=Math.max(B[w][r.child][l]||0,+r.score||0)});[].forEach.call(document.querySelectorAll(".bts[data-w]"),function(e){var b=B[e.getAttribute("data-w")]||{},o={};for(var c in b){var t=0;for(var l in b[c])t+=b[c][l];if(t)o[c]=t}e.innerHTML=btChips(o,"\u2B50 ")})})}
 function unlocked(w,d){return (S.open[w+'-'+d]||1)}
 function menu(){running++;
  app.innerHTML='<h1>Hi, '+kid+'!</h1><div id="sync">'+cloud+'</div>'+(S.updated?'<button class="big main" id="cont">▶ Continue<small>World '+(S.world+1)+' · Level '+S.level+' · '+DIFF[S.diff]+'</small></button>':'')+
  '<h2>Difficulty (change anytime)</h2><div class="row">'+DIFF.map(function(n,i){return '<button data-d="'+i+'" class="'+(i===S.diff?'on':'')+'">'+n+'</button>'}).join('')+'</div><h2>Pick a world</h2>'+
- WORLDS.map(function(t,w){var s=0;for(var k in S.stars)if(k.indexOf(w+'-'+S.diff+'-')===0)s+=S.stars[k];return '<button class="big" data-w="'+w+'">World '+(w+1)+'<small>'+t+' · up to level '+unlocked(w,S.diff)+' · ⭐ '+s+'</small></button>'}).join('')+'<button id="who">Change child</button>';
+ WORLDS.map(function(t,w){var s=0;for(var k in S.stars)if(k.indexOf(w+'-'+S.diff+'-')===0)s+=S.stars[k];return '<button class="big" data-w="'+w+'">World '+(w+1)+'<small>'+t+' · up to level '+unlocked(w,S.diff)+' · ⭐ '+s+'</small><span class="bts" data-w="'+w+'"></span></button>'}).join('')+'<button id="who">Change child</button>';
  if($('cont'))$('cont').onclick=function(){play(S.world,S.level)};
  app.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){S.diff=+b.dataset.d;S.level=unlocked(S.world,S.diff);save();menu()}});
- app.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){levels(+b.dataset.w)}});$('who').onclick=function(){sync();home()}}
+ app.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){levels(+b.dataset.w)}});$('who').onclick=function(){sync();home()};setTimeout(btFill,0)}
 function levels(w){var m=unlocked(w,S.diff),h='';for(var i=1;i<=m;i++)h+='<button data-n="'+i+'">'+i+' '+'⭐'.repeat(S.stars[w+'-'+S.diff+'-'+i]||0)+'</button>';
  app.innerHTML='<button id="back">← Menu</button><h1>World '+(w+1)+' · '+DIFF[S.diff]+'</h1><p>'+WORLDS[w]+'. Levels never run out.</p><div class="row">'+h+'</div>';
  $('back').onclick=menu;app.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){play(w,+b.dataset.n)}})}
