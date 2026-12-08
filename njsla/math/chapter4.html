@@ -44,7 +44,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 .navwrap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.navbox{width:28px;height:28px;border-radius:7px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}.navbox.cur{border-color:var(--indigo);box-shadow:0 0 0 2px var(--indigo) inset}.navbox.done{background:var(--line);color:var(--ink);opacity:.75}.navbox.done.ok{background:rgba(42,157,143,.28);border-color:var(--teal);opacity:1}.navbox.done.no{background:rgba(255,107,74,.28);border-color:var(--coral);opacity:1}.opt.miss{border-color:var(--teal);border-style:dashed}
 .revh{margin:22px 0 8px;font-size:16px;color:var(--indigo)}.rev{text-align:left}.ri{border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.45}.ri.nor{border-left-color:var(--coral)}.rh{font-weight:700}.mk{font-size:18px;font-weight:800}.okr .mk{color:var(--teal)}.nor .mk{color:var(--coral)}.rq{opacity:.7;margin:2px 0 4px}.rc{color:var(--teal)}
 .score{font-size:46px;font-weight:800;color:var(--indigo);text-align:center}.c{text-align:center}.small{font-size:13px;opacity:.7}
-</style><script src="../../mpe-theme.js"></script></head><body><div class="wrap">
+.bts{display:flex;flex-direction:column;gap:3px;margin-top:5px;align-items:flex-start}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}</style><script src="../../mpe-theme.js"></script></head><body><div class="wrap">
 <h1>Chapter 4 Measurement and Data</h1><p class="sub" id="sub">Pick a lesson to practice</p>
 <div class="stage" id="st"></div>
 </div>
@@ -290,8 +290,13 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const correctText=q=>q.t==='mc'?LT[q.a]+' '+q.opts[q.a]:q.t==='multi'?q.a.map(j=>LT[j]+' '+q.opts[j]).join('; '):q.t==='self'?q.model:(q.show||'');
 const norm=s=>s.toLowerCase().replace(/\s+/g,'').replace(/[×*]/g,'x');
+var BTC={Levin:"#2F6FDE",Winston:"#17803B",Evelyn:"#D13C87",Haylen:"#7B3FC4",Elaine:"#C26A00",Kevin:"#5B6570"},BTK=["Levin","Winston","Evelyn","Haylen","Elaine","Kevin"],BEST={},BSRC=[];
+function bestAdd(rs){rs.forEach(function(r){if(!r||!r.total||!BTC[r.child])return;var k=MPE.canon(r.test)+"||"+r.section,pc=Math.round(r.score/r.total*100);(BEST[k]=BEST[k]||{})[r.child]=Math.max(BEST[k][r.child]||0,pc)})}
+function bestRebuild(){BEST={};bestAdd(BSRC);bestAdd(MPE.log());bestAdd(MPE.queued())}
+function fillTags(){[].forEach.call(document.querySelectorAll(".bts"),function(e){var b=BEST[e.getAttribute("data-k")]||{};e.innerHTML=BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+b[n]+"%</span>"}).join("")})}
+function loadBest(){bestRebuild();fillTags();var u=MPE.url();if(!u)return;fetch(u).then(function(r){return r.json()}).then(function(j){BSRC=j.rows||[];bestRebuild();fillTags()}).catch(function(){})}
 function home(){stopTimer();lesson=null;$('sub').textContent='Pick a lesson to practice';
- $('st').innerHTML=`<div class="list">${LES.map((l,k)=>`<button class="les" onclick="start(${k})"><span>${l.name}</span><small>${l.qs.length} questions</small></button>`).join('')}</div>`}
+ $('st').innerHTML=`<div class="list">${LES.map((l,k)=>`<button class="les" onclick="start(${k})"><span>${l.name}</span><small>${l.qs.length} questions</small><span class="bts" data-k="${esc(MPE.canon(document.title)+'||'+l.name)}"></span></button>`).join('')}</div>`;setTimeout(loadBest,0)}
 function mpeOpts(k){var L=LES[k];return{key:(L&&L.id)||String(k),
  getState:function(){if(lesson===null||!LES[lesson]||i>=LES[lesson].qs.length)return null;return{label:'question '+(i+1)+' of '+LES[lesson].qs.length,seed:(typeof seed!=='undefined'?seed:0),lesson:lesson,i:i,answered:answered}},
  resume:function(st){if(typeof seed!=='undefined'&&st.seed&&st.seed!==seed){seed=st.seed;ls('seed',String(seed));LES=buildSets(seed)}lesson=st.lesson;i=st.i;answered=st.answered||{};pending=null;lastGiven='';selMC=null;if(typeof picked!=='undefined')picked.clear();if(typeof stopTimer==='function')stopTimer();var u=document.getElementById('up');if(u)u.style.display='none';show();window.scrollTo(0,0)},
