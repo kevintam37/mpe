@@ -77,6 +77,7 @@ body.rdon .sheet{max-height:calc(100vh - 230px)}
 <script src="../mpe-track.js"></script>
 <script src="data.js"></script>
 <script src="tts1.js"></script>
+<script src="tts2.js"></script>
 <script>
 (function(){
 var D=window.G3,app=document.getElementById("app"),BOOK="NJSLA Grade 3 English Practice";
@@ -84,7 +85,7 @@ var S={view:"home",t:null,p:null,a:{},tx:{},self:{}};
 function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 
 /* ===== Read aloud ===== */
-var TT=window.TTS1||{},RK={v:"njsla3_voice",r:"njsla3_rate"},RD={items:[],i:0,on:false,paused:false,label:"",tok:0};
+var TT=Object.assign({},window.TTS1||{},window.TTS2||{}),RK={v:"njsla3_voice",r:"njsla3_rate"},RD={items:[],i:0,on:false,paused:false,label:"",tok:0};
 function lg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
 function lsv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function enV(){try{return speechSynthesis.getVoices().filter(function(v){return/^en/i.test(v.lang)})}catch(e){return[]}}
