@@ -76,7 +76,7 @@ textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:
 .check li{margin:6px 0;font-weight:700}
 .check .y{color:var(--good)}.check .n{color:var(--bad)}
 .small{font-size:.9rem;color:var(--muted);font-weight:600}
-</style>
+.bts{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}</style>
 <script src="../../mpe-theme.js"></script></head>
 <body>
 <main id="app"></main>
@@ -464,14 +464,19 @@ function lastFor(t){var l=MPE.log().filter(function(r){return r.test==="Grammar 
   return r?"Last on this device: "+r.score+" of "+r.total+" ("+Math.round(r.score/r.total*100)+"%)"+(r.child?" by "+r.child:""):""}
 
 /* ---------- screens ---------- */
+var BTC={Levin:"#2F6FDE",Winston:"#17803B",Evelyn:"#D13C87",Haylen:"#7B3FC4",Elaine:"#C26A00",Kevin:"#5B6570"},BTK=["Levin","Winston","Evelyn","Haylen","Elaine","Kevin"];
+function btRows(cb){function loc(){try{return window.MPE?MPE.log().concat(MPE.queued()):[]}catch(e){return[]}}cb(loc());var u=window.MPE&&MPE.url();if(u)fetch(u).then(function(r){return r.json()}).then(function(j){cb((j.rows||[]).concat(loc()))}).catch(function(){})}
+function btChips(b){return BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+b[n]+"%</span>"}).join("")}
+function btAttr(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function btFill(){btRows(function(rows){var B={};rows.forEach(function(r){if(!r||!BTC[r.child]||!r.total)return;var k=r.test+"||"+r.section,v=Math.round(r.score/r.total*100);(B[k]=B[k]||{})[r.child]=Math.max(B[k][r.child]||0,v)});[].forEach.call(document.querySelectorAll(".bts[data-k]"),function(e){e.innerHTML=btChips(B[e.getAttribute("data-k")]||{})})})}
 function home(){S.view="home";S.topic=null;
   app.innerHTML='<div class="row"><a class="btn ghost" href="../" style="text-decoration:none">&larr; Spelling</a><a class="btn ghost" href="../../scores/" style="text-decoration:none">My Scores</a></div>'+
    '<div><div class="tag">Levin</div><h1>Grammar Practice</h1></div>'+
    '<p class="small" style="margin:-6px 0 0">Practice pages that match the school sample worksheets. Tap <b>New questions</b> any time for a fresh set.</p>'+
    '<div class="topics">'+TOPICS.map(function(t,i){var n=t.write?"1 paragraph":(genSet(t,seedFor(t.id)).length+" questions");
-    return '<section class="card topic"><h2>'+esc(t.name)+'</h2><p>'+esc(t.desc)+'</p><p>'+n+'</p><p class="last">'+esc(lastFor(t))+'</p><div class="row"><button class="btn" data-go="'+t.id+'">Start</button><button class="btn ghost" data-new="'+t.id+'">New questions</button></div></section>'}).join("")+'</div>';
+    return '<section class="card topic"><h2>'+esc(t.name)+'</h2><p>'+esc(t.desc)+'</p><p>'+n+'</p><div class="bts" data-k="'+btAttr('Grammar Practice||'+t.name)+'"></div><div class="row"><button class="btn" data-go="'+t.id+'">Start</button><button class="btn ghost" data-new="'+t.id+'">New questions</button></div></section>'}).join("")+'</div>';
   app.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){start(b.dataset.go,seedFor(b.dataset.go))}});
-  app.querySelectorAll("[data-new]").forEach(function(b){b.onclick=function(){newSeed(b.dataset.new);home()}})}
+  app.querySelectorAll("[data-new]").forEach(function(b){b.onclick=function(){newSeed(b.dataset.new);home()}});setTimeout(btFill,0)}
 
 function mpeOpts(t){return{key:t.id,
   getState:function(){
