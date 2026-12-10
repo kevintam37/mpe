@@ -8,6 +8,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 .w{max-width:460px;margin:0 auto;padding:52px 14px 30px}
 a{color:var(--ink);font-size:14px}h1{color:var(--indigo);margin:6px 0}
 #hi{font-size:16px;font-weight:800;color:var(--indigo)}
+#coins,#hi,#per,.buy div{overflow-wrap:anywhere;min-width:0}
 #coins{font-size:34px;font-weight:800}#per{opacity:.75;margin-bottom:8px}
 #tap svg{display:block;margin:auto;pointer-events:none}
 #tap{padding:0;line-height:0;width:210px;height:210px;border-radius:50%;border:6px solid #F4C95D;background:var(--card);cursor:pointer;touch-action:manipulation;user-select:none;margin:8px auto 16px;display:block}
@@ -54,7 +55,8 @@ var ITEMS=[
  {id:'universe',face:'🌠',name:'Universe Capy',what:'+100,000,000 oranges every second',cost:1000000000,tap:0,auto:100000000},
  {id:'diamond',face:'💎',name:'Diamond Paws',what:'+1,000,000,000 oranges each tap',cost:10000000000,tap:1000000000,auto:0},
  {id:'forever',face:'♾️',name:'Forever Capy',what:'+10,000,000,000 oranges every second',cost:100000000000,tap:0,auto:10000000000},
- {id:'mega',face:'🦸',name:'Mega Capy',what:'+100,000,000,000 oranges every second',cost:1000000000000,tap:0,auto:100000000000}];
+ {id:'mega',face:'🦸',name:'Mega Capy',what:'+100,000,000,000 oranges every second',cost:1000000000000,tap:0,auto:100000000000},
+ {id:'nano',face:'⚡',name:'Nano Capy',what:'+1,000 oranges every nanosecond',cost:1e21,tap:0,auto:1e12}];
 var $=function(i){return document.getElementById(i)},S={coins:0,own:{}};
 try{var v=JSON.parse(localStorage.getItem('capybara_clicker'));if(v&&v.own)S=v}catch(e){}
 function save(){try{localStorage.setItem('capybara_clicker',JSON.stringify(S))}catch(e){}}
