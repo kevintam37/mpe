@@ -63,7 +63,7 @@ var ITEMS=[
  {id:'diamond',face:'💎',name:'Diamond Paws',what:'+1,000,000,000 oranges each tap',cost:10000000000,tap:1000000000,auto:0},
  {id:'forever',face:'♾️',name:'Forever Capy',what:'+10,000,000,000 oranges every second',cost:100000000000,tap:0,auto:10000000000},
  {id:'mega',face:'🦸',name:'Mega Capy',what:'+100,000,000,000 oranges every second',cost:1000000000000,tap:0,auto:100000000000},
- {id:'nano',face:'⚡',name:'Nano Capy',what:'+1,000 oranges every nanosecond',cost:1e21,tap:0,auto:1e12}];
+ {id:'nano',face:'⚡',name:'Nano Capy',what:'+1,000,000 oranges every nanosecond',cost:1e21,tap:0,auto:1e15}];
 var $=function(i){return document.getElementById(i)},S={coins:0,own:{}},P=null,MEM={};
 var PLAYERS=['Levin','Winston','Evelyn','Haylen','Elaine','Kevin'];
 function save(){if(!P)return;MEM[P]=S;try{localStorage.setItem('capybara_clicker_'+P,JSON.stringify(S))}catch(e){}}
