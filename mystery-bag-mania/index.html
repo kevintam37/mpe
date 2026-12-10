@@ -29,9 +29,16 @@ input[type=text]{width:100%;box-sizing:border-box;padding:14px;font-size:20px;bo
 .fb{margin-top:12px;padding:12px 14px;border-radius:12px;line-height:1.5}.fb.ok{background:rgba(42,157,143,.18)}.fb.no{background:rgba(255,107,74,.18)}
 .dots{display:flex;justify-content:center;gap:12px;font-size:30px;margin-bottom:10px}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:10px}.who button{margin:0;color:#fff}
-.bag{font-size:130px;text-align:center;line-height:1.2;cursor:pointer;background:none;border:0;width:100%}
-.bag.go{animation:shake .9s ease-in-out}
-@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(14deg)}45%{transform:rotate(-12deg)}60%{transform:rotate(12deg)}80%{transform:scale(1.25)}}
+.bag{display:block;margin:6px auto 12px;padding:0;border:0;background:none;cursor:pointer;width:150px}
+.pk{display:block;position:relative;width:150px;height:210px}
+.pk i{position:absolute;left:0;right:0;font-style:normal;background:linear-gradient(135deg,#6a3fd1,#2f8fde 50%,#27c3a8)}
+.pk .tp{top:0;height:40px;clip-path:polygon(0 25%,10% 0,20% 25%,30% 0,40% 25%,50% 0,60% 25%,70% 0,80% 25%,90% 0,100% 25%,100% 100%,0 100%);border-bottom:3px dashed #fff;box-sizing:border-box}
+.pk .bd{top:40px;bottom:0;clip-path:polygon(0 0,100% 0,100% 94%,90% 100%,80% 94%,70% 100%,60% 94%,50% 100%,40% 94%,30% 100%,20% 94%,10% 100%,0 94%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;line-height:1.2}
+.pk .bd b{font-size:70px;color:#FFE27A;line-height:1.1}
+.bag.go .pk{animation:shake .5s ease-in-out}
+.bag.go .tp{animation:tear .45s ease-in .45s forwards}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes tear{to{transform:translate(60px,-50px) rotate(30deg);opacity:0}}
 .reveal{text-align:center;border-width:6px;animation:pop .45s ease-out}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .reveal .face{font-size:110px;line-height:1.25}.reveal h2{margin:6px 0;font-size:28px}
@@ -39,13 +46,13 @@ input[type=text]{width:100%;box-sizing:border-box;padding:14px;font-size:20px;bo
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin:8px 0 18px}
 .cell{border:3px solid var(--line);border-radius:14px;background:var(--card);text-align:center;padding:8px 4px;font-size:12px;font-weight:700;position:relative}
 .cell .face{font-size:40px;display:block}.cell.locked{opacity:.45}.cell em{position:absolute;top:3px;right:6px;font-style:normal;font-size:11px}
-@media (prefers-reduced-motion: reduce){.bag.go,.reveal{animation:none}}
+@media (prefers-reduced-motion: reduce){.bag.go .pk,.bag.go .tp,.reveal{animation:none}}
 </style>
 <script src="../mpe-theme.js"></script></head>
 <body><div class="w">
 <div class="top"><a class="back" href="../">← MPE home</a><span id="nav"></span></div>
-<h1>🎒 Mystery Bag Mania</h1>
-<p class="sub" id="sub">Answer 2 questions, open a bag!</p>
+<h1>🎴 Mystery Bag Mania</h1>
+<p class="sub" id="sub">Answer 2 questions, open a pack!</p>
 <main id="app"></main>
 </div>
 <script>
@@ -58,12 +65,12 @@ var SETS={
  g3:{label:"Twins' questions (3rd and 4th grade)",grades:[3,4],spell:'twins-spelling',words:true},
  k:{label:"Haylen's questions (Kindergarten)",grades:['k'],spell:'haylen-spelling',words:false,read:true}};
 var RAR=[
- {n:'Common',p:40,c:'#7A8294',list:'🐹 Pip the Hamster|🦆 Waddles the Duck|🧑‍🍳 Baker Ben|🤖 Beep Bot|🍞 Toaster Tom|🐌 Slowpoke Snail|🐞 Dotty Ladybug|🧢 Paperboy Pete|🧹 Dusty Bot|🐟 Goldie Fish'},
+ {n:'Common',p:30,c:'#7A8294',list:'🐹 Pip the Hamster|🦆 Waddles the Duck|🧑‍🍳 Baker Ben|🤖 Beep Bot|🍞 Toaster Tom|🐌 Slowpoke Snail|🐞 Dotty Ladybug|🧢 Paperboy Pete|🧹 Dusty Bot|🐟 Goldie Fish|🐝 Buzzy Bee|🐰 Hoppy Bunny|🎣 Fisher Fred|⚙️ Gear Bot|🪁 Kite Kid Kim'},
  {n:'Uncommon',p:25,c:'#1E9E4A',list:'🐸 Zippy Frog|🦝 Sneaky Raccoon|🛹 Skater Sam|👩‍🍳 Chef Rosa|📬 Mail Drone|🎨 Painter Poppy|🐧 Penguin Pal|⚽ Soccer Zoe|⏰ Clock Bot|🦔 Spike the Hedgehog'},
  {n:'Rare',p:18,c:'#2F6FDE',list:'🦊 Frost Fox|🐙 Bubble Octopus|🧭 Explorer Maya|🏴‍☠️ Pirate Finn|🐶 Bolt the Robot Dog|🤿 Scuba Bot|🦉 Wise Owl|🕵️ Detective Max|🧲 Magnet Bot|🐬 Splash Dolphin'},
- {n:'Super Rare',p:10,c:'#7B3FC4',list:'🐼 Ninja Panda|🐢 Crystal Turtle|🧙 Wizard Leo|🏹 Archer Ivy|⚔️ Laser Knight|🐺 Moon Wolf'},
- {n:'Legendary',p:5,c:'#C99400',list:'🐯 Thunder Tiger|🦅 Storm Eagle|🚀 Captain Nova|🐉 Dragon Rider Kai|🦾 Mega Mech|🛡️ Sir Blaze'},
- {n:'Mythic',p:2,c:'#D62839',list:'🔥 Phoenix King|🐋 Galaxy Whale|👑 Star Queen Luna|⏳ Time Traveler Zed|🐲 Mecha Dragon'}];
+ {n:'Super Rare',p:13,c:'#7B3FC4',list:'🐼 Ninja Panda|🐢 Crystal Turtle|🧙 Wizard Leo|🏹 Archer Ivy|⚔️ Laser Knight|🐺 Moon Wolf'},
+ {n:'Legendary',p:10,c:'#C99400',list:'🐯 Thunder Tiger|🦅 Storm Eagle|🚀 Captain Nova|🐉 Dragon Rider Kai|🦾 Mega Mech|🛡️ Sir Blaze'},
+ {n:'Mythic',p:4,c:'#D62839',list:'🔥 Phoenix King|🐋 Galaxy Whale|👑 Star Queen Luna|⏳ Time Traveler Zed|🐲 Mecha Dragon'}];
 RAR.forEach(function(r){r.chars=r.list.split('|').map(function(s){var i=s.indexOf(' ');return{face:s.slice(0,i),name:s.slice(i+1)}})});
 var TOTAL=RAR.reduce(function(a,r){return a+r.chars.length},0);
 
@@ -145,11 +152,11 @@ function setScreen(k){
 }
 function go(p,s){player=p;setId=s;start()}
 function start(){
- load();pools=[];used={};$('sub').textContent=player+' · answer 2 questions, open a bag!';nav();
- app.innerHTML='<div class="card" style="text-align:center">Packing your bag…</div>';
+ load();pools=[];used={};$('sub').textContent=player+' · answer 2 questions, open a pack!';nav();
+ app.innerHTML='<div class="card" style="text-align:center">Getting your pack ready…</div>';
  var me=player;loadPools().then(function(){if(player===me)ask()});
 }
-function home(){hush();player=null;setId=null;$('sub').textContent='Answer 2 questions, open a bag!';nav();whoScreen()}
+function home(){hush();player=null;setId=null;$('sub').textContent='Answer 2 questions, open a pack!';nav();whoScreen()}
 function dots(){return'<div class="dots" aria-label="'+S.right+' of 2 correct">'+[0,1].map(function(i){return i<S.right?'⭐':'☆'}).join('')+'</div>'}
 function ask(){
  hush();nav();
@@ -180,14 +187,14 @@ function ask(){
   var ans=q.t==='spell'?q.word:q.t==='txt'?(q.unit||q.acc[0]):'';
   $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'✅ Correct!':'❌ Not quite.'+(ans?' The answer is '+esc(ans)+'.':' The right answer is marked in green.'))+'</b>'+(q.exp?'<br>'+q.exp:'')+'</div>';
   app.querySelector('.dots').outerHTML=dots();
-  $('chk').textContent=S.right>=2?'🎒 Open your Mystery Bag!':'Next question';
+  $('chk').textContent=S.right>=2?'🎴 Open your Mystery Pack!':'Next question';
  };
 }
 function norm(s){s=String(s).trim().toLowerCase().replace(/[,$]/g,'').replace(/’/g,"'").replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ');if(/^[\d.\-]/.test(s))s=s.replace(/[\s a-z²³.]+$/,'');return s}
 function check(q,v){var n=norm(v);return q.acc.some(function(a){var m=norm(a);return m===n||(q.num&&/^-?\d*\.?\d+$/.test(n)&&Math.abs(parseFloat(n)-parseFloat(m))<1e-9)})}
 function roll(){var x=Math.random()*100,s=0;for(var i=0;i<RAR.length;i++){s+=RAR[i].p;if(x<s)return RAR[i]}return RAR[0]}
 function bagScreen(){
- app.innerHTML=dots()+'<div class="card" style="text-align:center"><div class="qt">You earned a Mystery Bag!</div><button class="bag" id="bag" aria-label="Open the bag">🎒</button><div>Tap the bag to open it</div></div>';
+ app.innerHTML=dots()+'<div class="card" style="text-align:center"><div class="qt">You earned a Mystery Pack!</div><button class="bag" id="bag" aria-label="Open the pack"><span class="pk"><i class="tp"></i><i class="bd"><b>?</b>MYSTERY<br>PACK</i></span></button><div>Tap the pack to rip it open</div></div>';
  $('bag').onclick=function(){
   if(S.right<2)return;
   var r=roll(),c=pick(r.chars),isNew=!S.got[c.name];
@@ -195,14 +202,14 @@ function bagScreen(){
   S.got[c.name]=(S.got[c.name]||0)+1;S.right=0;S.opened++;save();
   var b=$('bag');b.disabled=true;b.classList.add('go');
   setTimeout(function(){
-   app.innerHTML='<div class="card reveal" style="border-color:'+r.c+'"><div class="face">'+c.face+'</div><span class="pill" style="background:'+r.c+'">'+r.n+'</span><h2>'+esc(c.name)+'</h2><p>'+(isNew?'✨ NEW! ':'You have '+S.got[c.name]+' of these now. ')+found()+' of '+TOTAL+' found.</p><button class="btn" id="more">Earn another bag</button><button class="btn alt" id="see">📖 See my collection</button></div>';
+   app.innerHTML='<div class="card reveal" style="border-color:'+r.c+'"><div class="face">'+c.face+'</div><span class="pill" style="background:'+r.c+'">'+r.n+'</span><h2>'+esc(c.name)+'</h2><p>'+(isNew?'✨ NEW! ':'You have '+S.got[c.name]+' of these now. ')+found()+' of '+TOTAL+' found.</p><button class="btn" id="more">Earn another pack</button><button class="btn alt" id="see">📖 See my collection</button></div>';
    $('more').onclick=ask;$('see').onclick=book;nav();
-  },900);
+  },950);
  };
 }
 function book(){
  hush();nav();
- app.innerHTML='<div class="card" style="text-align:center"><b>'+esc(player)+"'s collection: "+found()+' of '+TOTAL+'</b><br>Bags opened: '+S.opened+'<button class="btn" id="play">▶ Play</button></div>'+RAR.map(function(r){
+ app.innerHTML='<div class="card" style="text-align:center"><b>'+esc(player)+"'s collection: "+found()+' of '+TOTAL+'</b><br>Packs opened: '+S.opened+'<button class="btn" id="play">▶ Play</button></div>'+RAR.map(function(r){
   var n=r.chars.filter(function(c){return S.got[c.name]}).length;
   return'<span class="pill" style="background:'+r.c+'">'+r.n+' '+n+'/'+r.chars.length+'</span> <small>'+r.p+'% chance</small><div class="grid">'+r.chars.map(function(c){var k=S.got[c.name];return k?'<div class="cell" style="border-color:'+r.c+'"><span class="face">'+c.face+'</span>'+esc(c.name)+(k>1?'<em>×'+k+'</em>':'')+'</div>':'<div class="cell locked"><span class="face">❓</span>???</div>'}).join('')+'</div>'}).join('');
  $('play').onclick=ask;
