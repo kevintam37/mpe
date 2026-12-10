@@ -64,12 +64,29 @@ input[type=text]{width:100%;box-sizing:border-box;padding:14px;font-size:20px;bo
 .pk::before{top:22px;left:-14px}.pk::after{bottom:26px;right:-14px;animation-delay:.45s}
 @keyframes twinkle{0%,100%{transform:scale(.3) rotate(0);opacity:.3}50%{transform:scale(1.25) rotate(45deg);opacity:1}}
 @media (prefers-reduced-motion: reduce){.pk::before,.pk::after,.pk .bd::before,.pk .bd::after{animation:none}}
+.stage{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a0a5e,#0b0524 70%)!important;color:#fff;border:3px solid #00f0ff!important;animation:edge 4s linear infinite;padding-top:26px}
+.stage>div{position:relative;z-index:1;text-shadow:0 0 8px #ff2bd6;font-weight:800}
+.stage .bag{position:relative;z-index:1;margin:14px auto 22px}
+@keyframes edge{0%,100%{border-color:#00f0ff;box-shadow:0 0 12px #00f0ff,0 0 28px #00f0ff inset}33%{border-color:#ff2bd6;box-shadow:0 0 12px #ff2bd6,0 0 28px #ff2bd6 inset}66%{border-color:#39ff14;box-shadow:0 0 12px #39ff14,0 0 28px #39ff14 inset}}
+.spk{position:absolute;pointer-events:none;font-style:normal;line-height:1;text-shadow:0 0 6px currentColor,0 0 14px currentColor;animation:twinkle 1.6s ease-in-out infinite}
+.stage .four .cell{background:#170a3d;color:#fff;text-shadow:none}
+.stage .btn{position:relative;z-index:1;text-shadow:none}
+.stage{padding-left:10px;padding-right:10px}
+.stage .four{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stage .four .cell{font-size:12px;padding:10px 2px;min-width:0;overflow-wrap:anywhere}
+.stage .four .face{font-size:42px}
+.stage .four .pill{font-size:10px;padding:1px 5px}
+.stage #see{background:#170a3d;color:#fff;border-color:#ff2bd6}
+.stage .spk{z-index:0}
+.stage .btn:not([style]){box-shadow:0 0 14px #00f0ff}
+.four .cell{box-shadow:0 0 10px var(--n),0 0 22px var(--n),0 0 10px var(--n) inset;position:relative}
+@media (prefers-reduced-motion: reduce){.stage,.spk{animation:none}}
 </style>
 <script src="../mpe-theme.js"></script></head>
 <body><div class="w">
 <div class="top"><a class="back" href="../">← MPE home</a><span id="nav"></span></div>
 <h1>🎴 Super Pack</h1>
-<p class="sub">4 characters in every pack!</p>
+<p class="sub">6 characters in every pack!</p>
 <main id="app"></main>
 </div>
 <script>
@@ -96,9 +113,15 @@ var $=function(i){return document.getElementById(i)},app=$('app'),player=null,S;
  RAR.forEach(function(r,i){var used={};r.chars.forEach(function(c){used[c.name]=1});
   for(var n=0;r.chars.length<SIZE[i]&&n<WORDS[i].length*30;n++){var k=KIND[n%30],sp=k.indexOf(' '),name=WORDS[i][Math.floor(n/30)]+' '+k.slice(sp+1);
    if(!used[name]){used[name]=1;r.chars.push({face:k.slice(0,sp),name:name})}}});
+ /* Levin's Trash rarity: every pack has one. p stays 0 so the normal rolls never pick it. */
+ RAR.unshift({n:'Trash',c:'#8B5A2B',p:0,chars:'🗑️ Trash Can|🍌 Banana Peel|🧦 Stinky Sock|🦴 Old Bone|🥫 Empty Can|📰 Soggy Paper|🍎 Apple Core|👟 Lost Shoe|🧻 Paper Roll|🪰 Buzzy Fly|🥤 Squished Cup|🍕 Cold Pizza|🧃 Empty Juice Box|📦 Flat Box|🔋 Dead Battery|🎈 Popped Balloon|✏️ Tiny Pencil|🖍️ Broken Crayon|🧸 Dusty Teddy|🍞 Moldy Bread|🥚 Cracked Egg|🐟 Fish Bone|🍬 Sticky Wrapper|🧅 Onion Skin|🥬 Wilted Leaf|🍟 Soggy Fries|🧀 Smelly Cheese|🧤 Lonely Glove|🕶️ Bent Glasses|☂️ Broken Umbrella|🔑 Rusty Key|🪥 Old Toothbrush|🧽 Yucky Sponge|📎 Bent Clip|🎫 Used Ticket|💿 Scratched Disc|🔌 Tangled Cord|🪣 Leaky Bucket|🧹 Worn Broom|🥄 Bent Spoon|🍪 Cookie Crumbs|🌽 Corn Cob|🍉 Melon Rind|🥜 Peanut Shell|🍂 Dry Leaves|🪨 Boring Rock|🧶 Yarn Knot|🛞 Flat Tire|📺 Broken TV|🧼 Soap Sliver'.split('|').map(function(x){var i=x.indexOf(' ');return{face:x.slice(0,i),name:x.slice(i+1)}})});
+ /* 50 pieces of trash, plain and in 9 yucky styles = 500 */
+ (function(base){'Muddy|Slimy|Gooey|Crusty|Squishy|Greasy|Chewed|Mushy|Grimy'.split('|').forEach(function(w){base.forEach(function(c){RAR[0].chars.push({face:c.face,name:w+' '+c.name})})})})(RAR[0].chars.slice());
  TOTAL=RAR.reduce(function(a,r){return a+r.chars.length},0);
 })();
 var RAREST=RAR.slice().reverse();
+var TRASH=[40,25,17,10,5,3]; /* % chance of 1,2,3,4,5 or 6 trash cards in a pack */
+function howMany(){var x=Math.random()*100,s=0;for(var i=0;i<TRASH.length;i++){s+=TRASH[i];if(x<s)return i+1}return 1}
 function load(){S={got:{},opened:0};try{var v=JSON.parse(localStorage.getItem('superpack_'+player));if(v&&v.got)S=v}catch(e){}}
 function save(){try{localStorage.setItem('superpack_'+player,JSON.stringify(S))}catch(e){}}
 function found(){return Object.keys(S.got).length}
@@ -107,15 +130,21 @@ function nav(){$('nav').innerHTML=player?'<button class="link" id="bk">📖 Coll
 function home(){player=null;nav();
  app.innerHTML='<div class="card"><div class="qt" style="text-align:center">Who is playing?</div><div class="who">'+Object.keys(PLAYERS).map(function(k){return'<button class="btn" data-p="'+k+'" style="background:'+PLAYERS[k]+'">'+k+'</button>'}).join('')+'</div></div>';
  app.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){player=b.dataset.p;load();pack()}})}
+function rates(){return'<div class="card"><b>🎯 Hit rates</b><table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:15px"><tr><th style="text-align:left">Rarity</th><th>Each non-trash card</th><th>In a pack</th></tr>'+RAREST.map(function(r){
+ return'<tr><td style="padding:3px 0"><span class="pill" style="background:'+r.c+'">'+r.n+'</span></td><td style="text-align:center">'+(r.p?r.p+'%':'1 to 6 cards')+'</td><td style="text-align:center">'+(r.p?Math.round(TRASH.reduce(function(a,w,k){return a+w*(1-Math.pow(1-r.p/100,5-k))},0)):100)+'%</td></tr>'}).join('')+'</table><small>“In a pack” is the chance of getting at least one.</small></div>'}
+/* little neon stars scattered around */
+function sparkles(n){var h='',C=['#00f0ff','#ff2bd6','#39ff14','#faff00','#fff'];for(var i=0;i<n;i++){var side=i%2?Math.random()*28:72+Math.random()*24;
+ h+='<i class="spk" aria-hidden="true" style="left:'+side+'%;top:'+(2+Math.random()*92)+'%;font-size:'+(10+Math.random()*20)+'px;color:'+C[i%5]+';animation-delay:-'+(Math.random()*1.6).toFixed(2)+'s">'+(i%3?'✦':'★')+'</i>'}return h}
 function pack(){nav();
- app.innerHTML='<div class="card" style="text-align:center"><button class="bag" id="bag" aria-label="Open the pack"><span class="pk"><i class="tp"></i><i class="bd">SUPER<br>PACK</i></span></button><div>Tap the pack to rip it open</div></div>';
+ app.innerHTML='<div class="card stage" style="text-align:center">'+sparkles(34)+'<button class="bag" id="bag" aria-label="Open the pack"><span class="pk"><i class="tp"></i><i class="bd">SUPER<br>PACK</i></span></button><div>Tap the pack to rip it open</div></div>'+rates();
  $('bag').onclick=function(){var b=this;b.disabled=true;b.classList.add('go');var mine=player;setTimeout(function(){if(player===mine&&b.isConnected)open4()},950)}}
-function roll(){var x=Math.random()*100,s=0;for(var i=0;i<RAR.length;i++){s+=RAR[i].p;if(x<s)return i}return 0}
+function roll(){var x=Math.random()*100,s=0;for(var i=0;i<RAR.length;i++){s+=RAR[i].p;if(x<s)return i}return 1}
 function open4(){
- var four=[0,1,2,3].map(function(){var i=roll(),r=RAR[i];return{i:i,r:r,c:r.chars[Math.floor(Math.random()*r.chars.length)]}});
+ var junk=howMany(),four=Array.from({length:6-junk},function(){var i=roll(),r=RAR[i];return{i:i,r:r,c:r.chars[Math.floor(Math.random()*r.chars.length)]}});
+ for(var t=0;t<junk;t++)four.push({i:0,r:RAR[0],c:RAR[0].chars[Math.floor(Math.random()*RAR[0].chars.length)]});
  four.sort(function(a,b){return b.i-a.i});
  four.forEach(function(x){x.isNew=!S.got[x.c.name];S.got[x.c.name]=(S.got[x.c.name]||0)+1});S.opened++;save();nav();
- app.innerHTML='<div class="card"><div class="four">'+four.map(function(x,n){return'<div class="cell" style="border-color:'+x.r.c+';animation-delay:'+n*.25+'s"><span class="face">'+x.c.face+'</span>'+x.c.name+'<br><span class="pill" style="background:'+x.r.c+'">'+x.r.n+'</span>'+(x.isNew?'<br>✨ NEW':'')+'</div>'}).join('')+'</div><button class="btn" id="more">Open another pack</button><button class="btn alt" id="see">📖 See my collection</button></div>';
+ app.innerHTML='<div class="card stage">'+sparkles(26)+'<div class="four">'+four.map(function(x,n){return'<div class="cell" style="--n:'+x.r.c+';border-color:'+x.r.c+';animation-delay:'+n*.18+'s"><span class="face">'+x.c.face+'</span>'+x.c.name+'<br><span class="pill" style="background:'+x.r.c+'">'+x.r.n+'</span>'+(x.isNew?'<br>✨ NEW':'')+'</div>'}).join('')+'</div><button class="btn" id="more">Open another pack</button><button class="btn alt" id="see">📖 See my collection</button></div>';
  $('more').onclick=pack;$('see').onclick=book}
 function book(){nav();
  app.innerHTML='<div class="card" style="text-align:center"><b>'+player+"'s collection: "+found()+' of '+TOTAL+'</b><br>Packs opened: '+S.opened+'<button class="btn" id="play">🎴 Open a pack</button></div>'+RAREST.map(function(r){
