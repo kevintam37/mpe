@@ -57,7 +57,27 @@ details.subj>summary small{display:block;font-weight:400;font-size:13px;color:va
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-size:.95em;margin:0 2px}
 .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
 .opts svg,.pics svg{max-width:100%;height:auto}
-.bts{display:flex;flex-direction:column;gap:3px;margin-top:5px;align-items:flex-start}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}</style><script src="../../mpe-theme.js"></script></head><body>
+.bts{display:flex;flex-direction:column;gap:3px;margin-top:5px;align-items:flex-start}.bt{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}.rdb{border:none;border-radius:999px;background:var(--indigo);color:var(--btnink);font-weight:700;font-size:14px;padding:7px 12px;line-height:1.1;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.rdb.sm{padding:5px 10px;font-size:13px;box-shadow:none}
+.rdb.st{background:none;border:2px solid var(--indigo);color:var(--indigo)}
+.rdset{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;margin:0 0 10px}
+.rdset select{max-width:100%}
+#rdbar{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:var(--card);border-top:2px solid var(--indigo);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0));box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+#rdbar[hidden]{display:none}
+.rdin{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.rdtop{display:flex;align-items:center;gap:8px;font-size:13px}
+.rdtop b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rdt{font-size:15px;line-height:1.35;max-height:4.1em;overflow:auto}
+#rds{width:100%}
+.rdctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rdctl .nav{min-width:52px;padding:8px 12px;border-radius:12px;border:2px solid var(--indigo);background:none;color:var(--indigo);font-size:18px;font-weight:800}
+.rdctl .nav.go{background:var(--indigo);color:var(--btnink)}
+.rdx{background:none;border:none;font-size:18px;padding:2px 8px}
+body.rdon{padding-bottom:210px}
+body.rdon #mpe-savebtn{bottom:178px!important}
+@media(max-width:600px){#rdbar .rdctl label:first-of-type{display:none}body.rdon #mpe-savebtn{bottom:150px!important}body.rdon{padding-bottom:180px}}
+:root{--btnink:#fff}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--btnink:#1D2233}}:root[data-theme="dark"]{--btnink:#1D2233}
+</style><script src="../../mpe-theme.js"></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--indigo)" stroke-width="3"/></pattern></defs></svg>
 <div class="wrap">
 <a class="back" id="up" href="../../">← Study Practice</a>
@@ -74,6 +94,57 @@ details.subj>summary small{display:block;font-weight:400;font-size:13px;color:va
 <script src="ela.js"></script>
 <script src="science.js"></script>
 <script>
+/* ===== Read aloud ===== */
+var RK={v:"njsla_voice",r:"njsla_rate"},RD={items:[],i:0,on:false,paused:false,label:"",tok:0};
+function lg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function lsv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function enV(){try{return speechSynthesis.getVoices().filter(function(v){return/^en/i.test(v.lang)})}catch(e){return[]}}
+function vScore(v){var n=v.name,sc=0;
+  if(/natural|neural|online|enhanced|premium/i.test(n))sc+=50;
+  if(/google/i.test(n))sc+=30;
+  if(/samantha|ava|allison|zoe|aria|jenny|guy|daniel|karen|moira/i.test(n))sc+=20;
+  if(/en[-_]US/i.test(v.lang))sc+=15;else if(/en[-_](GB|AU|CA)/i.test(v.lang))sc+=5;
+  if(/compact|espeak|novelty|bad news|bubbles|cellos|pipe organ|whisper|zarvox|trinoids|boing|jester|albert/i.test(n))sc-=100;
+  if(v.localService===false)sc+=3;return sc}
+function sortedV(){return enV().slice().sort(function(a,b){return vScore(b)-vScore(a)})}
+function pickV(){var id=lg(RK.v,"auto");if(id!=="auto"){var f=enV().filter(function(v){return v.voiceURI===id})[0];if(f)return f}return sortedV()[0]||null}
+function splitS(t){var out=[];String(t).split("\n").forEach(function(line){line=line.trim();if(!line)return;
+  var s=line.replace(/\b(Mr|Mrs|Ms|Dr|St)\./g,"$1\u0001").match(/[^.!?]+[.!?]+["”’']*\s*|[^.!?]+$/g)||[line];
+  s.forEach(function(x){x=x.replace(/\u0001/g,"").trim();if(x)out.push(x)})});return out}
+function voiceSel(){return '<label>Voice <select class="rdv" aria-label="Voice"></select></label><label>Speed <select class="rdr" aria-label="Reading speed">'+[["0.7","Slow"],["0.9","Normal"],["1.1","Fast"]].map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")+'</select></label>'}
+function syncSel(){var cur=lg(RK.v,"auto"),vs=sortedV(),r=lg(RK.r,"0.9");
+  [].forEach.call(document.querySelectorAll(".rdv"),function(e){e.innerHTML='<option value="auto">Automatic (best voice)</option>'+vs.map(function(v){return '<option value="'+esc(v.voiceURI)+'">'+esc(v.name+" ("+v.lang+")")+'</option>'}).join("");e.value=cur;if(e.value!==cur)e.value="auto"});
+  [].forEach.call(document.querySelectorAll(".rdr"),function(e){e.value=r})}
+function barEl(){var b=document.getElementById("rdbar");if(b)return b;b=document.createElement("div");b.id="rdbar";b.hidden=true;
+  b.innerHTML='<div class="rdin"><div class="rdtop"><b id="rdl"></b><span id="rdc"></span><button class="rdx" id="rdx" aria-label="Stop reading and close">&#10005;</button></div><div id="rdt" aria-live="polite"></div><input type="range" id="rds" min="0" max="0" value="0" aria-label="Move through the story"><div class="rdctl"><button class="nav" id="rdp" aria-label="Back one sentence">&#9664;</button><button class="nav go" id="rdy" aria-label="Pause or play">&#10074;&#10074;</button><button class="nav" id="rdn" aria-label="Forward one sentence">&#9654;</button>'+voiceSel()+'</div></div>';
+  document.body.appendChild(b);
+  document.getElementById("rdx").onclick=function(){stopR(true)};
+  document.getElementById("rdp").onclick=function(){seekR(RD.i-1)};
+  document.getElementById("rdn").onclick=function(){seekR(RD.i+1)};
+  document.getElementById("rdy").onclick=function(){if(RD.paused||!RD.on){RD.on=true;RD.paused=false;sayR()}else{RD.paused=true;RD.tok++;try{speechSynthesis.cancel()}catch(e){}paintR()}};
+  var sl=document.getElementById("rds");sl.oninput=function(){document.getElementById("rdc").textContent=(+sl.value+1)+" / "+RD.items.length};sl.onchange=function(){seekR(+sl.value)};
+  syncSel();return b}
+function paintR(){var b=barEl();b.hidden=!RD.items.length;document.body.classList.toggle("rdon",!!RD.items.length);if(!RD.items.length)return;
+  document.getElementById("rdl").textContent=RD.label;document.getElementById("rdc").textContent=(RD.i+1)+" / "+RD.items.length;
+  document.getElementById("rdt").textContent=RD.items[RD.i]||"";var sl=document.getElementById("rds");sl.max=Math.max(0,RD.items.length-1);sl.value=RD.i;sl.style.display=RD.items.length>1?"":"none";
+  document.getElementById("rdy").innerHTML=(RD.paused||!RD.on)?"&#9654;&#9654;":"&#10074;&#10074;";document.getElementById("rdy").setAttribute("aria-label",(RD.paused||!RD.on)?"Play":"Pause")}
+function sayR(){if(!RD.on)return;var t=RD.items[RD.i];if(t==null)return;var tok=++RD.tok;
+  try{speechSynthesis.cancel()}catch(e){}
+  var u;try{u=new SpeechSynthesisUtterance(t)}catch(e){return}
+  var v=pickV();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=parseFloat(lg(RK.r,"0.9"))||0.9;
+  u.onend=function(){if(tok!==RD.tok||!RD.on||RD.paused)return;if(RD.i>=RD.items.length-1){RD.on=false;RD.paused=false;RD.i=0;paintR()}else{RD.i++;sayR()}};
+  paintR();setTimeout(function(){if(tok===RD.tok){try{speechSynthesis.speak(u)}catch(e){}}},60)}
+function startR(label,items){if(!items||!items.length)return;barEl();RD.items=items;RD.i=0;RD.label=label;RD.on=true;RD.paused=false;sayR()}
+function seekR(i){if(!RD.items.length)return;RD.i=Math.max(0,Math.min(RD.items.length-1,i));RD.on=true;RD.paused=false;sayR()}
+function stopR(close){RD.tok++;RD.on=false;RD.paused=false;try{speechSynthesis.cancel()}catch(e){}if(close){RD.items=[];}var b=document.getElementById("rdbar");if(b){b.hidden=!RD.items.length;document.body.classList.toggle("rdon",!!RD.items.length)}}
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.classList){if(t.classList.contains("rdv")){lsv(RK.v,t.value);syncSel();if(RD.on&&!RD.paused)sayR()}else if(t.classList.contains("rdr")){lsv(RK.r,t.value);syncSel();if(RD.on&&!RD.paused)sayR()}}});
+try{speechSynthesis.onvoiceschanged=syncSel}catch(e){}
+window.addEventListener("pagehide",function(){try{speechSynthesis.cancel()}catch(e){}});
+function htmlText(h){h=String(h).replace(/<\/h4>/gi,"\n").replace(/<br\s*\/?>/gi,"\n").replace(/<span class="fr"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,"$1/$2");var d=document.createElement("div");d.innerHTML=h;return(d.textContent||"").replace(/[ \t]+/g," ").trim()}
+function isEla(q){try{return NJ.topics.some(function(t){return t.subj==="ela"&&t.name===q.sec})}catch(e){return false}}
+function readPass(){var q=cur();startR("Passage",splitS(htmlText(q.pass)))}
+function readQ(){var q=cur(),it=[htmlText(q.q)];(q.opts||[]).forEach(function(o,j){it.push("Choice "+"ABCDE".charAt(j)+". "+htmlText(o))});startR("Question",it)}
+
 /* ---------- test sets ---------- */
 function buildSets(seed){
  const T=NJ.topics,L=[];
@@ -104,7 +175,7 @@ function bestAdd(rs){rs.forEach(function(r){if(!r||!r.total||!BTC[r.child])retur
 function bestRebuild(){BEST={};bestAdd(BSRC);bestAdd(MPE.log());bestAdd(MPE.queued())}
 function fillTags(){[].forEach.call(document.querySelectorAll(".bts"),function(e){var b=BEST[e.getAttribute("data-k")]||{};e.innerHTML=BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+b[n]+"%</span>"}).join("")})}
 function loadBest(){bestRebuild();fillTags();var u=MPE.url();if(!u)return;fetch(u).then(function(r){return r.json()}).then(function(j){BSRC=j.rows||[];bestRebuild();fillTags()}).catch(function(){})}
-function home(){lesson=null;$('up').style.display='';
+function home(){stopR(true);lesson=null;$('up').style.display='';
  $('sub').textContent='Math, ELA and Science practice · Set #'+seed;
  const sc=loadScores();
  const card=(k,big)=>{const l=LES[k],s=sc[l.id];return `<button class="les${big?' big':''}" onclick="start(${k})"><span>${l.name}</span><small>${l.qs.length} questions</small><span class="bts" data-k="${esc(MPE.canon(document.title)+'||'+l.name)}"></span></button>`};
@@ -126,7 +197,7 @@ function goTo(k){if(lesson===null)return;i=k;show()}
 function contFromReview(){const Q=LES[lesson].qs;i=Math.min(i+1,Q.length);show()}
 function navBar(Q){let b='';for(let k=0;k<Q.length;k++){const a=answered[k];let cls='navbox';if(k===i)cls+=' cur';if(a)cls+=' done '+(a.ok?'ok':'no');b+=`<button class="${cls}" onclick="goTo(${k})">${k+1}</button>`}return `<div class="navwrap">${b}</div>`}
 function next(ok){answered[i]=Object.assign({ok,given:lastGiven},pending||{});lastGiven='';pending=null;picked.clear();i++;MPE.autosave();show();window.scrollTo(0,0)}
-function show(){
+function show(){stopR(true);
  if(lesson===null){home();return}
  const L=LES[lesson],Q=L.qs,s=$('st');selMC=null;
  $('sub').innerHTML=L.name;
@@ -136,12 +207,12 @@ function show(){
   const rows=Q.map((q,k)=>MPE.reviewItem(q,answered[k],k,{LT:LT,sec:q.sec,html:false,correct:typeof correctText==='function'?correctText:null})).join('');
   s.innerHTML=`<div class="c"><div class="score">${score}/${Q.length}</div><p><b>Test score: ${pct}%</b><br>${score} correct · ${Q.length-score} to review</p><p class="small">${L.name}</p><button class="nb" onclick="start(lesson)">Try again</button><button class="nb alt" onclick="var l=lesson;newSet();start(l)">New questions, same test</button><button class="nb ghost" onclick="home()">All tests</button></div><h3 class="revh">Review of your answers</h3><div class="rev">${rows}</div>`;return}
  const q=Q[i],locked=answered[i];
- let h=`<button class="back" onclick="home()">← All tests</button>${navBar(Q)}<div class="track"><div class="fill" style="width:${i/Q.length*100}%"></div></div><div class="qn">QUESTION ${i+1} OF ${Q.length} · ${esc(q.sec)}</div>${q.pass?`<div class="pass">${q.pass}</div>`:''}<p class="qt">${q.q}</p>${q.pics||''}`;
+ let h=`<button class="back" onclick="home()">← All tests</button>${navBar(Q)}<div class="track"><div class="fill" style="width:${i/Q.length*100}%"></div></div><div class="qn">QUESTION ${i+1} OF ${Q.length} · ${esc(q.sec)}</div>${q.pass?`<div class="rdset"><button class="rdb" onclick="readPass()">&#128266; Read passage</button>${voiceSel()}</div><div class="pass">${q.pass}</div>`:''}${(q.pass||isEla(q))?`<button class="rdb sm" onclick="readQ()" style="margin:0 0 8px">&#128266; Read question</button>`:''}<p class="qt">${q.q}</p>${q.pics||''}`;
  if(q.t==='mc')h+=`<div class="opts">${q.opts.map((o,j)=>`<button class="opt" id="m${j}" onclick="selectMC(${j})"><b class="lt" id="lt${j}">${LT[j]}</b><span>${o}</span></button>`).join('')}</div><button class="nb" id="chk" onclick="confirmMC()" disabled>OK</button>`;
  if(q.t==='multi')h+=`<p class="small" style="margin:-4px 0 8px">Select ALL correct answers.</p><div class="opts">${q.opts.map((o,j)=>`<button class="opt" id="m${j}" onclick="tog(${j})"><b class="lt" id="lt${j}">☐</b><span>${o}</span></button>`).join('')}</div><button class="nb" id="chk" onclick="chkMulti()">Check</button>`;
  if(q.t==='txt')h+=`<div class="f"><input type="text" id="in0" autocomplete="off" inputmode="text" placeholder="Type your answer" onkeydown="if(event.key==='Enter')chkTxt()"></div><button class="nb" id="chk" onclick="chkTxt()">Check</button>`;
  if(q.t==='self')h+=`<textarea id="ta" placeholder="Write your answer here (or on paper)..."></textarea><button class="nb" id="chk" onclick="showModel()">Show checklist</button>`;
- s.innerHTML=h+'<div id="fb"></div>';
+ s.innerHTML=h+'<div id="fb"></div>';syncSel();
  if(locked)applyLock(q,locked);
 }
 function fin(ok,msg){const last=i>=LES[lesson].qs.length-1;$('fb').innerHTML=`<div class="fb ${ok?'good':'bad'}">${ok?'Nice work! ':'Not quite. '}${msg}</div><button class="nb alt" onclick="next(${ok})">${last?'See results':'Next'}</button>`;const c=$('chk');if(c)c.disabled=true}
