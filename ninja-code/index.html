@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ninja Code</title>
+<style>
+:root{--bg:#FBF7EC;--ink:#26304A;--card:#fff;--line:#E4DCC9;--indigo:#2B3A67;--btnink:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D;--btnink:#1D2233}}
+:root[data-theme="dark"]{--bg:#1D2233;--ink:#F1ECDD;--card:#262B40;--line:#3A4159;--indigo:#F4C95D;--btnink:#1D2233}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+.w{max-width:520px;margin:0 auto;padding:52px 14px 30px}
+a{color:var(--ink);font-size:14px}
+h1{color:var(--indigo);margin:6px 0;font-size:30px}
+#lv{font-weight:800;font-size:18px;margin:4px 0 10px}
+#board{display:grid;gap:5px;margin:0 auto 12px;max-width:420px}
+.c{aspect-ratio:1;background:var(--card);border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:min(10vw,46px)}
+#msg{min-height:26px;font-size:19px;font-weight:800;margin:6px 0}
+#code{min-height:46px;border:3px dashed var(--line);border-radius:12px;padding:6px;font-size:28px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:10px}
+#code span.on{background:#F4C95D;border-radius:8px}
+button{font-family:inherit;font-weight:800;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:30px;padding:12px 0}
+button:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.row.b{grid-template-columns:1fr 1fr 2fr}.row.b button{font-size:18px}
+#go{background:#1E9E4A;color:#fff;border-color:#1E9E4A;font-size:24px}
+</style>
+<script src="../mpe-theme.js"></script></head>
+<body><div class="w">
+<a id="home" href="../">← MPE home</a>
+<h1>🥷 Ninja Code</h1>
+<div id="coins" style="font-size:22px;font-weight:800"></div>
+<button id="pk" style="font-size:18px;padding:10px 18px;margin:6px 0">🎁 Open a pack (200 coins)</button>
+<div id="got" role="status" style="font-size:20px;font-weight:800"></div>
+<div id="mine" style="font-size:30px;min-height:36px" aria-label="Your ninja buddies"></div>
+<div id="lv"></div>
+<div id="board"></div>
+<div id="msg" role="status"></div>
+<div id="code" aria-label="Your moves"></div>
+<div class="row"><button data-m="L" aria-label="Left">⬅️</button><button data-m="U" aria-label="Up">⬆️</button><button data-m="D" aria-label="Down">⬇️</button><button data-m="R" aria-label="Right">➡️</button></div>
+<div class="row b"><button id="undo">⌫ Undo</button><button id="clear">Clear</button><button id="go">▶ GO</button></div>
+</div>
+<script>
+/* N = ninja start, * = star, # = rock, . = empty. Winston's idea; progress is saved in this browser only. */
+var LEVELS=[
+ ['N..*'],
+ ['N..','...','..*'],
+ ['N.#.','....','#..*'],
+ ['N#...','.#.#.','...#*'],
+ ['N.*.','.##.','...*'],
+ ['*..#.','.#...','N#.#*'],
+ ['N...#','###..','*....','.####','....*'],
+ ['*.#.*','..#..','..N..','.###.','*....']];
+var DIR={U:[-1,0],D:[1,0],L:[0,-1],R:[0,1]},ARW={U:'⬆️',D:'⬇️',L:'⬅️',R:'➡️'};
+var $=function(i){return document.getElementById(i)},level=0,code=[],pos,stars,busy=false,won=false,run=0;
+try{level=Math.min(+localStorage.getItem('ninja_level')||0,LEVELS.length-1)}catch(e){}
+var coins=0;try{coins=+localStorage.getItem('ninja_coins')||0}catch(e){}
+function showCoins(){$('coins').textContent='🪙 '+coins+' coins'}
+function earn(){coins+=100;keep();showCoins()}
+/* Packs use game coins only; no real money. */
+var PALS=[['🐉','Dragon'],['🐺','Wolf'],['🦊','Fox'],['🐼','Panda'],['🐯','Tiger'],['🦅','Eagle'],['🐢','Turtle'],['🐸','Frog'],['🦉','Owl'],['🐱','Cat'],['🐶','Puppy'],['🦄','Unicorn']],mine={};
+try{mine=JSON.parse(localStorage.getItem('ninja_pals'))||{}}catch(e){}
+function keep(){try{localStorage.setItem('ninja_coins',coins);localStorage.setItem('ninja_pals',JSON.stringify(mine))}catch(e){}}
+function showMine(){$('mine').textContent=PALS.filter(function(p){return mine[p[1]]}).map(function(p){return p[0]}).join(' ')}
+$('pk').onclick=function(){
+ if(coins<200){$('got').textContent='You need '+(200-coins)+' more coins!';return}
+ var left=PALS.filter(function(p){return!mine[p[1]]});
+ if(!left.length){$('got').textContent='🏆 You have every buddy!';return}
+ var p=left[Math.floor(Math.random()*left.length)];coins-=200;mine[p[1]]=1;keep();showCoins();showMine();
+ $('got').textContent='You got '+p[0]+' Ninja '+p[1]+'!'};
+function reset(){run++;busy=false;won=false;var m=LEVELS[level];stars={};m.forEach(function(r,y){r.split('').forEach(function(c,x){if(c==='N')pos=[y,x];if(c==='*')stars[y+','+x]=1})});draw()}
+function draw(){var m=LEVELS[level],b=$('board');b.style.gridTemplateColumns='repeat('+m[0].length+',1fr)';
+ b.innerHTML=m.map(function(r,y){return r.split('').map(function(c,x){return'<div class="c">'+(pos[0]===y&&pos[1]===x?'🥷':c==='#'?'🪨':stars[y+','+x]?'⭐':'')+'</div>'}).join('')}).join('');
+ $('lv').textContent='Level '+(level+1)+' of '+LEVELS.length}
+function paint(i){$('code').innerHTML=code.map(function(c,j){return'<span'+(j===i?' class="on"':'')+'>'+ARW[c]+'</span>'}).join('')}
+function lock(v){busy=v;document.querySelectorAll('button[data-m],#undo,#go').forEach(function(b){b.disabled=v})}
+function edit(f){if(busy||won)return;f();reset();$('msg').textContent='';paint()}
+document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){edit(function(){if(code.length<30)code.push(b.dataset.m)})}});
+$('undo').onclick=function(){edit(function(){code.pop()})};
+$('clear').onclick=function(){code=[];lock(false);reset();$('msg').textContent='';$('go').textContent='▶ GO';paint()};
+function stop(t){lock(false);$('msg').textContent=t}
+$('go').onclick=function(){
+ if(won){level=(level+1)%LEVELS.length;try{localStorage.setItem('ninja_level',level)}catch(e){}code=[];lock(false);$('go').textContent='▶ GO';$('msg').textContent='';reset();paint();return}
+ if(!code.length){$('msg').textContent='Press an arrow first!';return}
+ reset();var me=run,i=0,m=LEVELS[level];lock(true);$('msg').textContent='';
+ (function step(){
+  if(me!==run)return;
+  if(i>=code.length)return stop('Almost! Add more moves.');
+  var d=DIR[code[i]],y=pos[0]+d[0],x=pos[1]+d[1];paint(i);i++;
+  if(y<0||x<0||y>=m.length||x>=m[0].length)return stop('Oops, off the board! Try again.');
+  if(m[y][x]==='#')return stop('Bonk! A rock. Try again.');
+  pos=[y,x];delete stars[y+','+x];draw();
+  if(!Object.keys(stars).length){won=true;earn();stop(level===LEVELS.length-1?'🏆 All levels done! +100 coins':'🎉 You did it! +100 coins');$('go').disabled=false;$('go').textContent=level===LEVELS.length-1?'↻ Play again':'Next level ▶';document.querySelectorAll('button[data-m],#undo').forEach(function(b){b.disabled=true});return}
+  setTimeout(step,420)})();
+};
+showCoins();showMine();reset();$('msg').textContent='Get the ⭐!';
+</script>
+</body></html>
