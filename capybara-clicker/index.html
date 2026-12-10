@@ -51,7 +51,10 @@ var ITEMS=[
  {id:'rocket',face:'🚀',name:'Space Capy Rocket',what:'+1200 oranges every second',cost:15000,tap:0,auto:1200},
  {id:'king',face:'👑',name:'Capy King',what:'+100,000 oranges every second',cost:1000000,tap:0,auto:100000},
  {id:'galaxy',face:'🌌',name:'Galaxy Capy',what:'+10,000,000 oranges every second',cost:100000000,tap:0,auto:10000000},
- {id:'universe',face:'🌠',name:'Universe Capy',what:'+100,000,000 oranges every second',cost:1000000000,tap:0,auto:100000000}];
+ {id:'universe',face:'🌠',name:'Universe Capy',what:'+100,000,000 oranges every second',cost:1000000000,tap:0,auto:100000000},
+ {id:'diamond',face:'💎',name:'Diamond Paws',what:'+1,000,000,000 oranges each tap',cost:10000000000,tap:1000000000,auto:0},
+ {id:'forever',face:'♾️',name:'Forever Capy',what:'+10,000,000,000 oranges every second',cost:100000000000,tap:0,auto:10000000000},
+ {id:'mega',face:'🦸',name:'Mega Capy',what:'+100,000,000,000 oranges every second',cost:1000000000000,tap:0,auto:100000000000}];
 var $=function(i){return document.getElementById(i)},S={coins:0,own:{}};
 try{var v=JSON.parse(localStorage.getItem('capybara_clicker'));if(v&&v.own)S=v}catch(e){}
 function save(){try{localStorage.setItem('capybara_clicker',JSON.stringify(S))}catch(e){}}
