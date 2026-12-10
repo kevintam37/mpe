@@ -28,7 +28,7 @@ button:disabled{opacity:.4;cursor:default}
 <button id="pk" style="font-size:18px;padding:10px 18px;margin:6px 0">🎁 Open a pack (200 coins)</button>
 <div id="got" role="status" style="font-size:20px;font-weight:800"></div>
 <button id="bpk" aria-expanded="false" style="font-size:18px;padding:10px 18px;margin:6px 4px">🎒 Backpack</button>
-<div id="mine" style="display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0" aria-label="Your ninja buddies"></div>
+<div id="mine" style="display:none;grid-template-columns:repeat(4,minmax(0,1fr));overflow-wrap:anywhere;gap:8px;margin:6px 0" aria-label="Your ninja buddies"></div>
 <button id="lvbtn" aria-expanded="false" style="font-size:18px;padding:10px 18px;margin:6px 0">🔢 Levels</button>
 <div id="lvs" style="display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0"></div>
 <div id="lv"></div>
@@ -92,6 +92,14 @@ var RAR=[
  ['Legendary','#C99400',5,'🦁 Lion|🐘 Elephant|🦖 T-Rex'],
  ['Mythic','#D62839',3,'🐉 Dragon|🦄 Unicorn']];
 var PALS=[];RAR.forEach(function(r){r[3].split('|').forEach(function(x){var i=x.indexOf(' ');PALS.push([x.slice(0,i),x.slice(i+1),r])})});
+/* Fill up to 1,000 buddies: each rarity has its own words, joined with 30 animals. */
+(function(){
+ var KIND='🐸 Frog|🐱 Cat|🐶 Puppy|🐰 Bunny|🐝 Bee|🐢 Turtle|🦊 Fox|🦉 Owl|🐧 Penguin|🐨 Koala|🐵 Monkey|🐼 Panda|🐺 Wolf|🐻 Bear|🐙 Octopus|🐯 Tiger|🦅 Eagle|🦈 Shark|🦇 Bat|🦁 Lion|🐘 Elephant|🦖 T-Rex|🐉 Dragon|🦄 Unicorn|🐹 Hamster|🦆 Duck|🦝 Raccoon|🐬 Dolphin|🦔 Hedgehog|🦦 Otter'.split('|');
+ var WORDS=[['Sleepy','Happy','Tiny','Silly','Bouncy','Fuzzy','Giggly','Lazy','Messy','Puffy'],['Speedy','Sneaky','Brave','Clever','Jolly','Dizzy','Lucky','Zippy'],['Frost','Bubble','Rocket','Jungle','Ocean','Desert','Snowy'],['Crystal','Laser','Pirate','Wizard'],['Golden','Thunder','Phoenix'],['Galaxy','Cosmic']];
+ var SIZE=[300,240,200,120,90,50];
+ RAR.forEach(function(r,i){var have=PALS.filter(function(p){return p[2]===r}).length;
+  for(var n=0;have<SIZE[i];n++,have++){var k=KIND[n%30],sp=k.indexOf(' ');PALS.push([k.slice(0,sp),WORDS[i][Math.floor(n/30)]+' '+k.slice(sp+1),r])}});
+})();
 var mine={};
 try{mine=JSON.parse(localStorage.getItem('ninja_pals'))||{}}catch(e){}
 function keep(){try{localStorage.setItem('ninja_coins',coins);localStorage.setItem('ninja_pals',JSON.stringify(mine))}catch(e){}}
