@@ -21,6 +21,7 @@ button:disabled{opacity:.5;cursor:default}
 #msg{min-height:26px;font-size:18px;font-weight:800;margin:8px 0}
 .big{width:100%;border-radius:14px;padding:12px;font-size:17px;margin-bottom:8px}
 #down{background:#1E9E4A;border-color:#1E9E4A;color:#fff}
+#auto{background:#7B3FC4;border-color:#7B3FC4;color:#fff}#auto:disabled{background:var(--card);border-color:var(--line);color:var(--ink)}#mine .zap{outline:4px solid #7ff4ff;outline-offset:-4px}
 #bag{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:13px}
 #bag div{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 2px}#bag span{display:block;font-size:24px}
 </style>
@@ -35,6 +36,7 @@ button:disabled{opacity:.5;cursor:default}
 <div id="msg" role="status"></div>
 <button class="big" id="down" hidden>🪜 Go deeper!</button>
 <button class="big" id="up"></button>
+<button class="big" id="auto"></button>
 <div id="bag" aria-label="Your treasure"></div>
 </div>
 </div>
@@ -43,10 +45,12 @@ button:disabled{opacity:.5;cursor:default}
 var PLAYERS=['Winston','Levin','Evelyn','Haylen','Elaine','Kevin'];
 /* treasure: coins it is worth, % chance in a block, and the first depth it appears */
 var GEMS=[{id:'coal',f:'⚫',n:'Coal',v:2,p:16,d:1},{id:'iron',f:'🔩',n:'Iron',v:5,p:10,d:1},{id:'gold',f:'🟡',n:'Gold',v:12,p:7,d:2},{id:'ruby',f:'🔴',n:'Ruby',v:30,p:4,d:3},{id:'diamond',f:'💎',n:'Diamond',v:80,p:2,d:4}];
+/* auto miner: name, seconds between digs, cost. It digs a random block for you. */
+var AUTOS=[['Mini Robot',4,120],['Drill Bot',2.5,400],['Turbo Drill',1.5,900],['Mega Digger',.8,2000],['Dragon Miner',.4,4500]];
 var PICKS=['Wood','Stone','Iron','Gold','Ruby','Diamond'],COST=[60,150,350,700,1500];
 var $=function(i){return document.getElementById(i)},P=null,S,B=[],MEM={};
-function fresh(){return{coins:0,pick:0,depth:1,got:{}}}
-function load(p){if(MEM[p])return MEM[p];try{var v=JSON.parse(localStorage.getItem('gemminer_'+p));if(v&&v.got)return v}catch(e){}return fresh()}
+function fresh(){return{coins:0,pick:0,depth:1,got:{},auto:0}}
+function load(p){if(MEM[p]){MEM[p].auto=MEM[p].auto||0;return MEM[p]}try{var v=JSON.parse(localStorage.getItem('gemminer_'+p));if(v&&v.got){v.auto=v.auto||0;return v}}catch(e){}return fresh()}
 /* the mine itself is saved too: [rock, taps left, taps needed, treasure, dug, ladder] */
 function save(){if(!P)return;S.board=B.map(function(b){return[b.rock?1:0,b.hp,b.max,GEMS.indexOf(b.gem),b.open?1:0,b.ladder?1:0]});MEM[P]=S;try{localStorage.setItem('gemminer_'+P,JSON.stringify(S))}catch(e){}}
 function dig(){
@@ -65,19 +69,29 @@ function draw(){
   el.setAttribute('aria-label',b.open?(b.ladder?'Ladder':b.gem?b.gem.n:'Empty'):(b.rock?'Rock':'Dirt')+' block '+(i+1))});
  var max=S.pick>=COST.length;$('up').disabled=max||S.coins<COST[S.pick];
  $('up').textContent=max?'⛏️ You have the best pickaxe!':'Buy '+PICKS[S.pick+1]+' Pickaxe · 🪙 '+COST[S.pick];
+ var am=S.auto>=AUTOS.length,nx=AUTOS[S.auto];$('auto').disabled=am||S.coins<nx[2];
+ $('auto').textContent=am?'🤖 Best auto miner! '+AUTOS[S.auto-1][0]:(S.auto?'Upgrade: ':'🤖 Buy ')+nx[0]+(S.auto?'':' auto miner')+' · 🪙 '+nx[2]+(S.auto?'':' (digs by itself)');
+ $('pick').textContent+=S.auto?' 🤖'+S.auto:'';
  $('bag').innerHTML=GEMS.map(function(g){return'<div><span>'+g.f+'</span>'+g.n+'<br><b>'+(S.got[g.id]||0)+'</b></div>'}).join('')}
-function tap(i){
+function tap(i,bot){
  var b=B[i];if(!P||b.open)return;
  b.hp-=1+S.pick;
  if(b.hp<=0){b.open=true;
-  if(b.ladder){$('msg').textContent='You found the ladder! 🪜';$('down').hidden=false}
-  else if(b.gem){S.coins+=b.gem.v;S.got[b.gem.id]=(S.got[b.gem.id]||0)+1;$('msg').textContent=b.gem.f+' '+b.gem.n+'! +'+b.gem.v+' coins';save()}
-  else $('msg').textContent='Just dirt. Keep digging!'}
- else $('msg').textContent='Crack! Tap again.';
+  if(b.ladder){$('msg').textContent=(bot?'🤖 ':'')+'You found the ladder! 🪜';$('down').hidden=false}
+  else if(b.gem){S.coins+=b.gem.v;S.got[b.gem.id]=(S.got[b.gem.id]||0)+1;$('msg').textContent=(bot?'🤖 ':'')+b.gem.f+' '+b.gem.n+'! +'+b.gem.v+' coins';save()}
+  else $('msg').textContent=bot?'🤖 Dug some dirt':'Just dirt. Keep digging!'}
+ else if(!bot)$('msg').textContent='Crack! Tap again.';
  save();draw()}
 for(var i=0;i<36;i++)(function(i){var el=document.createElement('button');el.id='b'+i;el.onclick=function(){tap(i)};$('mine').appendChild(el)})(i);
 $('down').onclick=function(){S.depth++;dig();save();draw();
  var fresh_=GEMS.filter(function(g){return g.d===S.depth&&g.d>1})[0];$('msg').textContent=fresh_?'New treasure down here: '+fresh_.f+' '+fresh_.n+'!':'Floor '+S.depth+'. Dig!'};
+$('auto').onclick=function(){if(S.auto>=AUTOS.length||S.coins<AUTOS[S.auto][2])return;S.coins-=AUTOS[S.auto][2];S.auto++;wait=0;save();draw();$('msg').textContent='🤖 '+AUTOS[S.auto-1][0]+' is digging for you!'};
+/* the robot: every few seconds it hits a random block that is still closed */
+var wait=0,last=Date.now();
+setInterval(function(){var now=Date.now(),dt=Math.min(1,(now-last)/1000);last=now;if(!P||!S.auto||document.hidden)return;
+ wait+=dt;var gap=AUTOS[S.auto-1][1];if(wait<gap)return;wait=0;
+ var shut=[];B.forEach(function(b,i){if(!b.open)shut.push(i)});if(!shut.length)return;
+ var i=shut[Math.random()*shut.length|0],el=$('b'+i);el.classList.add('zap');tap(i,true);setTimeout(function(){el.classList.remove('zap')},150)},100);
 $('up').onclick=function(){if(S.pick>=COST.length||S.coins<COST[S.pick])return;S.coins-=COST[S.pick];S.pick++;save();draw();$('msg').textContent='New '+PICKS[S.pick]+' Pickaxe! ⛏️ Digs faster.'};
 function choose(p){P=p;S=load(p);if(S.board&&S.board.length===36)restore();else dig();save();$('game').hidden=false;$('ask').textContent=p+' is mining';
  PLAYERS.forEach(function(q){$('p_'+q).className=q===p?'on':''});draw();$('msg').textContent='Tap a block to dig. Find the ladder!'}
