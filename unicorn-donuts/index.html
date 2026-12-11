@@ -21,16 +21,16 @@ h1{font-size:22px;margin:4px 0}button{font:inherit;font-weight:900;border:0;bord
 <script>
 var PLAYERS=['Evelyn','Levin','Winston','Haylen','Elaine','Kevin'];
 function $(i){return document.getElementById(i)}
-/* longer games give fewer points per donut */
-var TIMES=[[20,5],[30,4],[60,3],[90,2],[120,1]],pick=60;
+/* fair: seconds x points is 360 for every length */
+var TIMES=[[20,18],[30,12],[60,6],[90,4],[120,3]],pick=60;
 function per(){return TIMES.filter(function(t){return t[0]===pick})[0][1]}
 var MEM={},who=null,d=null,run=false,clock=0,time=60,score=0,eaten=0,combo=0,uni={x:180,y:390,tx:180,ty:390,face:1,chomp:0,dizzy:0,big:0},things=[],bits=[],words=[],next=0,keys={};
 function load(k){try{var s=localStorage.getItem(k);if(s)return JSON.parse(s)}catch(e){}return MEM[k]?JSON.parse(MEM[k]):null}
 function save(){var s=JSON.stringify(d),k='unicorn_'+who;MEM[k]=s;try{localStorage.setItem(k,s)}catch(e){}}
-function stat(){$('stat').textContent=who?'⭐ Best '+(d.bests[pick]||0)+'   🍩 '+d.total:''}
+function stat(){$('stat').textContent=who?'⭐ Best '+(d.fair[pick]||0)+'   🍩 '+d.total:''}
 function times(){var box=$('times');box.innerHTML='';TIMES.forEach(function(t){var b=document.createElement('button');b.id='t'+t[0];b.className=t[0]===pick?'on':'';b.innerHTML=(t[0]===120?'2 min':t[0]+' sec')+'<small>🍩 = '+t[1]+'</small>';b.onclick=function(){pick=t[0];d.pick=pick;save();time=pick;times();stat()};box.appendChild(b)})}
 var HOW='Drag your finger to fly. Eat the donuts!<br>🌟 Gold = 5 donuts &nbsp; 🌈 = GIANT<br>⛈️ Stay away from storm clouds!<br><b>How long do you want to play?</b>';
-PLAYERS.forEach(function(n){var b=document.createElement('button');b.textContent=n;b.id='p_'+n;b.onclick=function(){who=n;d=load('unicorn_'+n)||{total:0};d.bests=d.bests||{};pick=d.pick||60;reset();times();$('title').textContent='Hi '+n+'!';$('info').innerHTML=HOW;$('go').textContent='FLY! 🦄';$('card').classList.remove('hide');$('pick').classList.add('hide');$('game').classList.remove('hide');stat()};$('names').appendChild(b)});
+PLAYERS.forEach(function(n){var b=document.createElement('button');b.textContent=n;b.id='p_'+n;b.onclick=function(){who=n;d=load('unicorn_'+n)||{total:0};d.fair=d.fair||{};pick=d.pick||60;reset();times();$('title').textContent='Hi '+n+'!';$('info').innerHTML=HOW;$('go').textContent='FLY! 🦄';$('card').classList.remove('hide');$('pick').classList.add('hide');$('game').classList.remove('hide');stat()};$('names').appendChild(b)});
 function reset(){run=false;time=pick;score=0;eaten=0;combo=0;things=[];bits=[];words=[];next=0;uni={x:180,y:390,tx:180,ty:390,face:1,chomp:0,dizzy:0,big:0}}
 $('go').onclick=function(){reset();run=true;$('card').classList.add('hide')};
 $('swap').onclick=function(){reset();who=null;stat();$('game').classList.add('hide');$('pick').classList.remove('hide')};
@@ -48,10 +48,10 @@ function spawn(){var r=Math.random(),late=1-time/pick,kind=r<.14+late*.08?'storm
 function word(t,x,y,c){words.push({t:t,x:x,y:y,c:c,l:1})}
 function burst(x,y,c,n){for(var i=0;i<n;i++)bits.push({x:x,y:y,vx:(Math.random()-.5)*220,vy:(Math.random()-.7)*220,l:.9,c:c||ICING[i%5]})}
 function mouth(){var s=uni.big>0?1.5:1;return {x:uni.x+uni.face*42*s,y:uni.y-18*s,r:25*s}}
-function eat(o){if(o.kind==='storm'){if(uni.big>0){score+=2;word('ZAP! +2',o.x,o.y,'#ffe45c');burst(o.x,o.y,'#fff',12);return}combo=0;uni.dizzy=1.4;score=Math.max(0,score-3);word('-3 ⚡',o.x,o.y,'#ffe45c');burst(o.x,o.y,'#ffe45c',14);return}
+function eat(o){if(o.kind==='storm'){if(uni.big>0){score+=per();word('ZAP! +'+per(),o.x,o.y,'#ffe45c');burst(o.x,o.y,'#fff',12);return}combo=0;uni.dizzy=1.4;score=Math.max(0,score-per());word('-'+per()+' ⚡',o.x,o.y,'#ffe45c');burst(o.x,o.y,'#ffe45c',14);return}
  combo++;eaten++;uni.chomp=.35;var p=per()*(o.kind==='gold'?5:1);if(o.kind==='rainbow'){p=per()*3;uni.big=7;word('GIANT UNICORN! 🌈',180,140,'#ff9ad5')}
- if(combo%5===0){p+=combo/5;word(combo+' in a row!',180,170,'#7ee08a')}score+=p;word('+'+p,o.x,o.y,o.kind==='gold'?'#ffd23f':'#fff');burst(o.x,o.y,o.kind==='gold'?'#ffd23f':null,o.kind==='donut'?10:22)}
-function end(){run=false;things=[];var rec=score>(d.bests[pick]||0);if(rec)d.bests[pick]=score;d.total+=eaten;save();stat();$('title').textContent=rec?'🏆 New '+(pick===120?'2 min':pick+' sec')+' best!':'Time is up!';$('info').innerHTML='You got <b>'+score+'</b> points and ate <b>'+eaten+'</b> donuts. 🍩';times();$('go').textContent='PLAY AGAIN 🦄';$('card').classList.remove('hide')}
+ if(combo%5===0){p+=per();word(combo+' in a row!',180,170,'#7ee08a')}score+=p;word('+'+p,o.x,o.y,o.kind==='gold'?'#ffd23f':'#fff');burst(o.x,o.y,o.kind==='gold'?'#ffd23f':null,o.kind==='donut'?10:22)}
+function end(){run=false;things=[];var rec=score>(d.fair[pick]||0);if(rec)d.fair[pick]=score;d.total+=eaten;save();stat();$('title').textContent=rec?'🏆 New '+(pick===120?'2 min':pick+' sec')+' best!':'Time is up!';$('info').innerHTML='You got <b>'+score+'</b> points and ate <b>'+eaten+'</b> donuts. 🍩';times();$('go').textContent='PLAY AGAIN 🦄';$('card').classList.remove('hide')}
 function update(dt){clock+=dt;
  if(run){time-=dt;next-=dt;if(next<=0){spawn();next=.62-.3*(1-time/pick)}
   if(keys.ArrowLeft)uni.tx-=300*dt;if(keys.ArrowRight)uni.tx+=300*dt;if(keys.ArrowUp)uni.ty-=300*dt;if(keys.ArrowDown)uni.ty+=300*dt;uni.tx=clamp(uni.tx,40,320);uni.ty=clamp(uni.ty,90,450);
