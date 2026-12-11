@@ -9,14 +9,14 @@ h1{font-size:22px;margin:4px 0}button{font:inherit;font-weight:900;border:0;bord
 #stage{position:relative;width:100%;max-width:360px;margin:auto}canvas{width:100%;display:block;border-radius:18px;touch-action:none}
 #card{position:absolute;left:5%;right:5%;top:17%;background:rgba(43,20,90,.94);border:4px solid #ff9ad5;border-radius:18px;padding:14px}
 #card h2{margin:0 0 6px}#card p{margin:6px 0;font-size:14px}#go{font-size:20px;background:linear-gradient(#ff9ad5,#ff5fb4);color:#fff;width:100%}
-#times{display:flex;gap:4px;margin:8px 0}#times button{flex:1;padding:6px 0;font-size:14px;line-height:1.25}#times button small{display:block;font-size:10px}#times button.on{background:#ffe45c;box-shadow:0 0 0 3px #fff}#swap{margin-top:8px}.hide{display:none!important}
+#times{display:flex;gap:4px;margin:8px 0}#times button{flex:1;padding:6px 0;font-size:14px;line-height:1.25}#times button small{display:block;font-size:10px}#times button.on{background:#ffe45c;box-shadow:0 0 0 3px #fff}#row{display:flex;gap:8px;justify-content:center;margin-top:8px}#freeze{background:linear-gradient(#d9f6ff,#7fd0ff);color:#0d3a66;flex:1;max-width:220px;font-size:17px;touch-action:none}#freeze:disabled{opacity:.45}.hide{display:none!important}
 </style></head><body><div id="wrap">
 <div id="top"><a id="home" href="../">← MPE home</a><span id="stat"></span></div>
 <h1>🦄 Unicorn Donuts 🍩</h1>
 <div id="pick"><p>Who is playing?</p><div id="names"></div></div>
 <div id="game" class="hide"><div id="stage"><canvas id="c" width="720" height="1000"></canvas>
 <div id="card"><h2 id="title"></h2><p id="info"></p><div id="times"></div><button id="go">FLY! 🦄</button></div></div>
-<button id="swap">👤 Players</button></div>
+<div id="row"><button id="freeze" disabled>❄️ Freeze time (2)</button><button id="swap">👤 Players</button></div></div>
 </div>
 <script>
 var PLAYERS=['Evelyn','Levin','Winston','Haylen','Elaine','Kevin'];
@@ -24,21 +24,26 @@ function $(i){return document.getElementById(i)}
 /* fair: seconds x points is 360 for every length */
 var TIMES=[[20,18],[30,12],[60,6],[90,4],[120,3]],pick=60;
 function per(){return TIMES.filter(function(t){return t[0]===pick})[0][1]}
+var freezes=2,frozen=0;
+function ice(){$('freeze').textContent=frozen>0?'❄️ Frozen!':'❄️ Freeze time ('+freezes+')';$('freeze').disabled=!run||frozen>0||freezes<1}
+function freeze(){if(!run||frozen>0||freezes<1)return;freezes--;frozen=4;word('TIME FREEZE! ❄️',180,140,'#bfefff');burst(180,150,'#bfefff',20);ice()}
 var MEM={},who=null,d=null,run=false,clock=0,time=60,score=0,eaten=0,combo=0,uni={x:180,y:390,tx:180,ty:390,face:1,chomp:0,dizzy:0,big:0},things=[],bits=[],words=[],next=0,keys={};
 function load(k){try{var s=localStorage.getItem(k);if(s)return JSON.parse(s)}catch(e){}return MEM[k]?JSON.parse(MEM[k]):null}
 function save(){var s=JSON.stringify(d),k='unicorn_'+who;MEM[k]=s;try{localStorage.setItem(k,s)}catch(e){}}
 function stat(){$('stat').textContent=who?'⭐ Best '+(d.fair[pick]||0)+'   🍩 '+d.total:''}
 function times(){var box=$('times');box.innerHTML='';TIMES.forEach(function(t){var b=document.createElement('button');b.id='t'+t[0];b.className=t[0]===pick?'on':'';b.innerHTML=(t[0]===120?'2 min':t[0]+' sec')+'<small>🍩 = '+t[1]+'</small>';b.onclick=function(){pick=t[0];d.pick=pick;save();time=pick;times();stat()};box.appendChild(b)})}
-var HOW='Drag your finger to fly. Eat the donuts!<br>🌟 Gold = 5 donuts &nbsp; 🌈 = GIANT<br>⛈️ Stay away from storm clouds!<br><b>How long do you want to play?</b>';
+var HOW='Drag your finger to fly. Eat the donuts!<br>🌟 Gold = 5 donuts &nbsp; 🌈 = GIANT<br>⛈️ Dodge storms. ❄️ Freeze time 2x!<br><b>How long do you want to play?</b>';
 PLAYERS.forEach(function(n){var b=document.createElement('button');b.textContent=n;b.id='p_'+n;b.onclick=function(){who=n;d=load('unicorn_'+n)||{total:0};d.fair=d.fair||{};pick=d.pick||60;reset();times();$('title').textContent='Hi '+n+'!';$('info').innerHTML=HOW;$('go').textContent='FLY! 🦄';$('card').classList.remove('hide');$('pick').classList.add('hide');$('game').classList.remove('hide');stat()};$('names').appendChild(b)});
-function reset(){run=false;time=pick;score=0;eaten=0;combo=0;things=[];bits=[];words=[];next=0;uni={x:180,y:390,tx:180,ty:390,face:1,chomp:0,dizzy:0,big:0}}
-$('go').onclick=function(){reset();run=true;$('card').classList.add('hide')};
+function reset(){run=false;time=pick;score=0;eaten=0;combo=0;things=[];bits=[];words=[];next=0;freezes=2;frozen=0;ice();uni={x:180,y:390,tx:180,ty:390,face:1,chomp:0,dizzy:0,big:0}}
+$('go').onclick=function(){reset();run=true;ice();$('card').classList.add('hide')};
+/* pointerdown so a second finger works while the first one is flying */
+$('freeze').onpointerdown=function(e){e.preventDefault();freeze()};$('freeze').onclick=function(e){if(e.detail===0)freeze()};
 $('swap').onclick=function(){reset();who=null;stat();$('game').classList.add('hide');$('pick').classList.remove('hide')};
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function point(e){var r=$('c').getBoundingClientRect();uni.tx=clamp((e.clientX-r.left)/r.width*360,40,320);uni.ty=clamp((e.clientY-r.top)/r.height*500-(e.pointerType==='touch'?50:0),90,450)}
 $('c').onpointerdown=function(e){try{$('c').setPointerCapture(e.pointerId)}catch(x){}point(e)};
 $('c').onpointermove=function(e){if(e.pointerType==='mouse'||e.buttons)point(e)};
-onkeydown=function(e){if(/^Arrow/.test(e.key)){keys[e.key]=1;e.preventDefault()}};onkeyup=function(e){delete keys[e.key]};
+onkeydown=function(e){if(e.key===' '&&run){e.preventDefault();freeze()}if(/^Arrow/.test(e.key)){keys[e.key]=1;e.preventDefault()}};onkeyup=function(e){delete keys[e.key]};
 var ICING=['#ff6fb5','#8a4b2a','#7fd8ff','#b98bff','#7ee08a','#fff3f8'];
 function spawn(){var r=Math.random(),late=1-time/pick,kind=r<.14+late*.08?'storm':r<.20+late*.08?'gold':r<.235+late*.08?'rainbow':'donut';
  var side=Math.random()<.3,o={kind:kind,icing:ICING[Math.random()*ICING.length|0],spin:Math.random()*6,vs:(Math.random()-.5)*3};
@@ -51,16 +56,17 @@ function mouth(){var s=uni.big>0?1.5:1;return {x:uni.x+uni.face*42*s,y:uni.y-18*
 function eat(o){if(o.kind==='storm'){if(uni.big>0){score+=per();word('ZAP! +'+per(),o.x,o.y,'#ffe45c');burst(o.x,o.y,'#fff',12);return}combo=0;uni.dizzy=1.4;score=Math.max(0,score-per());word('-'+per()+' ⚡',o.x,o.y,'#ffe45c');burst(o.x,o.y,'#ffe45c',14);return}
  combo++;eaten++;uni.chomp=.35;var p=per()*(o.kind==='gold'?5:1);if(o.kind==='rainbow'){p=per()*3;uni.big=7;word('GIANT UNICORN! 🌈',180,140,'#ff9ad5')}
  if(combo%5===0){p+=per();word(combo+' in a row!',180,170,'#7ee08a')}score+=p;word('+'+p,o.x,o.y,o.kind==='gold'?'#ffd23f':'#fff');burst(o.x,o.y,o.kind==='gold'?'#ffd23f':null,o.kind==='donut'?10:22)}
-function end(){run=false;things=[];var rec=score>(d.fair[pick]||0);if(rec)d.fair[pick]=score;d.total+=eaten;save();stat();$('title').textContent=rec?'🏆 New '+(pick===120?'2 min':pick+' sec')+' best!':'Time is up!';$('info').innerHTML='You got <b>'+score+'</b> points and ate <b>'+eaten+'</b> donuts. 🍩';times();$('go').textContent='PLAY AGAIN 🦄';$('card').classList.remove('hide')}
+function end(){run=false;frozen=0;ice();things=[];var rec=score>(d.fair[pick]||0);if(rec)d.fair[pick]=score;d.total+=eaten;save();stat();$('title').textContent=rec?'🏆 New '+(pick===120?'2 min':pick+' sec')+' best!':'Time is up!';$('info').innerHTML='You got <b>'+score+'</b> points and ate <b>'+eaten+'</b> donuts. 🍩';times();$('go').textContent='PLAY AGAIN 🦄';$('card').classList.remove('hide')}
 function update(dt){clock+=dt;
- if(run){time-=dt;next-=dt;if(next<=0){spawn();next=.62-.3*(1-time/pick)}
+ var still=frozen>0;if(still){frozen-=dt;if(frozen<=0){frozen=0;ice()}}
+ if(run){if(!still){time-=dt;next-=dt}if(!still&&next<=0){spawn();next=.62-.3*(1-time/pick)}
   if(keys.ArrowLeft)uni.tx-=300*dt;if(keys.ArrowRight)uni.tx+=300*dt;if(keys.ArrowUp)uni.ty-=300*dt;if(keys.ArrowDown)uni.ty+=300*dt;uni.tx=clamp(uni.tx,40,320);uni.ty=clamp(uni.ty,90,450);
   var slow=uni.dizzy>0?3:12,dx=uni.tx-uni.x;if(Math.abs(dx)>3)uni.face=dx>0?1:-1;uni.x+=dx*Math.min(1,slow*dt);uni.y+=(uni.ty-uni.y)*Math.min(1,slow*dt);
-  var m=mouth();things=things.filter(function(o){o.vy+=o.g*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.spin+=o.vs*dt;
+  var m=mouth();things=things.filter(function(o){if(!still){o.vy+=o.g*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.spin+=o.vs*dt}
    var hit=Math.hypot(o.x-m.x,o.y-m.y)<m.r+(o.kind==='storm'?10:17)||(o.kind==='storm'&&Math.hypot(o.x-uni.x,o.y-uni.y)<38);
    if(hit){eat(o);return false}if(o.y>530||o.x<-60||o.x>420){return false}return true});
   if(time<=0){time=0;end()}}
- uni.chomp-=dt;uni.dizzy-=dt;uni.big-=dt;
+ uni.chomp-=dt;uni.dizzy-=dt;if(!still)uni.big-=dt;
  bits.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=400*dt;p.l-=dt});bits=bits.filter(function(p){return p.l>0});
  words.forEach(function(w){w.y-=40*dt;w.l-=dt*.9});words=words.filter(function(w){return w.l>0})}
 var g=$('c').getContext('2d');g.scale(2,2);
@@ -105,11 +111,12 @@ function draw(){var sky=g.createLinearGradient(0,0,0,500);sky.addColorStop(0,'#6
  [[40,95,.9,9],[200,200,.65,15],[300,60,.75,6]].forEach(function(c){cloud((c[0]+clock*c[3])%460-50,c[1],c[2],'rgba(255,255,255,.75)')});
  blob(70,515,150,45,'#7fd6a0');blob(290,525,170,50,'#66c78c');for(var f=0;f<9;f++){blob(20+f*40,486+(f%3)*5,4,4,['#fff','#ff6fb5','#ffe45c'][f%3])}
  things.forEach(function(o){if(o.kind==='storm'){cloud(o.x,o.y,.62,'#4d4a6e');blob(o.x-7,o.y-2,2.5,3,'#fff');blob(o.x+7,o.y-2,2.5,3,'#fff');poly('#ffe45c',[[o.x+2,o.y+9],[o.x-8,o.y+25],[o.x-1,o.y+23],[o.x-4,o.y+35],[o.x+9,o.y+18],[o.x+2,o.y+19]])}else donut(o)});
+ if(frozen>0){g.fillStyle='rgba(150,220,255,.28)';g.fillRect(0,0,360,500);g.strokeStyle='rgba(235,250,255,.9)';g.lineWidth=8;g.strokeRect(4,4,352,492);for(var z=0;z<18;z++)text('❄',20+(z*71)%330,40+(z*113)%420,10+z%3*5,'#fff')}
  unicorn();
  if(uni.dizzy>0)for(var k=0;k<3;k++){var a=clock*6+k*2.1;star(uni.x+uni.face*30+Math.cos(a)*22,uni.y-62+Math.sin(a)*7,6,'#ffe45c')}
  bits.forEach(function(p){g.globalAlpha=Math.max(0,p.l);blob(p.x,p.y,3,3,p.c)});g.globalAlpha=1;
  words.forEach(function(w){g.globalAlpha=Math.min(1,w.l*1.6);text(w.t,w.x,w.y,19,w.c)});g.globalAlpha=1;
- if(run){text('🍩 '+score,48,24,22);text('⏱ '+Math.ceil(time),312,24,22);if(uni.big>0)text('🌈 '+Math.ceil(uni.big),180,24,18,'#ff9ad5')}}
+ if(run){text('🍩 '+score,48,24,22);text((frozen>0?'❄️ ':'⏱ ')+Math.ceil(time),312,24,22,frozen>0?'#bfefff':'#fff');if(frozen>0)text('Frozen '+Math.ceil(frozen),180,52,18,'#bfefff');if(uni.big>0)text('🌈 '+Math.ceil(uni.big),180,24,18,'#ff9ad5')}}
 var last=0;function tick(ms){var dt=Math.min(.05,(ms-last)/1000||0);last=ms;if(who){update(dt);draw()}requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 </script></body></html>
