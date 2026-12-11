@@ -35,8 +35,15 @@ button:disabled{opacity:.45}.hide{display:none!important}
 .card.full .ch,.card.full .atk,.card.full .ft{color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}.card.full .ch{background:linear-gradient(rgba(0,0,0,.55),transparent)}
 .card.full .atk{margin-top:auto;border-top:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);margin-bottom:0;padding-left:.8em;padding-right:.8em;margin-left:0;margin-right:0}.card.full .ft{margin-top:0}.card.full .lbl{display:none}
 .card.t-vmax{--fr:linear-gradient(135deg,#ff4d6d,#6a2cff,#00d4ff,#ff4d6d)}.card.t-ir{--fr:linear-gradient(135deg,#ffb3e6,#b8d4ff,#ffe6a8)}.card.t-sir{--fr:linear-gradient(135deg,#fff3a0,#e0a800,#fff3a0,#c78a00)}
-.card.foil .in:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.5) 38%,rgba(255,120,255,.28) 46%,rgba(110,255,255,.3) 54%,transparent 68%);background-size:300% 100%;animation:shine 3.2s linear infinite;mix-blend-mode:screen}
+.card.foil .in:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;background:conic-gradient(from 0deg at 50% 50%,rgba(255,0,150,.35),rgba(255,230,0,.35),rgba(0,255,150,.35),rgba(0,150,255,.35),rgba(180,0,255,.35),rgba(255,0,150,.35));mix-blend-mode:overlay;animation:holo 5s linear infinite}
+@keyframes holo{to{filter:hue-rotate(360deg)}}
+.card.foil .in:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.8) 36%,rgba(255,120,255,.45) 45%,rgba(110,255,255,.5) 55%,transparent 72%);background-size:300% 100%;animation:shine 3.2s linear infinite;mix-blend-mode:screen}
 .card.t-sir .in:after{background:linear-gradient(115deg,transparent 22%,rgba(255,236,150,.65) 40%,rgba(255,255,255,.7) 48%,rgba(255,200,60,.5) 56%,transparent 70%);background-size:300% 100%}
+i.sp{position:absolute;z-index:6;font-style:normal;color:#fff;text-shadow:0 0 5px #fff,0 0 10px #ffd45c;font-size:1.4em;animation:tw 1.7s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
+.glare{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.75),rgba(255,255,255,0) 50%);mix-blend-mode:soft-light}.tilting .glare{opacity:1}
+.pack .sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:300% 100%;animation:shine 2.6s linear infinite;mix-blend-mode:screen;pointer-events:none}
+#packpick{display:flex;gap:6px;margin:4px 0 8px}#packpick button{flex:1;padding:8px 2px;font-size:12px;line-height:1.2;background:#2d2563;color:#fff;border:3px solid transparent}#packpick button.on{border-color:#ffd45c;background:#463b99}#packpick span{display:block;font-size:22px}
 @keyframes shine{from{background-position:150% 0}to{background-position:-150% 0}}
 .card .cnt{position:absolute;right:.4em;top:.4em;z-index:9;background:#ff4d6d;color:#fff;border-radius:1em;padding:.1em .5em;font-size:1em;font-weight:900}
 .card .new{position:absolute;left:.4em;top:2.2em;z-index:9;background:#2fd36b;color:#fff;border-radius:.5em;padding:.1em .5em;font-weight:900;font-size:.95em;transform:rotate(-8deg)}
@@ -56,6 +63,8 @@ button:disabled{opacity:.45}.hide{display:none!important}
 .fx .bn{font-size:34px;font-weight:900;text-shadow:0 3px 8px #000,0 0 18px currentColor;animation:pop .6s;padding:0 8px}@keyframes pop{from{transform:scale(.2) rotate(-12deg)}60%{transform:scale(1.25)}to{transform:scale(1)}}
 .fx.v{background:radial-gradient(circle,rgba(90,160,255,.55),transparent 70%);color:#9fd0ff}.fx.rare{background:radial-gradient(circle,rgba(255,220,100,.3),transparent 65%);color:#ffe58a}
 .fx.vstar{background:radial-gradient(circle,rgba(255,220,90,.7),transparent 70%);color:#ffe58a}.fx.vmax{background:radial-gradient(circle,rgba(255,60,110,.6),rgba(90,30,200,.4) 50%,transparent 75%);color:#ff9dc0}
+.fx.god{background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,210,60,.7) 40%,rgba(255,60,200,.4) 65%,transparent 80%);color:#fff;animation-duration:2.8s}.fx.god .bn{font-size:40px}
+.pack.godpack{animation:glow .5s infinite alternate;box-shadow:0 0 40px 12px #ffd45c}@keyframes glow{from{filter:brightness(1)}to{filter:brightness(1.8) saturate(1.5)}}
 .fx.ir{background:radial-gradient(circle,rgba(255,170,230,.65),transparent 70%);color:#ffc2ef}.fx.sir{background:radial-gradient(circle,rgba(255,240,150,.95),rgba(255,190,40,.55) 50%,transparent 78%);color:#fff2a8}
 .conf{position:fixed;top:-20px;font-size:26px;z-index:51;pointer-events:none;animation:fall 2s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 #filters,#shopfilters{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin:6px 0}.filters button{padding:5px 8px;font-size:12px;background:#2d2563;color:#fff}.filters button.on{background:#ffd45c;color:#3a2a00}
@@ -70,7 +79,8 @@ table{margin:8px auto;border-collapse:collapse;font-size:13px}td,th{padding:4px 
 <div id="game" class="hide">
 <div id="tabs"><button id="tOpen" class="on">📦 Open</button><button id="tBook">📖 Binder</button><button id="tShop">🛒 Shop</button><button id="tOdds">ℹ️ Odds</button></div>
 <div id="openv">
- <div id="packstage"><div class="pack" id="pack"><div class="pt">MONSTER<br>PACKS</div><div class="ps">STARLIGHT SET</div><div class="pe">✨</div><div class="pb">10 CARDS</div></div><div id="side"></div></div>
+ <div id="packpick"></div>
+ <div id="packstage"><div class="pack" id="pack"><div class="pt">MONSTER<br>PACKS</div><div class="ps">STARLIGHT SET</div><div class="pe">✨</div><div class="pb">10 CARDS</div><div class="sheen"></div></div><div id="side"></div></div>
  <div id="msg"></div>
  <div id="openbtns"><button class="big" id="buy">📦 Open a pack — FREE!</button></div>
  <div id="reveal" class="hide"><div id="rvtop"><span id="rvn"></span><button id="rvall">⏩ Skip to summary</button></div><div id="rvarea"></div><div id="rvhint"></div><div id="tray"></div></div>
@@ -103,24 +113,27 @@ var HP={common:[40,70],uncommon:[70,100],rare:[100,140],v:[200,230],vstar:[250,2
 var DMG={common:[10,30],uncommon:[30,60],rare:[60,110],v:[110,180],vstar:[170,240],vmax:[220,330],ir:[40,120],sir:[100,260]};
 var BUY={common:15,uncommon:30,rare:60,v:150,vstar:250,vmax:330,ir:300,sir:1200};
 var TARGET={common:300,uncommon:250,rare:150,v:80,vstar:50,vmax:50,ir:80,sir:40};
-var SLOT9=[['rare',88],['v',8],['ir',4]],SLOT10=[['rare',44],['v',24],['ir',14],['vstar',9],['vmax',7],['sir',2]],PITY=80;
-var CARDS=[],BYID={},POOL={};
+var GODCHANCE=.004,GOD=[['rare',32],['v',24],['ir',18],['vstar',12],['vmax',9],['sir',5]];
+var SLOT9=[['rare',88],['v',8],['ir',4]],SLOT10=[['rare',44],['v',24],['ir',14],['vstar',9],['vmax',7],['sir',2]];
+var CARDS=[],BYID={},curPack=0,USED={};
+var PACKS=[{name:'EMBER STORM',sub:'Fire · Dragon · Spark',e:'🔥',types:[0,6,3],pg:'linear-gradient(160deg,#ffb12e,#ff4d6d 55%,#7a2cff)'},{name:'TIDE SURGE',sub:'Water · Leaf · Fairy',e:'🌊',types:[1,2,7],pg:'linear-gradient(160deg,#3be0a0,#2f8cff 55%,#7a5cff)'},{name:'NIGHT MOON',sub:'Mind · Shadow · Steel',e:'🌙',types:[4,5,8],pg:'linear-gradient(160deg,#9a7bff,#3a2a9a 55%,#0f0a3a)'}];
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-(function expand(){var r=rng(20261211),used={},t;for(t in LIST)LIST[t].forEach(function(e){used[e[0]]=1});
- var A='Ash Bram Cinder Dew Flick Glim Hob Ivy Jolt Kelp Lum Mop Nib Oak Pip Quill Rune Snow Tum Umber Vex Wisp Yar Zin Bol Crum Dax Fen Gus Hux Jinx Kip Lop Mox Nox Pom Rok Sprig Tink Vim Wob Zap Blip Clank Drift Fizz Gloop Hum Fuzz Pebble Maple Thistle Cobble Dapple Frost Gust Marsh Nectar Ripple Sable Tansy'.split(' '),
- B='pup kit fin claw tail wing horn moth bun owl bug fox bear deer newt finch mole crab seal lynx wolf toad hawk slug ram boar mink stag wren mouse drake sprite gem puff pod bean snail otter gecko hare badger vole crane koi lark'.split(' '),
- C='Pyro Aqua Terra Zeph Lumi Umbra Draco Fae Cryo Volt Astra Rune Nova Sylva Ferro Mythra Oro Gale Tempo Solar Vortex Cinder Mira Zeno Kyro Thal Orin Vela Brin Cael'.split(' '),
- D='vane lor axe ron drake nyx lyn dar thor ion ix on ara eth os ent ule ina ark oth'.split(' ');
- function mk(big){for(var k=0;k<9000;k++){var n=big?C[Math.floor(r()*C.length)]+D[Math.floor(r()*D.length)]:A[Math.floor(r()*A.length)]+B[Math.floor(r()*B.length)];if(!used[n]){used[n]=1;return n}}return 'Mon'+Math.floor(r()*1e6)}
- function fill(t,big){while(LIST[t].length<TARGET[t])LIST[t].push([mk(big),Math.floor(r()*9)])}
- fill('common');fill('uncommon');fill('rare',true);fill('v',true);
- function reuse(t,src,rev){var have={};LIST[t].forEach(function(e){have[e[0]]=1});var a=LIST[src].slice();if(rev)a.reverse();a.forEach(function(e){if(LIST[t].length<TARGET[t]&&!have[e[0]]){have[e[0]]=1;LIST[t].push([e[0],e[1]])}})}
- reuse('vstar','v');reuse('vmax','v',true);
- var base=LIST.common.concat(LIST.uncommon);reuse('ir','common');if(LIST.ir.length<TARGET.ir){LIST.uncommon.forEach(function(e){if(LIST.ir.length<TARGET.ir&&!LIST.ir.some(function(x){return x[0]===e[0]}))LIST.ir.push([e[0],e[1]])})}
- reuse('sir','v')})();
 function hstr(s){var h=2166136261;for(var i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
-(function build(){var num=0;TIERS.forEach(function(t){POOL[t]=[];LIST[t].forEach(function(e){num++;var r=rng(hstr(e[0]+t)),nm=e[0]+(t==='v'?' V':t==='vstar'?' VSTAR':t==='vmax'?' VMAX':''),h=HP[t],dm=DMG[t],c={id:t+'_'+e[0],base:e[0],name:nm,type:e[1],tier:t,num:num,hp:Math.round((h[0]+r()*(h[1]-h[0]))/10)*10,atk:ATK[e[1]][Math.floor(r()*3)],dmg:Math.round((dm[0]+r()*(dm[1]-dm[0]))/10)*10};CARDS.push(c);BYID[c.id]=c;POOL[t].push(c)})})})();
-var SETN=CARDS.filter(function(c){return c.tier!=='sir'}).length;
+for(var tt in LIST)LIST[tt].forEach(function(e){USED[e[0]]=1});
+var NA='Ash Bram Cinder Dew Flick Glim Hob Ivy Jolt Kelp Lum Mop Nib Oak Pip Quill Rune Snow Tum Umber Vex Wisp Yar Zin Bol Crum Dax Fen Gus Hux Jinx Kip Lop Mox Nox Pom Rok Sprig Tink Vim Wob Zap Blip Clank Drift Fizz Gloop Hum Fuzz Pebble Maple Thistle Cobble Dapple Frost Gust Marsh Nectar Ripple Sable Tansy Burr Clover Dune Elm Fig Grub Heath Iris Juniper Knot Lichen Moss Nettle Olive Plum Reed Sorrel Twig Vale Willow'.split(' '),
+ NB='pup kit fin claw tail wing horn moth bun owl bug fox bear deer newt finch mole crab seal lynx wolf toad hawk slug ram boar mink stag wren mouse drake sprite gem puff pod bean snail otter gecko hare badger vole crane koi lark ferret pony yak lemur'.split(' '),
+ NC='Pyro Aqua Terra Zeph Lumi Umbra Draco Fae Cryo Volt Astra Rune Nova Sylva Ferro Mythra Oro Gale Tempo Solar Vortex Cinder Mira Zeno Kyro Thal Orin Vela Brin Cael Aero Boreal Crimson Dusk Echo Flora Glacio Helio Ignis Jade Kairo Lyra'.split(' '),
+ ND='vane lor axe ron drake nyx lyn dar thor ion ix on ara eth os ent ule ina ark oth ael ora ume yth iel oan urn ilo esk ova'.split(' ');
+function genSet(si){var r=rng(20261211+si*7919),L={},P=PACKS[si],t;TIERS.forEach(function(k){L[k]=[]});
+ if(si===0)for(t in LIST)LIST[t].forEach(function(e){L[t].push([e[0],e[1]])});
+ function ty(){return r()<.6?P.types[Math.floor(r()*3)]:Math.floor(r()*9)}
+ function mk(big){for(var k=0;k<20000;k++){var n=big?NC[Math.floor(r()*NC.length)]+ND[Math.floor(r()*ND.length)]:NA[Math.floor(r()*NA.length)]+NB[Math.floor(r()*NB.length)];if(!USED[n]){USED[n]=1;return n}}return'Mon'+si+Math.floor(r()*1e6)}
+ function fill(k,big){while(L[k].length<TARGET[k])L[k].push([mk(big),ty()])}
+ function reuse(k,src,rev,from){var have={};L[k].forEach(function(e){have[e[0]]=1});var a=L[src].slice();if(rev)a.reverse();a.forEach(function(e){if(L[k].length<TARGET[k]&&!have[e[0]]){have[e[0]]=1;L[k].push([e[0],e[1]])}})}
+ fill('common');fill('uncommon');fill('rare',true);fill('v',true);
+ reuse('vstar','v');reuse('vmax','v',true);reuse('ir','common');reuse('ir','uncommon');reuse('sir','v');return L}
+PACKS.forEach(function(P,si){var L=genSet(si),num=0;P.pool={};TIERS.forEach(function(t){P.pool[t]=[];L[t].forEach(function(e){num++;var r=rng(hstr(e[0]+t+(si||''))),nm=e[0]+(t==='v'?' V':t==='vstar'?' VSTAR':t==='vmax'?' VMAX':''),h=HP[t],dm=DMG[t],c={id:(si?'s'+si+'_':'')+t+'_'+e[0],set:si,base:e[0],name:nm,type:e[1],tier:t,num:num,hp:Math.round((h[0]+r()*(h[1]-h[0]))/10)*10,atk:ATK[e[1]][Math.floor(r()*3)],dmg:Math.round((dm[0]+r()*(dm[1]-dm[0]))/10)*10};CARDS.push(c);BYID[c.id]=c;P.pool[t].push(c)})})});
+var SETN=960;
 function $(i){return document.getElementById(i)}
 var MEM={},who=null,d=null,PK=null,tab='open',filt='all',uid=0,busy=false;
 function newData(){return{coins:START,cards:{},packs:0,pity:0,free:0,best:0}}
@@ -193,30 +206,33 @@ function artSvg(c,id){var sc=c.tier==='vmax'?1.28:c.tier==='v'||c.tier==='vstar'
  return '<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">'+bg+creature(c,sc)+'</svg>'}
 function cardEl(c,o){o=o||{};var e=document.createElement('div'),full=c.tier==='vmax'||c.tier==='ir'||c.tier==='sir',foil=c.tier!=='common'&&c.tier!=='uncommon'||o.rev;
  e.className='card t-'+c.tier+(full?' full':'')+(foil?' foil':'');if(o.w)e.style.setProperty('--w',o.w+'px');
- var T=TYPES[c.type],lbl=c.tier==='v'?'V Monster':c.tier==='vstar'?'VSTAR Monster':c.tier==='vmax'?'VMAX Monster':'Basic Monster',nm=String(c.num).padStart(3,'0')+'/'+SETN;
+ var T=TYPES[c.type],lbl=c.tier==='v'?'V Monster':c.tier==='vstar'?'VSTAR Monster':c.tier==='vmax'?'VMAX Monster':'Basic Monster',nm=PACKS[c.set].e+' '+String(c.num).padStart(3,'0')+'/'+SETN;
  e.innerHTML='<div class="in"><div class="ch"><span class="nm">'+c.name+'</span><span class="hp"><small>HP</small>'+c.hp+' '+T.e+'</span></div><div class="art">'+artSvg(c,++uid)+'</div><div class="lbl">'+lbl+'</div><div class="atk"><span>'+c.atk+'</span><b>'+c.dmg+'</b></div><div class="ft"><span>'+nm+'</span><span>'+TI[c.tier].f+'</span></div></div>';
+ if(foil){var inn=e.querySelector('.in'),ns={rare:3,v:6,vstar:7,vmax:8,ir:7,sir:12}[c.tier]||3,gl=document.createElement('div');gl.className='glare';inn.appendChild(gl);var sq=rng(hstr(c.id));for(var q=0;q<ns;q++){var sp=document.createElement('i');sp.className='sp';sp.textContent=c.tier==='sir'?'✦':'✧';sp.style.left=(6+sq()*86)+'%';sp.style.top=(8+sq()*80)+'%';sp.style.animationDelay=(sq()*1.7)+'s';inn.appendChild(sp)}}
  if(o.count>1){var n=document.createElement('span');n.className='cnt';n.textContent='x'+o.count;e.appendChild(n)}
  if(o.price){var pr=document.createElement('span');pr.className='price'+(d.coins<o.price?' no':'');pr.textContent='🪙 '+o.price;e.appendChild(pr)}
  if(o.isNew){var w=document.createElement('span');w.className='new';w.textContent='NEW!';e.appendChild(w)}
  return e}
 /* ---------- pulling ---------- */
 function pickT(t){var s=0,r;t.forEach(function(x){s+=x[1]});r=Math.random()*s;for(var i=0;i<t.length;i++){r-=t[i][1];if(r<0)return t[i][0]}return t[0][0]}
-function pickC(t){var p=POOL[t];return p[Math.floor(Math.random()*p.length)]}
-function rollPack(){var out=[],i,t;for(i=0;i<4;i++)out.push({c:pickC('common')});for(i=0;i<3;i++)out.push({c:pickC('uncommon')});
+function pickC(t){var p=PACKS[curPack].pool[t];return p[Math.floor(Math.random()*p.length)]}
+function rollPack(){var out=[],i,t;
+ if(Math.random()<GODCHANCE){for(i=0;i<10;i++)out.push({c:pickC(pickT(GOD))});out.sort(function(a,b){return TIERS.indexOf(a.c.tier)-TIERS.indexOf(b.c.tier)});out.god=true;return out}
+for(i=0;i<4;i++)out.push({c:pickC('common')});for(i=0;i<3;i++)out.push({c:pickC('uncommon')});
  out.push({c:pickC(Math.random()<.7?'common':'uncommon'),rev:true});out.push({c:pickC(pickT(SLOT9))});
- t=d.pity>=PITY-1?'sir':pickT(SLOT10);out.push({c:pickC(t)});return out}
+ t=pickT(SLOT10);out.push({c:pickC(t)});return out}
 function openPack(){if(busy)return;busy=true;$('msg').textContent='';
  var cards=rollPack();cards.forEach(function(x){x.isNew=!d.cards[x.c.id];d.cards[x.c.id]=(d.cards[x.c.id]||0)+1});
- d.packs++;d.pity++;if(cards[9].c.tier==='sir')d.pity=0;save();stat();
- var p=$('pack');p.classList.add('shake');setTimeout(function(){p.classList.add('gone');setTimeout(function(){p.classList.remove('shake','gone');startReveal(cards)},450)},620)}
+ d.packs++;save();stat();
+ var p=$('pack');if(cards.god){p.classList.add('godpack');$('msg').textContent='🌟 Whoa... this pack is GLOWING! 🌟'}p.classList.add('shake');setTimeout(function(){p.classList.add('gone');setTimeout(function(){p.classList.remove('shake','gone','godpack');$('msg').textContent='';startReveal(cards)},450)},cards.god?1500:620)}
 /* ---------- reveal ---------- */
-function startReveal(cards){PK={cards:cards,i:0,flipped:false};$('packstage').classList.add('hide');$('openbtns').classList.add('hide');$('sum').classList.add('hide');$('reveal').classList.remove('hide');$('tray').innerHTML='';nextBack()}
+function startReveal(cards){PK={cards:cards,i:0,flipped:false};if(cards.god)effect('god');$('packstage').classList.add('hide');$('openbtns').classList.add('hide');$('sum').classList.add('hide');$('reveal').classList.remove('hide');$('tray').innerHTML='';nextBack()}
 function nextBack(){var c=PK.cards[PK.i],a=$('rvarea');a.innerHTML='';var f=document.createElement('div');f.className='flipper slidein';f.id='flip';var fl=document.createElement('div');fl.className='fl';
  var bk=document.createElement('div');bk.className='face back';bk.textContent='✨';var fr=document.createElement('div');fr.className='face front';fr.appendChild(cardEl(c.c,{rev:c.rev,w:210}));fl.appendChild(bk);fl.appendChild(fr);f.appendChild(fl);a.appendChild(f);
  PK.flipped=false;$('rvn').textContent='Card '+(PK.i+1)+' / 10';$('rvhint').textContent='Tap the card to flip it!'}
-function effect(t){var cls=t==='rare'?'rare':t,msg={rare:'Rare Holo!',v:'V!',vstar:'⭐ VSTAR! ⭐',vmax:'🔥 VMAX!! 🔥',ir:'🎨 ILLUSTRATION RARE! 🎨',sir:'✨ GOLD SIR!!! ✨'}[t];if(!msg)return;
+function effect(t){var cls=t==='rare'?'rare':t,msg={god:'🌟 GOD PACK!!! 🌟',rare:'Rare Holo!',v:'V!',vstar:'⭐ VSTAR! ⭐',vmax:'🔥 VMAX!! 🔥',ir:'🎨 ILLUSTRATION RARE! 🎨',sir:'✨ GOLD SIR!!! ✨'}[t];if(!msg)return;
  var f=document.createElement('div');f.className='fx '+cls;f.innerHTML='<div class="bn">'+msg+'</div>';document.body.appendChild(f);setTimeout(function(){f.remove()},1800);
- var n={rare:0,v:8,vstar:16,vmax:26,ir:22,sir:44}[t],em={v:['💙','✦'],vstar:['⭐','✨'],vmax:['🔥','💜','⭐'],ir:['🌸','🎨','💖'],sir:['🌟','✨','🪙','👑']}[t]||['✨'];
+ var n={god:70,rare:0,v:8,vstar:16,vmax:26,ir:22,sir:44}[t],em={god:['🌟','👑','✨','🪙','💎'],v:['💙','✦'],vstar:['⭐','✨'],vmax:['🔥','💜','⭐'],ir:['🌸','🎨','💖'],sir:['🌟','✨','🪙','👑']}[t]||['✨'];
  for(var i=0;i<n;i++){var s=document.createElement('span');s.className='conf';s.textContent=em[i%em.length];s.style.left=Math.random()*96+'%';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=(18+Math.random()*20)+'px';document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},3200)})(s)}}
 function rvTap(){if(!PK||PK.done)return;var c=PK.cards[PK.i];
  if(!PK.flipped){$('flip').classList.add('flipped');PK.flipped=true;effect(c.c.tier);var m=cardEl(c.c,{w:52,rev:c.rev});$('tray').appendChild(m);$('tray').scrollLeft=9999;$('rvhint').textContent=(c.isNew?'🆕 New card! ':'')+TI[c.c.tier].l+' · '+c.c.name+(PK.i<9?'   (tap for next)':'   (tap to finish)')}
@@ -228,11 +244,13 @@ function extras(){var n=0,v=0;CARDS.forEach(function(c){var k=d.cards[c.id]||0;i
 function refreshSum(){var e=extras();$('sellsum').textContent=e.n?'💰 Sell '+e.n+' extra card'+(e.n===1?'':'s')+' (🪙 '+e.v+')':'💰 No extra cards to sell';$('sellsum').disabled=!e.n}
 function sellExtras(){var e=extras();CARDS.forEach(function(c){if((d.cards[c.id]||0)>1)d.cards[c.id]=1});d.coins+=e.v;save();stat();return e.v}
 var PGS=['linear-gradient(160deg,#ff5cc8,#7a5cff 50%,#35c8ff)','linear-gradient(160deg,#ffb12e,#ff4d6d 55%,#7a2cff)','linear-gradient(160deg,#3be0a0,#2f8cff 55%,#7a5cff)','linear-gradient(160deg,#ffe45c,#ff8a2e 50%,#e03a6a)'];
-function backToPack(){PK=null;sideOdds();$('pack').style.setProperty('--pg',PGS[Math.floor(Math.random()*PGS.length)]);$('sum').classList.add('hide');$('reveal').classList.add('hide');$('packstage').classList.remove('hide');$('openbtns').classList.remove('hide');refreshBtns()}
-function sideOdds(){var h='<h4>🎯 Hit slot chances</h4>';SLOT10.forEach(function(x){h+='<div class="'+x[0]+'"><span>'+TI[x[0]].l.replace('Gold Illustration Rare (SIR)','Gold SIR').replace('Illustration Rare','Illus. Rare')+'</span><b>'+x[1]+'%</b></div>'});$('side').innerHTML=h+'<small>Rare slot: V 8% · IR 4%</small>'}
+function backToPack(){PK=null;setPack(curPack);$('sum').classList.add('hide');$('reveal').classList.add('hide');$('packstage').classList.remove('hide');$('openbtns').classList.remove('hide');refreshBtns()}
+function sideOdds(){var h='<h4>🎯 Hit slot chances</h4>';SLOT10.forEach(function(x){h+='<div class="'+x[0]+'"><span>'+TI[x[0]].l.replace('Gold Illustration Rare (SIR)','Gold SIR').replace('Illustration Rare','Illus. Rare')+'</span><b>'+x[1]+'%</b></div>'});$('side').innerHTML=h+'<small>Rare slot: V 8% · IR 4%<br>1000 '+PACKS[curPack].name+' cards to collect!</small><div style="background:linear-gradient(90deg,#ff4d9d,#ffd45c,#4dd2ff);color:#1a1040;margin-top:8px"><span>🌟 GOD PACK</span><b style="color:#1a1040">0.4%</b></div><small>God Pack: all 10 cards are hits!</small>'}
+function setPack(i){curPack=i;var P=PACKS[i],pk=$('pack');pk.style.setProperty('--pg',P.pg);pk.querySelector('.ps').textContent=P.name;pk.querySelector('.pe').textContent=P.e;pk.querySelector('.pb').textContent=P.sub;Array.prototype.forEach.call($('packpick').children,function(b,k){b.className=k===i?'on':''});sideOdds()}
+PACKS.forEach(function(P,i){var b=document.createElement('button');b.innerHTML='<span>'+P.e+'</span>'+P.name;b.onclick=function(){if(!busy)setPack(i)};$('packpick').appendChild(b)});
 function refreshBtns(){$('buy').disabled=busy}
 /* ---------- binder and shop ---------- */
-var FIL=[['all','All']].concat(TIERS.map(function(t){return[t,TI[t].s]})),pages={book:0,shop:0},filts={book:'all',shop:'all'};
+var FIL=[['all','All']].concat(TIERS.map(function(t){return[t,TI[t].s]})),pages={book:0,shop:0},filts={book:'all',shop:'all'},sets={book:'all',shop:'all'};
 function showCard(c){var n=d.cards[c.id]||0,o=$('ov');o.innerHTML='';o.appendChild(cardEl(c,{w:250}));var p=document.createElement('p');p.innerHTML='<b>'+TI[c.tier].l+'</b> · '+TYPES[c.type].n+' type<br>'+(n?'You have <b>'+n+'</b>':'You do not have this card yet');o.appendChild(p);
  function refresh(){stat();if(tab==='book')renderGrid('book');if(tab==='shop')renderGrid('shop')}
  if(n>=1){var b=document.createElement('button'),last=n===1,armed=false;b.textContent=last?'💰 Sell this card for 🪙 '+TI[c.tier].sell:'💰 Sell 1 extra for 🪙 '+TI[c.tier].sell;
@@ -240,15 +258,17 @@ function showCard(c){var n=d.cards[c.id]||0,o=$('ov');o.innerHTML='';o.appendChi
  if(!n){var pr=BUY[c.tier],by=document.createElement('button');by.textContent='🛒 Buy for 🪙 '+pr;by.disabled=d.coins<pr;by.style.background=d.coins>=pr?'#2fd36b':'';by.style.color=d.coins>=pr?'#fff':'';by.onclick=function(e){e.stopPropagation();if(d.coins<pr)return;d.coins-=pr;d.cards[c.id]=1;save();showCard(c);refresh()};o.appendChild(by);if(d.coins<pr){var m=document.createElement('div');m.style.cssText='font-size:13px;color:#ffd45c';m.textContent='You need 🪙 '+(pr-d.coins)+' more. Sell extra cards to get coins!';o.appendChild(m)}}
  var x=document.createElement('button');x.textContent='Close';x.onclick=function(){o.classList.add('hide')};o.appendChild(x);o.classList.remove('hide')}
 function renderGrid(mode){var shop=mode==='shop',g=$(shop?'shopgrid':'grid'),f=$(shop?'shopfilters':'filters'),fl=filts[mode],info=owned(),list;g.innerHTML='';f.innerHTML='';
- list=CARDS.filter(function(c){return(fl==='all'||c.tier===fl)&&(!shop||!d.cards[c.id])});
+ var sf=sets[mode];list=CARDS.filter(function(c){return(sf==='all'||c.set===sf)&&(fl==='all'||c.tier===fl)&&(!shop||!d.cards[c.id])});
  var np=Math.max(1,Math.ceil(list.length/PAGE));if(pages[mode]>=np)pages[mode]=np-1;
  if(shop)$('shopinfo').innerHTML='🛒 Buy cards you are missing!<br>You have 🪙 <b>'+d.coins+'</b> · Missing <b>'+(CARDS.length-info)+'</b> cards';
- else{$('bookinfo').innerHTML='Collection: <b>'+info+' / '+CARDS.length+'</b> ('+(info/CARDS.length*100).toFixed(1)+'%)';var e=extras();$('sellall').textContent='💰 Sell '+e.n+' extra cop'+(e.n===1?'y':'ies')+' (🪙 '+e.v+')';$('sellall').disabled=!e.n}
+ else{var per=PACKS.map(function(P,k){var n=0;CARDS.forEach(function(c){if(c.set===k&&d.cards[c.id])n++});return P.e+' '+n+'/1000'}).join(' · ');$('bookinfo').innerHTML='Collection: <b>'+info+' / '+CARDS.length+'</b> ('+(info/CARDS.length*100).toFixed(1)+'%)<br><small>'+per+'</small>';var e=extras();$('sellall').textContent='💰 Sell '+e.n+' extra cop'+(e.n===1?'y':'ies')+' (🪙 '+e.v+')';$('sellall').disabled=!e.n}
+ [['all','All sets']].concat(PACKS.map(function(P,k){return[k,P.e]})).forEach(function(x){var b=document.createElement('button');b.textContent=x[1];b.className=sf===x[0]?'on':'';b.onclick=function(){sets[mode]=x[0];pages[mode]=0;renderGrid(mode)};f.appendChild(b)});
+ var br=document.createElement('div');br.style.width='100%';f.appendChild(br);
  FIL.forEach(function(x){var b=document.createElement('button');b.textContent=x[1];b.className=fl===x[0]?'on':'';b.onclick=function(){filts[mode]=x[0];pages[mode]=0;renderGrid(mode)};f.appendChild(b)});
  list.slice(pages[mode]*PAGE,(pages[mode]+1)*PAGE).forEach(function(c){var n=d.cards[c.id]||0,e;
   if(shop){e=cardEl(c,{price:BUY[c.tier]});e.onclick=function(){showCard(c)}}
   else if(n){e=cardEl(c,{count:n});e.onclick=function(){showCard(c)}}
-  else{e=document.createElement('div');e.className='slot';e.innerHTML='<b>?</b>'+String(c.num).padStart(3,'0')+'<br>'+TI[c.tier].s}
+  else{e=document.createElement('div');e.className='slot';e.innerHTML='<b>?</b>'+PACKS[c.set].e+String(c.num).padStart(3,'0')+'<br>'+TI[c.tier].s}
   g.appendChild(e)});
  var pg=$('pager');pg.innerHTML='';
  var pv=document.createElement('button');pv.textContent='◀';pv.disabled=pages[mode]===0;pv.onclick=function(){pages[mode]--;renderGrid(mode);window.scrollTo(0,0)};
@@ -259,12 +279,15 @@ $('sellall').onclick=function(){var b=$('sellall');if(!b.getAttribute('data-ok')
  var v=sellExtras();b.removeAttribute('data-ok');renderGrid('book');$('msg').textContent='Sold extras for 🪙 '+v+'!'}
 $('sellsum').onclick=function(){var v=sellExtras();refreshSum();$('sumi').innerHTML+='<br>💰 Sold extras for 🪙 '+v+'!'}
 function renderOdds(){var rows='',sl10={};SLOT10.forEach(function(x){sl10[x[0]]=x[1]});
- TIERS.forEach(function(t){rows+='<tr><td>'+TI[t].l.replace('Gold Illustration Rare (SIR)','Gold SIR')+'</td><td>'+POOL[t].length+'</td><td>'+(sl10[t]?sl10[t]+'%':'-')+'</td><td>🪙 '+TI[t].sell+'</td><td>🪙 '+BUY[t]+'</td></tr>'});
- $('oddsv').innerHTML='<h3>Packs are FREE and never run out!</h3><p style="font-size:13px">Every pack has 10 cards: 4 Commons · 3 Uncommons · 1 shiny extra · 1 Rare slot · 1 <b>HIT</b> slot</p><table><tr><th>Card</th><th>In set</th><th>Hit slot</th><th>Sell</th><th>Buy</th></tr>'+rows+'</table><p style="font-size:12px;opacity:.85">Get coins by selling extra copies. Spend coins in the 🛒 Shop to buy cards you are missing.<br>The Rare slot is a Rare Holo 88% of the time, but it can also be a V (8%) or an Illustration Rare (4%)!<br>If you open '+PITY+' packs without a Gold SIR, the next pack has a guaranteed SIR. You are '+(PITY-d.pity)+' packs away.</p>'}
+ TIERS.forEach(function(t){rows+='<tr><td>'+TI[t].l.replace('Gold Illustration Rare (SIR)','Gold SIR')+'</td><td>'+PACKS[curPack].pool[t].length+'</td><td>'+(sl10[t]?sl10[t]+'%':'-')+'</td><td>🪙 '+TI[t].sell+'</td><td>🪙 '+BUY[t]+'</td></tr>'});
+ $('oddsv').innerHTML='<h3>Packs are FREE and never run out!</h3><p style="font-size:13px">3 packs × 1000 cards = <b>3000 cards</b> to collect. Odds shown for <b>'+PACKS[curPack].e+' '+PACKS[curPack].name+'</b>.</p><p style="font-size:13px">Every pack has 10 cards: 4 Commons · 3 Uncommons · 1 shiny extra · 1 Rare slot · 1 <b>HIT</b> slot</p><table><tr><th>Card</th><th>In set</th><th>Hit slot</th><th>Sell</th><th>Buy</th></tr>'+rows+'</table><p style="font-size:12px;opacity:.85">Get coins by selling extra copies. Spend coins in the 🛒 Shop to buy cards you are missing.<br>The Rare slot is a Rare Holo 88% of the time, but it can also be a V (8%) or an Illustration Rare (4%)!<br>A 🌟 <b>GOD PACK</b> (0.4% of packs) makes all 10 cards Rare Holo or better, with a chance of V, VSTAR, VMAX, Illustration Rares and even Gold SIRs!<br>Every pack is pure luck. Gold SIRs are super rare, so keep opening!</p>'}
 /* ---------- tabs and players ---------- */
 function setTab(t){tab=t;['open','book','shop','odds'].forEach(function(k){$(k+'v').classList.toggle('hide',k!==t);$('t'+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle('on',k===t)});$('pager').classList.toggle('hide',t!=='book'&&t!=='shop');if(t==='book'){$('bookv').appendChild($('pager'));renderGrid('book')}if(t==='shop'){$('shopv').appendChild($('pager'));renderGrid('shop')}if(t==='odds')renderOdds();if(t==='open')refreshBtns()}
 $('tOpen').onclick=function(){setTab('open')};$('tBook').onclick=function(){setTab('book')};$('tShop').onclick=function(){setTab('shop')};$('tOdds').onclick=function(){setTab('odds')};
 $('buy').onclick=function(){openPack()};$('rvarea').onclick=rvTap;
+function tilt(box,el){box.addEventListener('pointermove',function(ev){var f=el();if(!f)return;var r=f.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;f.style.transform='perspective(700px) rotateY('+(x*26)+'deg) rotateX('+(-y*26)+'deg)';f.querySelectorAll('.card').forEach(function(c){c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%');c.classList.add('tilting')})});
+ box.addEventListener('pointerleave',function(){var f=el();if(!f)return;f.style.transform='';f.querySelectorAll('.card').forEach(function(c){c.classList.remove('tilting')})})}
+tilt($('rvarea'),function(){return $('flip')});tilt($('ov'),function(){return $('ov').querySelector('.card')});
 $('rvall').onclick=function(){if(PK&&!PK.done){var best=PK.cards[9].c;PK.i=9;PK.done=false;summary();effect(best.tier)}};
 $('again').onclick=function(){backToPack();openPack()};$('tobook').onclick=function(){backToPack();setTab('book')};
 $('ov').onclick=function(e){if(e.target===$('ov'))$('ov').classList.add('hide')};
