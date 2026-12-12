@@ -3,12 +3,12 @@
 <script src="../mpe-theme.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#1b1740;color:#fff;text-align:center;padding:8px;-webkit-user-select:none;user-select:none}
-#wrap{max-width:460px;margin:auto}#top{display:flex;justify-content:space-between;align-items:center;font-size:14px}#home{color:#b9b0ff}
+#wrap{max-width:600px;margin:auto}#row{display:flex;gap:8px;align-items:flex-start}#row .card{flex:1;min-width:0;margin-top:8px}#odds{width:138px;flex:none;margin-top:8px;background:#2c2766;border-radius:16px;padding:10px 6px;font-size:12px}#odds h3{margin:0 0 6px;font-size:13px;color:#ffe45c}#odds .o{gap:4px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center;font-weight:800;padding:3px 5px;margin:3px 0;border-radius:8px;border-left:5px solid var(--c);background:#0003}#odds .o b{font-variant-numeric:tabular-nums}#odds small{display:block;margin-top:6px;color:#cfc8ff;font-weight:600;line-height:1.3}#top{display:flex;justify-content:space-between;align-items:center;font-size:14px}#home{color:#b9b0ff}
 h1{font-size:26px;margin:4px 0}button{font:inherit;font-weight:900;border:0;border-radius:12px;padding:9px 14px;cursor:pointer;background:#fff;color:#2a1f6b}
 .hide{display:none!important}.card{background:#2c2766;border-radius:16px;padding:12px;margin-top:8px}.card h3{margin:8px 0;font-size:15px;color:#ffe45c}
 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.opts button{background:#4a3fb0;color:#fff;border:3px solid transparent}.opts button.on{border-color:#ffe45c;background:#6a5ce0}
 #tabs{display:flex;gap:6px;justify-content:center;margin:8px 0}#tabs button{background:#3a328c;color:#fff;font-size:14px}#tabs button.on{background:#ffe45c;color:#2a1f6b}
-#word{font-size:44px;font-weight:900;letter-spacing:3px;margin:14px 0 8px;min-height:56px;font-family:ui-monospace,Menlo,Consolas,monospace}
+#word{font-size:44px;white-space:nowrap;font-weight:900;letter-spacing:3px;margin:14px 0 8px;min-height:56px;font-family:ui-monospace,Menlo,Consolas,monospace}
 #word span{color:#8f87d8}#word span.ok{color:#59f08a}#word span.bad{color:#ff6b6b}
 #word.gold{color:#ffd23f;text-shadow:0 0 14px #ffb300}
 #inp{width:80%;font-size:26px;text-align:center;padding:10px;border-radius:12px;border:3px solid #6a5ce0;background:#120f2e;color:#fff;font-weight:800;-webkit-user-select:text;user-select:text}
@@ -32,7 +32,7 @@ h1{font-size:26px;margin:4px 0}button{font:inherit;font-weight:900;border:0;bord
 <h1>⌨️ Typing Mania</h1>
 <div class="opts"><span id="oWho" class="opts"></span></div>
 <div id="tabs"><button data-t="play" class="on">⌨️ Type</button><button data-t="book">📖 Collection</button><button data-t="shop">🛒 Shop</button></div>
-<div id="play" class="card">
+<div id="row"><div id="play" class="card">
 <div id="word"></div>
 <input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type here…">
 <div id="luck"></div>
@@ -40,6 +40,7 @@ h1{font-size:26px;margin:4px 0}button{font:inherit;font-weight:900;border:0;bord
 <div id="stat"></div>
 <div class="board" id="board"></div>
 </div>
+<div id="odds"></div></div>
 <div id="book" class="card hide"><div id="bsum" style="font-weight:900;color:#ffe45c"></div><div class="opts" id="rtabs" style="margin-top:8px"></div><div id="grid"></div></div>
 <div id="shop" class="card hide"><h3>🛒 Shop</h3><div id="shopc"></div></div>
 </div>
@@ -87,8 +88,11 @@ function roll(len,g,rv){var r=rollR(luckMul(len,g),rv),a=ByR[r];return a[Math.fl
 var AC=null;function beep(f,d,ty,v){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty||'sine';o.connect(g);g.connect(AC.destination);o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
 function jingle(r){var n=[[330],[400],[440,550],[440,550,660],[440,550,660,880],[392,494,587,784,988],[523,659,784,1047,1319],[262,392,523,659,784,1047,1319,1568]][r];n.forEach(function(f,i){setTimeout(function(){beep(f,.25,'triangle',.09)},i*90)})}
 /* ---------- game ---------- */
+function renderOdds(){var m=luckMul(cur.length,gold),w=weights(m),tot=w.reduce(function(a,b){return a+b},0),h='<h3>🎯 Hit rates</h3>';
+  for(var i=7;i>=0;i--)h+='<div class="o R'+i+'" style="color:var(--c)"><span>'+RN[i].replace('Super Rare','S.Rare')+'</span><b>'+(w[i]/tot*100).toFixed(1)+'%</b></div>';
+  h+='<small>Luck x'+m.toFixed(2)+(gold?' ⭐':'')+'<br>Longer words and the 🍀 charm raise rare odds!</small>';$('odds').innerHTML=h}
 function newWord(){var g=Math.random()<.12;gold=g;cur=WORDS[Math.floor(Math.random()*WORDS.length)];t0=0;$('inp').value='';renderWord('');
-  $('word').className=g?'gold':'';var m=luckMul(cur.length,g);$('luck').innerHTML=(g?'⭐ <b>Golden word!</b> Extra luck! ':'')+'Luck x'+m.toFixed(2)+' <small>(longer words = better luck)</small>'}
+  $('word').className=g?'gold':'';$('word').style.fontSize=Math.max(24,Math.min(44,Math.floor(250/(cur.length*.62))))+'px';var m=luckMul(cur.length,g);$('luck').innerHTML=(g?'⭐ <b>Golden word!</b> Extra luck! ':'')+'Luck x'+m.toFixed(2)+' <small>(longer words = better luck)</small>';renderOdds()}
 function renderWord(v){var h='';for(var i=0;i<cur.length;i++){var c=cur[i],cl=i<v.length?(v[i]===c?'ok':'bad'):'';h+='<span class="'+cl+'">'+c+'</span>'}$('word').innerHTML=h}
 function cardHTML(c,n,isNew){return '<div class="ch R'+c.r+'"><div class="em">'+c.e+'</div><div class="nm">'+c.n+'</div><div class="rr">'+RN[c.r]+'</div><div class="sub">'+(isNew?'✨ NEW! #'+(c.id+1):'Duplicate ×'+n+' · +'+dupCoins(c.r)+' 🪙')+'</div></div>'}
 function dupCoins(r){return [1,2,4,8,15,30,60,150][r]}
@@ -100,7 +104,7 @@ function submit(){var len=cur.length,g=gold,res=pull(len,g);var st=$('stage');st
 $('inp').addEventListener('input',function(){var v=this.value.toLowerCase();if(!t0)t0=Date.now();renderWord(v);if(v.length&&v[v.length-1]!==cur[v.length-1])beep(160,.08,'square',.04);else if(v.length)beep(600+v.length*20,.04,'sine',.04);
   if(v===cur)submit();else if(v.length>=cur.length){this.value='';renderWord('')}});
 /* ---------- ui ---------- */
-function refresh(){D=load();$('coins').textContent='🪙 '+D.coins;$('stat').innerHTML='Words typed: <b>'+D.words+'</b> · Characters: <b>'+uniq(D)+' / 1000</b>';$('board').innerHTML=boardHTML()}
+function refresh(){D=load();if(cur)renderOdds();$('coins').textContent='🪙 '+D.coins;$('stat').innerHTML='Words typed: <b>'+D.words+'</b> · Characters: <b>'+uniq(D)+' / 1000</b>';$('board').innerHTML=boardHTML()}
 function buildWho(){var el=$('oWho');el.innerHTML='';WHO.forEach(function(n){var b=document.createElement('button');b.textContent=n;b.className=n===who?'on':'';b.onclick=function(){who=n;$('stage').innerHTML='';refresh();buildWho();renderBook();renderShop()};el.appendChild(b)})}
 var rt=0;
 function renderBook(){D=load();$('bsum').textContent='📖 '+uniq(D)+' / 1000 collected';var el=$('rtabs');el.innerHTML='';
