@@ -61,6 +61,7 @@ details.subj>summary small{display:block;font-weight:400;font-size:13px;color:va
 .opts.pic{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts.pic .opt{justify-content:center;padding:8px}.opts.pic .opt span{display:block;flex:0 1 auto}.opts.pic .opt svg{display:block}
 .dig{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:46px;font-weight:800;letter-spacing:.06em;background:#10151f;color:#7CFFB2;border-radius:12px;padding:8px 20px;text-shadow:0 0 8px rgba(124,255,178,.55)}.dig small{font-size:18px;margin-left:8px;opacity:.85}
 .clkr{text-align:center;font-size:17px;margin:2px 0 8px}.clkb{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.clkb .pill{padding:10px 6px;font-size:14px;margin:0}
+.lvlbox{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;text-align:center}.lvlh{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}.seg button{flex:1;border:0;background:var(--bg);color:var(--ink);padding:11px 8px;font-size:15px;font-weight:700;cursor:pointer}.seg button.on{background:var(--indigo);color:var(--bg)}
 </style><script src="../../mpe-theme.js"></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--indigo)" stroke-width="3"/></pattern></defs></svg>
 <div class="wrap">
@@ -74,9 +75,12 @@ details.subj>summary small{display:block;font-weight:400;font-size:13px;color:va
 <script src="clock.js"></script>
 <script>
 /* ---------- test sets ---------- */
+const SFX=()=>LVL===1?'_e':LVL===3?'_h':'',SFN=()=>LVL===1?' (Easy)':LVL===3?' (Hard)':'';
+const LVD=['','Simpler times: hours, half hours and quarter hours, with fewer tricky questions.','Grade 3 level: the test Winston and Evelyn started with.','Harder: exact minutes, clocks with only 12, 3, 6 and 9, adding minutes, and a.m./p.m. word problems.'];
+function setLvl(n){LVL=n;ls('lvl',String(n));LES=buildSets(seed);home();window.scrollTo(0,0)}
 function buildSets(seed){
  const T=NJ.topics,L=[];
- const mix=(li,id,name,pick)=>{const qs=[];T.forEach((t,ti)=>{const n=pick(t);if(n>0){const R=makeRng(seed*7919+li*131+ti*17+12345);t.gen(R,n).forEach(q=>{q.sec=t.name;qs.push(q)})}});return {id,name,qs}};
+ const mix=(li,id,name,pick)=>{const qs=[];T.forEach((t,ti)=>{const n=pick(t);if(n>0){const R=makeRng(seed*7919+li*131+ti*17+12345);t.gen(R,n).forEach(q=>{q.sec=t.name;qs.push(q)})}});return {id:id+SFX(),name:name+SFN(),qs}};
  L.push(mix(0,'daily','Daily Mix',t=>t.daily));
  NJ.subjects.forEach((s,si)=>L.push(mix(1+si,'full_'+s.id,s.name+': Full Practice Test',t=>t.subj===s.id?t.full:0)));
  T.forEach((t,ti)=>L.push(mix(10+ti,t.id,t.name,x=>x===t?t.n:0)));
@@ -104,10 +108,10 @@ function bestRebuild(){BEST={};bestAdd(BSRC);bestAdd(MPE.log());bestAdd(MPE.queu
 function fillTags(){[].forEach.call(document.querySelectorAll(".bts"),function(e){var b=BEST[e.getAttribute("data-k")]||{};e.innerHTML=BTK.filter(function(n){return b[n]!=null}).map(function(n){return'<span class="bt" style="background:'+BTC[n]+'">'+n+" "+b[n]+"%</span>"}).join("")})}
 function loadBest(){bestRebuild();fillTags();var u=MPE.url();if(!u)return;fetch(u).then(function(r){return r.json()}).then(function(j){BSRC=j.rows||[];bestRebuild();fillTags()}).catch(function(){})}
 function home(){lesson=null;$('up').style.display='';
- $('sub').textContent='Read analog and digital clocks · Set #'+seed;
+ $('sub').textContent='Read analog and digital clocks · Set #'+seed+' · '+['','Easy','Normal','Hard'][LVL];
  const sc=loadScores(),OFF=1+NJ.subjects.length;
  const card=(k,big)=>{const l=LES[k],s=sc[l.id];return `<button class="les${big?' big':''}" onclick="start(${k})"><span>${l.name}</span><small>${l.qs.length} questions</small><span class="bts" data-k="${esc(MPE.canon(document.title)+'||'+l.name)}"></span></button>`};
- let h=`<div class="newbox"><button class="nb" onclick="newSet()">🔄 New questions</button><div class="small" style="margin-top:8px">Tap for a fresh set of questions any time (daily or weekly). The set stays the same until you tap it again.</div></div>`;
+ let h=`<div class="lvlbox"><div class="lvlh">Difficulty</div><div class="seg">${[1,2,3].map(n=>`<button class="${LVL===n?'on':''}" onclick="setLvl(${n})">${['','Easy','Normal','Hard'][n]}</button>`).join('')}</div><div class="small" style="margin-top:8px">${LVD[LVL]}</div></div><div class="newbox"><button class="nb" onclick="newSet()">🔄 New questions</button><div class="small" style="margin-top:8px">Tap for a fresh set of questions any time (daily or weekly). The set stays the same until you tap it again.</div></div>`;
  h+=`<div class="grp">Start here</div><div class="list">${card(0,1)}</div>`;
  NJ.subjects.forEach((s,si)=>{
   const tps=NJ.topics.map((t,ti)=>({t,ti})).filter(x=>x.t.subj===s.id);
