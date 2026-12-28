@@ -80,7 +80,7 @@ body.rdon .sheet{max-height:calc(100vh - 230px)}
 (function(){
 var D=window.G5,app=document.getElementById("app"),BOOK="NJSLA Grade 5 English & Math & Science 3-in-1";
 var S={view:"home",t:null,p:null,a:{},tx:{},self:{}};
-function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function find(id){for(var i=0;i<D.sections.length;i++)for(var j=0;j<D.sections[i].tests.length;j++){var t=D.sections[i].tests[j];for(var k=0;k<t.parts.length;k++)if(t.parts[k].id===id)return{t:t,p:t.parts[k]}}}
 function tname(t){return BOOK+", "+t.name}
 function lastFor(t,p){var l=MPE.log().filter(function(r){return r.test===tname(t)&&r.section===p.name});var r=l[l.length-1];
