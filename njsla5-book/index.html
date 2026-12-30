@@ -211,6 +211,7 @@ function results(){stopR(true);S.view="results";saved=false;window.scrollTo(0,0)
     else{r+='<div class="ri na"><b>Question '+q.n+' - Writing (not graded)</b>'+(S.tx[q.n]?'<div class="fl">You wrote:</div><pre>'+esc(S.tx[q.n])+'</pre>':'')+'<div class="model"><b>Model answer</b>'+(q.xi?'<img src="'+q.xi+'" alt="Model answer">':'<pre>'+esc(q.s)+'</pre>')+'</div>'}
     if(q.xi&&k!=="w")r+='<details><summary>Book explanation</summary><img src="'+q.xi+'" alt="Explanation"></details>';
     if(q.x)r+='<details><summary>Explanation</summary><div class="exp">'+esc(q.x)+'</div></details>';
+    if(q.cx)r+='<details><summary>Explanation (written by Claude)</summary><div class="exp">'+esc(q.cx)+'</div></details>';
     return r+'</div>'}).join("");
   function upd(){var ty=tally();document.getElementById("sc").textContent=ty.sc+" / "+ty.tot+" · "+(ty.tot?Math.round(ty.sc/ty.tot*100):0)+"%";
     var pct=ty.tot?ty.sc/ty.tot*100:0;document.getElementById("msg").innerHTML='<h2 style="margin-top:4px">'+(needSelf&&!saved?"Mark the check-yourself questions, then save.":pct===100?"Perfect score!":pct>=90?"Excellent work!":pct>=70?"Good job. A little more practice.":"Keep practicing. Look at the answers below, then try again.")+'</h2>';
