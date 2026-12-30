@@ -214,6 +214,7 @@ function results(){stopR(true);S.view="results";saved=false;window.scrollTo(0,0)
     if(q.tw)r+='<div class="fl">'+esc(q.tw)+' (written, not graded). '+(S.tx[q.n+"b"]&&S.tx[q.n+"b"].trim()?'You wrote:</div><pre>'+esc(S.tx[q.n+"b"])+'</pre>':'You did not type an answer.</div>');
     if(q.xi)r+='<details><summary>Book explanation</summary><img src="'+q.xi+'" alt="Explanation"></details>';
     if(q.x)r+='<details><summary>Explanation</summary><div class="exp">'+esc(q.x)+'</div></details>';
+    if(q.cx)r+='<details><summary>Explanation (written by Claude)</summary><div class="exp">'+esc(q.cx)+'</div></details>';
     return r+'</div>'}).join("")+kh;
   function upd(){var ty=tally();document.getElementById("sc").textContent=ty.sc+" / "+ty.tot+" · "+(ty.tot?Math.round(ty.sc/ty.tot*100):0)+"%";
     var pct=ty.tot?ty.sc/ty.tot*100:0;document.getElementById("msg").innerHTML='<h2 style="margin-top:4px">'+(needSelf&&!saved?"Mark the check-yourself questions, then save.":pct===100?"Perfect score!":pct>=90?"Excellent work!":pct>=70?"Good job. A little more practice.":"Keep practicing. Look at the answers below, then try again.")+'</h2>';
