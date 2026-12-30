@@ -140,6 +140,9 @@ const LES=[
 {name:'Lesson 1: 2-Dimensional Shapes',qs:L1},
 {name:'Lesson 2: Shape Partitions',qs:L2}
 ];
+// Explanations written by Claude, keyed by lesson.question
+const CX={"0.15": "A quadrilateral has 4 straight sides. A square and a rectangle do. A circle has no straight sides, and a star has more than 4.", "0.17": "A rhombus has two pairs of parallel sides (true). A parallelogram does not need all angles equal (false). A rectangle's opposite sides are always equal (true).", "0.18": "All 4 angles of a quadrilateral add up to 360°. Three obtuse angles are possible if the fourth is small, for example 100° + 100° + 100° + 60° = 360°.", "1.15": "A line of symmetry folds a shape into two matching halves. The heart, the triangle and the circle with a slice cut out can each be folded that way.", "1.17": "The rectangle has 4 equal parts, so each is 28 ÷ 4 = 7 square units. 2 parts are shaded: 7 + 7 = 14.", "1.18": "The figure has 12 equal boxes. One third means 3 equal groups: 12 ÷ 3 = 4, so shade any 4 boxes."};
+LES.forEach((l,li)=>l.qs.forEach((q,qi)=>{if(CX[li+'.'+qi])q.cx=CX[li+'.'+qi];}));
 const LT=['Ⓐ','Ⓑ','Ⓒ','Ⓓ'];
 let timerInt=null;
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
