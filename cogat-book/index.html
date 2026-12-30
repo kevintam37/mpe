@@ -87,7 +87,7 @@ function show(){window.scrollTo(0,0);var t=S.t,q=t.q[S.i],U=S.U,n=t.q.length;
     h+='<img class="qimg" src="'+q.img+'" alt="Question picture">';
     h+='<div class="letters" style="grid-template-columns:repeat('+q.n+',1fr)">'+LT.slice(0,q.n).map(function(l,j){var c="opt";if(U.checked){if(j===q.a)c+=" right";else if(j===U.c)c+=" wrong"}else if(j===U.c)c+=" sel";
       return '<button class="'+c+'" data-o="'+j+'"'+(U.checked?" disabled":"")+'>'+l+'</button>'}).join("")+'</div><p class="hint">Tap the picture to enlarge. Choices go left to right: A'+(q.n===4?' to D':' to E')+'.</p>'}
-  if(U.checked){var ok=U.c===q.a;h+='<div class="fb '+(ok?"good":"bad")+'"><b>'+(ok?"Correct!":"Not quite. The answer is "+LT[q.a]+(q.k==="txt"?": "+esc(q.o[q.a]):"")+".")+'</b>'+(q.e?esc(q.e):"")+'</div>'}
+  if(U.checked){var ok=U.c===q.a;h+='<div class="fb '+(ok?"good":"bad")+'"><b>'+(ok?"Correct!":"Not quite. The answer is "+LT[q.a]+(q.k==="txt"?": "+esc(q.o[q.a]):"")+".")+'</b>'+(q.e?esc(q.e):"")+(q.cx?'<br><b>Explanation (written by Claude):</b> '+esc(q.cx):"")+'</div>'}
   h+='<div class="row" style="margin-top:14px">'+(U.checked?'<button class="btn" id="next">'+(S.i+1>=n?"See my score":"Next")+'</button>':'<button class="btn" id="check"'+(U.c===null?" disabled":"")+'>Check</button>')+'</div></section>';
   app.innerHTML=h;
   document.getElementById("quit").onclick=function(){if(confirm("Go back home? Use the yellow Save button first if you want to continue later."))home()};
@@ -97,8 +97,8 @@ function show(){window.scrollTo(0,0);var t=S.t,q=t.q[S.i],U=S.U,n=t.q.length;
 function results(){S.view="results";window.scrollTo(0,0);var t=S.t,n=t.q.length,sc=S.res.reduce(function(a,b){return a+(b||0)},0),pct=Math.round(sc/n*100);
   MPE.finish({test:tname(t),section:t.name,score:sc,total:n});
   var rows=t.q.map(function(q,i){
-    var item=q.k==="txt"?{t:"mc",q:esc(q.q),opts:q.o.map(esc),a:q.a,exp:q.e?esc(q.e):""}
-      :{t:"mc",q:'<img src="'+q.img+'" alt="">',opts:LT.slice(0,q.n).map(function(l){return "Picture "+l}),a:q.a,exp:q.e?esc(q.e):""};
+    var item=q.k==="txt"?{t:"mc",q:esc(q.q),opts:q.o.map(esc),a:q.a,exp:q.e?esc(q.e):"",cx:q.cx?esc(q.cx):""}
+      :{t:"mc",q:'<img src="'+q.img+'" alt="">',opts:LT.slice(0,q.n).map(function(l){return "Picture "+l}),a:q.a,exp:q.e?esc(q.e):"",cx:q.cx?esc(q.cx):""};
     return MPE.reviewItem(item,{ok:S.res[i]===1,sel:S.picks[i]},i,{LT:LT})}).join("");
   var msg=pct===100?"Perfect score!":pct>=90?"Excellent work!":pct>=70?"Good job. A little more practice.":"Keep practicing. Look at the answers below, then try again.";
   var nxt=D[D.indexOf(t)+1];

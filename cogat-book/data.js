@@ -896,7 +896,8 @@ window.COGAT=[
 "img": "img/t1-fa-01.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "In the top pair, each shape outside the square moves inside to the corner nearest to it. Do the same with the four small squares: top left striped, top right solid, bottom left solid, bottom right striped."
 },
 {
 "k": "img",
@@ -1038,7 +1039,8 @@ window.COGAT=[
 "img": "img/t1-fc-01.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "All three top shapes are light shaded, even though the shapes are different. Only the light shaded circle has that same shading."
 },
 {
 "k": "img",
@@ -1173,119 +1175,136 @@ window.COGAT=[
 "img": "img/t1-pf-01.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "The paper is folded in half from top to bottom, so every hole shows up twice. Keep the four holes in the bottom half and add their mirror image in the top half."
 },
 {
 "k": "img",
 "img": "img/t1-pf-02.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The left half is folded onto the right half. Unfolding copies the holes to the left like a mirror: a full row on top, a full row on the bottom, and two holes on each side."
 },
 {
 "k": "img",
 "img": "img/t1-pf-03.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "The paper is folded twice the same way, so there are 4 layers. One punch makes 4 circles stacked in a column."
 },
 {
 "k": "img",
 "img": "img/t1-pf-04.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 layers, so there are 4 triangles. Each unfold flips the triangle upside down, so from the top they point down, up, down, up."
 },
 {
 "k": "img",
 "img": "img/t1-pf-05.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Two folds to the right make 4 layers. Each unfold mirrors the holes: 4 circles across, and triangles that point right, left, right, left."
 },
 {
 "k": "img",
 "img": "img/t1-pf-06.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "One fold, so unfold like a mirror. The big holes near the fold make a group of 4 in the middle, and the small holes near the edge show up on both sides."
 },
 {
 "k": "img",
 "img": "img/t1-pf-07.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "The fold is on the slanted line, so flip the holes across that diagonal. The triangle flips too and points to the left."
 },
 {
 "k": "img",
 "img": "img/t1-pf-08.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "Flip the holes across the slanted fold line. The flat rectangle turns to stand up, and each circle gets a partner on the other side."
 },
 {
 "k": "img",
 "img": "img/t1-pf-09.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "The zigzag is cut on the fold, so each V becomes a diamond when opened. The cuts are a small V, a big V and a small V, giving a small, big and small tall diamond."
 },
 {
 "k": "img",
 "img": "img/t1-pf-10.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The half circle cut on the fold opens into a whole circle in the middle. The small circle in the corner gets a mirror partner in the opposite corner."
 },
 {
 "k": "img",
 "img": "img/t1-pf-11.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "The half circle on the fold opens into one circle in the middle. The arrow in the bottom corner is mirrored to the top corner, pointing the opposite way."
 },
 {
 "k": "img",
 "img": "img/t1-pf-12.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 layers, so the flower of holes appears 4 times, one in each quarter of the paper."
 },
 {
 "k": "img",
 "img": "img/t1-pf-13.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 layers. The holes repeat on all four sides: the big circles gather around the middle and the small pairs sit near each edge."
 },
 {
 "k": "img",
 "img": "img/t1-pf-14.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 hearts. Each unfold is a mirror, so the hearts flip left to right and top to bottom. The bottom left heart matches the one that was punched."
 },
 {
 "k": "img",
 "img": "img/t1-pf-15.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 copies. The top two point up like the punch, and the bottom two are flipped to point down."
 },
 {
 "k": "img",
 "img": "img/t1-pf-16.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 copies of both shapes. Mirror them left to right, then top to bottom, so the upper half is a flipped copy of the lower half."
 },
 {
 "k": "img",
 "img": "img/t1-pf-17.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The second fold brings only a flap from the right over the punch. Unfolding it adds a second hole to the right. Unfolding the first fold copies both holes to the bottom, making 4."
 }
 ]
 },
@@ -1301,119 +1320,136 @@ window.COGAT=[
 "img": "img/t1-np-01.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "33 − ? = 15, so ? = 33 − 15 = 18."
 },
 {
 "k": "img",
 "img": "img/t1-np-02.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The diamond is 24. 24 − 2 = 22."
 },
 {
 "k": "img",
 "img": "img/t1-np-03.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "Left side: 20 + 17 = 37. 40 − 3 = 37, so ? = 3."
 },
 {
 "k": "img",
 "img": "img/t1-np-04.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "47 − 3 = 44. 44 − 5 = 39, so ? = 5."
 },
 {
 "k": "img",
 "img": "img/t1-np-05.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "40 − 19 = 21. 21 + 7 = 28, so ? = 7."
 },
 {
 "k": "img",
 "img": "img/t1-np-06.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "42 + 25 = 67. 86 − 67 = 19."
 },
 {
 "k": "img",
 "img": "img/t1-np-07.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "Left side: 72 − 14 = 58. 60 − 2 = 58, so ? = 2."
 },
 {
 "k": "img",
 "img": "img/t1-np-08.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "Left side: 19 + 29 = 48. 65 − 48 = 17."
 },
 {
 "k": "img",
 "img": "img/t1-np-09.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "64 − 9 = 55. 77 − 55 = 22."
 },
 {
 "k": "img",
 "img": "img/t1-np-10.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The diamond is 23. 23 + 59 = 82."
 },
 {
 "k": "img",
 "img": "img/t1-np-11.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "The diamond is 4. 4 × 9 = 36."
 },
 {
 "k": "img",
 "img": "img/t1-np-12.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "The diamond is 12. 12 ÷ 3 = 4."
 },
 {
 "k": "img",
 "img": "img/t1-np-13.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "The diamond is 3. 3 × 5 = 15."
 },
 {
 "k": "img",
 "img": "img/t1-np-14.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "The diamond is 30. 30 ÷ 2 = 15."
 },
 {
 "k": "img",
 "img": "img/t1-np-15.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "The diamond is 12. 12 + 28 = 40, and 40 − 19 = 21."
 },
 {
 "k": "img",
 "img": "img/t1-np-16.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "The diamond is 3. 3 + 41 + 26 = 70."
 },
 {
 "k": "img",
 "img": "img/t1-np-17.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The diamond is 58. 58 − 31 = 27, and 27 − 17 = 10."
 }
 ]
 },
@@ -1564,14 +1600,16 @@ window.COGAT=[
 "img": "img/t1-ns-01.jpg",
 "n": 4,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "The beads go 8, 7, 6, 5, then start going back up: 6, 7."
 },
 {
 "k": "img",
 "img": "img/t1-ns-02.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "Each number is 2 more than the one before. 20 + 2 = 22."
 },
 {
 "k": "img",
@@ -2783,105 +2821,120 @@ window.COGAT=[
 "img": "img/t2-pf-01.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "Unfold like a mirror. The two small circles appear on both sides, and the half circle gets a partner facing the opposite way."
 },
 {
 "k": "img",
 "img": "img/t2-pf-02.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Mirror the holes to the left side. The circles make full rows on top and bottom, and the slanted oval gets a partner slanting the other way."
 },
 {
 "k": "img",
 "img": "img/t2-pf-03.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "Unfold upward like a mirror. The two shapes are copied to the top half with their slant flipped."
 },
 {
 "k": "img",
 "img": "img/t2-pf-04.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 layers, so one punch makes 4 hexagons in a row across the middle."
 },
 {
 "k": "img",
 "img": "img/t2-pf-05.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 hearts in a column. Each unfold flips the heart, so they go right side up, upside down, right side up, upside down."
 },
 {
 "k": "img",
 "img": "img/t2-pf-06.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 layers: rows of 4 squares on top and bottom. The arrows flip at each unfold, so they point right, left, right, left."
 },
 {
 "k": "img",
 "img": "img/t2-pf-07.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Unfold upward like a mirror. The small circle gets a partner on top, the triangle flips upside down, and the slanted shape flips its slant."
 },
 {
 "k": "img",
 "img": "img/t2-pf-08.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "Flip the holes across the slanted fold line. They move to the bottom left, and the arrow that pointed up now points left."
 },
 {
 "k": "img",
 "img": "img/t2-pf-09.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "Flip the holes across the slanted fold line. The flat oval becomes a standing oval on the other side, and each circle gets a partner."
 },
 {
 "k": "img",
 "img": "img/t2-pf-10.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "The zigzag cut on the fold opens into small, big and small diamonds. The triangles on the right edge get mirror partners on the left edge."
 },
 {
 "k": "img",
 "img": "img/t2-pf-11.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "The half circle on the fold opens into a big circle in the middle. The three circles in the corner are mirrored to the opposite corner."
 },
 {
 "k": "img",
 "img": "img/t2-pf-12.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The half circle on the fold opens into one circle in the middle. The corner shape is mirrored to the opposite corner."
 },
 {
 "k": "img",
 "img": "img/t2-pf-13.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 half circles. The top two look like the punch, and the bottom two are flipped upside down."
 },
 {
 "k": "img",
 "img": "img/t2-pf-14.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 copies of both shapes. Mirror them left to right and top to bottom, so the slant flips each time."
 },
 {
 "k": "img",
 "img": "img/t2-pf-15.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "Two folds make 4 layers, so the pair of circles and the square repeat on all four sides, with the squares toward the middle."
 }
 ]
 },
@@ -2897,140 +2950,160 @@ window.COGAT=[
 "img": "img/t2-np-01.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "67 − 39 = 28, so 39 + 28 = 67."
 },
 {
 "k": "img",
 "img": "img/t2-np-02.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "59 − 40 = 19, so 59 − 19 = 40."
 },
 {
 "k": "img",
 "img": "img/t2-np-03.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "35 ÷ 5 = 7, so ? = 5."
 },
 {
 "k": "img",
 "img": "img/t2-np-04.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "9 × 5 = 45, so ? = 5."
 },
 {
 "k": "img",
 "img": "img/t2-np-05.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "Left side: 32 + 33 = 65. 71 − 6 = 65, so ? = 6."
 },
 {
 "k": "img",
 "img": "img/t2-np-06.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Left side: 54 − 25 = 29. 68 − 39 = 29, so ? = 39."
 },
 {
 "k": "img",
 "img": "img/t2-np-07.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Left side: 23 + 19 = 42. 44 − 2 = 42, so ? = 2."
 },
 {
 "k": "img",
 "img": "img/t2-np-08.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "4 × 7 = 28, so ? = 4."
 },
 {
 "k": "img",
 "img": "img/t2-np-09.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The diamond is 6. 6 + 37 + 28 = 71."
 },
 {
 "k": "img",
 "img": "img/t2-np-10.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "The diamond is 12. 12 + 45 = 57, and 57 − 16 = 41."
 },
 {
 "k": "img",
 "img": "img/t2-np-11.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "Left side: 31 + 19 = 50. 71 − 21 = 50, so ? = 21."
 },
 {
 "k": "img",
 "img": "img/t2-np-12.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "68 − 29 = 39. 53 − 39 = 14."
 },
 {
 "k": "img",
 "img": "img/t2-np-13.jpg",
 "n": 5,
 "a": 0,
-"e": ""
+"e": "",
+"cx": "The diamond is 29. 29 + 48 = 77."
 },
 {
 "k": "img",
 "img": "img/t2-np-14.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The diamond is 7. 7 × 8 = 56."
 },
 {
 "k": "img",
 "img": "img/t2-np-15.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "The diamond is 21. 21 ÷ 7 = 3."
 },
 {
 "k": "img",
 "img": "img/t2-np-16.jpg",
 "n": 5,
 "a": 3,
-"e": ""
+"e": "",
+"cx": "The diamond is 8. 8 × 6 = 48."
 },
 {
 "k": "img",
 "img": "img/t2-np-17.jpg",
 "n": 5,
 "a": 2,
-"e": ""
+"e": "",
+"cx": "The diamond is 40. 40 ÷ 5 = 8."
 },
 {
 "k": "img",
 "img": "img/t2-np-18.jpg",
 "n": 5,
 "a": 4,
-"e": ""
+"e": "",
+"cx": "The diamond is 54. 54 + 26 = 80, and 80 − 33 = 47."
 },
 {
 "k": "img",
 "img": "img/t2-np-19.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "The diamond is 18. 18 + 19 + 40 = 77."
 },
 {
 "k": "img",
 "img": "img/t2-np-20.jpg",
 "n": 5,
 "a": 1,
-"e": ""
+"e": "",
+"cx": "The diamond is 63. 63 − 52 = 11, and 11 − 9 = 2."
 }
 ]
 },
