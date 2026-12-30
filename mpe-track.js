@@ -319,6 +319,7 @@
       if (!r.ok || o.alwaysCorrect) h += '<div class="rvf"><b>Correct answer:</b> ' + (o.html ? corr : esc(corr)) + '</div>';
     }
     if (q.exp) h += '<div class="rvx">' + q.exp + '</div>';
+    if (q.cx) h += '<div class="rvx"><b>Explanation (written by Claude):</b> ' + q.cx + '</div>';
     return h + '</div>';
   }
   MPE.reviewItem = reviewItem;

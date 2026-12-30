@@ -159,6 +159,9 @@ const LES=[
 {name:'Lesson 2: Fractions on the Number Line',qs:L2},
 {name:'Lesson 3: Comparing Fractions',qs:L3}
 ];
+// Explanations written by Claude, keyed by lesson.question
+const CX={"0.15": "The circle is cut into 4 equal parts and 1 is shaded, so the fraction is 1/4. It is not 1/8 or 1/3.", "0.16": "The bottom number is how many equal parts the bar has. The top number is how many are shaded. The bars show 1/8, 1/5 and 1/2.", "1.16": "The line from 0 to 1 has 6 equal spaces and the dot is at the 4th mark, so it is 4/6.", "1.17": "The bottom number, 7, means split 0 to 1 into 7 equal spaces. The top number, 5, means count 5 spaces from 0.", "1.18": "For each line, count the equal spaces (bottom number) and the spaces from 0 to the dot (top number): 8/9, 5/8 and 4/4.", "2.15": "All have the same size parts (fourths), so compare the top numbers with 3. 1 and 2 are less than 3. 4 is not.", "2.16": "With the same bottom number, the bigger top number is the bigger fraction. 8/8 and 5/5 are both one whole, so they are equal.", "2.19": "All have 6 parts counted. Cutting a whole into more pieces makes each piece smaller. Tenths are the smallest pieces here, so 6/10 is the least."};
+LES.forEach((l,li)=>l.qs.forEach((q,qi)=>{if(CX[li+'.'+qi])q.cx=CX[li+'.'+qi];}));
 const LT=['Ⓐ','Ⓑ','Ⓒ','Ⓓ'];
 let timerInt=null;
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
