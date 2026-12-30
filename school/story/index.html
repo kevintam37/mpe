@@ -71,9 +71,18 @@ const NAMES=['Winston','Evelyn','Elaine','Kevin'];
 const blank=()=>({title:'',who:'',want:'',but:'',so:'',bw:'',bl:'',bt:'',bp:'',e1:'',e2:'',e3:'',t1:'First',t2:'Next',t3:'Then',fix:'',feel:'',db:'',dm:'',de:'',chk:{},step:1});
 let DB={cur:'Winston',tab:'example',p:{}};
 try{const j=JSON.parse(localStorage.getItem('ss_v1')||'null');if(j&&typeof j==='object')DB=Object.assign(DB,j)}catch(e){}
-DB.p=DB.p||{};NAMES.forEach(n=>{const o=DB.p[n]||{};DB.p[n]={draft:Object.assign(blank(),o.draft||{}),stories:o.stories||[],gym:o.gym||{}}});
+DB.p=DB.p||{};const hashId=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return 'h'+h.toString(36)};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+/* Stories saved before cloud sync get an id made from their content, so two copies of the same story match. */
+const withId=x=>x.id?x:Object.assign({id:hashId([x.title,x.date,x.text].join('|'))},x);
+NAMES.forEach(n=>{const o=DB.p[n]||{};DB.p[n]={draft:Object.assign(blank(),o.draft||{}),stories:(o.stories||[]).map(withId),gym:o.gym||{},del:o.del||[],draftAt:o.draftAt||0}});
 if(!NAMES.includes(DB.cur))DB.cur=NAMES[0];
-const save=()=>{try{localStorage.setItem('ss_v1',JSON.stringify(DB))}catch(e){}};
+const writeLocal=()=>{try{localStorage.setItem('ss_v1',JSON.stringify(DB))}catch(e){}};
+/* The draft's time changes only when its writing changes (not when moving between steps). */
+const draftKey=d=>JSON.stringify(Object.keys(blank()).filter(k=>k!=='step').concat('spark').map(k=>k==='chk'?Object.keys(d.chk||{}).filter(c=>d.chk[c]).sort():String(d[k]||'')));
+const BLANKKEY=draftKey(blank()),lastKey={};
+NAMES.forEach(n=>{lastKey[n]=draftKey(DB.p[n].draft)});
+const save=()=>{NAMES.forEach(n=>{const k=draftKey(DB.p[n].draft);if(k!==lastKey[n]){lastKey[n]=k;DB.p[n].draftAt=Math.max(Date.now(),DB.p[n].draftAt+1);clDirty(n)}});writeLocal()};
 const P=()=>DB.p[DB.cur],D=()=>P().draft;
 const words=t=>(String(t).trim().match(/\S+/g)||[]).length;
 const filled=a=>a.every(k=>String(D()[k]).trim());
@@ -105,6 +114,7 @@ function render(){
  const tabs=[['example','📖 See an example'],['write','✍️ Write a story'],['gym','💪 Skill gym'],['mine','📚 My stories']];
  app.innerHTML=`<h1>✏️ Story Studio</h1><p class="sub">Pick one idea. Plan it. Write it. Make it better. Share it.</p>
  <div class="pills">${NAMES.map(n=>`<button class="pill ${n===DB.cur?'on':''}" data-a="prof" data-v="${n}">${n}</button>`).join('')}</div>
+ <div class="small" id="sync" aria-live="polite">${esc(clState[DB.cur]||'')}</div>
  <div class="tabs">${tabs.map(t=>`<button class="tab ${DB.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><div id="body"></div>`;
  ({example:vExample,write:vWrite,gym:vGym,mine:vMine})[DB.tab]();
  bind()}
@@ -247,6 +257,67 @@ function gymFeedback(ok,exp){G.done=true;if(ok)G.score++;const last=G.i>=G.qs.le
 function vMine(){const L=P().stories;
  $('#body').innerHTML=L.length?L.map((s,i)=>`<div class="card"><h2>${esc(s.title||'My Story')}</h2><div class="small">${esc(s.date)} · ${s.words} words</div><details><summary>Read it</summary><div class="story" style="margin-top:8px">${esc(s.text)}</div></details><div class="btns"><button class="nb ghost" data-a="delStory" data-v="${i}">Delete</button></div></div>`).join(''):`<div class="card c"><div style="font-size:48px">📚</div><p>No saved stories yet. Finish a story and tap <b>Save to My stories</b>.</p><button class="nb" data-a="tab" data-v="write">✍️ Write a story</button></div>`}
 
+/* ----- cloud sync: drafts, saved stories and skill stars follow each writer to every device -----
+   Rows live in the Saves tab of the family results sheet: game "storystudio" (plus -2 ... -6 when a
+   writer has many stories). Nothing is lost if the cloud is unavailable: the device copy stays. */
+const CL_SLOTS=6,CL_MAX=30000,clSlot=i=>'storystudio'+(i?'-'+(i+1):'');
+const clState={},clBusy={},clAgain={},clTimer={};let clPaint=false;
+function clNote(n,t){clState[n]=t;const el=$('#sync');if(el&&n===DB.cur)el.textContent=t}
+function clGet(n,i){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+ return fetch(MPE.url()+'?action=load&game='+clSlot(i)+'&who='+n,{signal:c.signal}).then(r=>r.json()).then(j=>{clearTimeout(t);if(!j||!j.cloud)throw new Error('no cloud');return j.data?JSON.parse(j.data):null},e=>{clearTimeout(t);throw e})}
+async function clLoad(n){const first=await clGet(n,0),rows=[first];
+ for(let i=1;first&&i<(first.slots||1);i++)rows.push(await clGet(n,i));return rows}
+function clMerge(n,rows){
+ const P0=DB.p[n],first=rows[0];let changed=false;
+ const del=new Set(P0.del);rows.forEach(r=>{if(r&&r.del)r.del.forEach(x=>del.add(x))});P0.del=[...del];
+ const have=new Map();P0.stories.concat(...rows.map(r=>(r&&r.stories)||[])).forEach(x=>{if(!del.has(x.id)&&!have.has(x.id))have.set(x.id,x)});
+ const list=[...have.values()].sort((a,b)=>(b.at||0)-(a.at||0));
+ if(list.map(x=>x.id).join()!==P0.stories.map(x=>x.id).join())changed=true;
+ rows.forEach(r=>{if(r&&r.gym)for(const k in r.gym)if(r.gym[k]>(P0.gym[k]||0)){P0.gym[k]=r.gym[k];changed=true}});
+ P0.stories=list;
+ if(first&&first.draft){
+  const theirs=Object.assign(blank(),first.draft),tk=draftKey(theirs),mk=draftKey(P0.draft),at=first.draftAt||0;
+  /* Drafts written before sync existed have no time. Keep the one not shown as a saved story. */
+  const keep=d=>{const txt=[d.db,d.dm,d.de].filter(x=>x.trim()).join('\n\n');if(!txt)return;const title=(d.title||'My Story')+' (earlier draft)',id='e'+hashId(title+'|'+txt);
+   if(!del.has(id)&&!P0.stories.some(x=>x.id===id)){P0.stories.unshift({id:id,title:title,text:txt,words:words(txt),date:new Date().toLocaleDateString()});changed=true}};
+  if(tk===mk){if(at>P0.draftAt)P0.draftAt=at}
+  else if(at>P0.draftAt||(!at&&!P0.draftAt&&mk===BLANKKEY)){if(!P0.draftAt)keep(P0.draft);P0.draft=theirs;P0.draftAt=at;lastKey[n]=tk;changed=true}
+  else if(!at&&!P0.draftAt)keep(theirs)}
+ return changed}
+/* Split into rows that each fit in one sheet cell. Every row can be read on its own. */
+function clPack(n){const P0=DB.p[n],rows=[{v:1,draft:P0.draft,draftAt:P0.draftAt,gym:P0.gym,del:P0.del,stories:[]}];
+ P0.stories.forEach(x=>{let r=rows[rows.length-1];if(JSON.stringify(r).length+JSON.stringify(x).length>CL_MAX&&rows.length<CL_SLOTS){r={v:1,stories:[]};rows.push(r)}r.stories.push(x)});
+ rows[0].slots=rows.length;return rows}
+const clBody=r=>{const c=Object.assign({},r);delete c.u;return JSON.stringify(c)};
+const clEmpty=n=>{const P0=DB.p[n];return !P0.stories.length&&!P0.del.length&&!Object.keys(P0.gym).length&&draftKey(P0.draft)===BLANKKEY&&!P0.draftAt};
+async function clSync(n){
+ if(!window.MPE||!MPE.url())return;
+ if(clBusy[n]){clAgain[n]=true;return}
+ clBusy[n]=true;clNote(n,'☁️ Syncing…');
+ try{
+  const remote=await clLoad(n);
+  if(clMerge(n,remote)){writeLocal();if(n===DB.cur)clRefresh()}
+  if(!remote[0]&&clEmpty(n))clNote(n,'☁️ Cloud save ready');
+  else{
+   const rows=clPack(n),stamp=Date.now(),sent=[];
+   for(let i=0;i<rows.length;i++){
+    const old=remote[i];if(old&&clBody(old)===clBody(rows[i]))continue;
+    rows[i].u=Math.max(stamp,((old&&old.u)||0)+1);
+    const data=JSON.stringify(rows[i]);if(data.length>44000)throw new Error('too big');
+    await fetch(MPE.url(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'gamesave',game:clSlot(i),child:n,updated:rows[i].u,data:data})});
+    sent.push(i)}
+   let ok=true;for(const i of sent){const got=await clGet(n,i);if(!got||(got.u||0)<rows[i].u)ok=false}
+   clNote(n,ok?'☁️ Saved to the cloud':'Saved on this device only. The cloud is not ready yet.')}
+ }catch(e){clNote(n,e.message==='too big'?'Saved on this device only. This story is too long for the cloud.':'Saved on this device (offline). Will try again.')}
+ clBusy[n]=false;if(clAgain[n]){clAgain[n]=false;clDirty(n)}}
+function clDirty(n){clearTimeout(clTimer[n]);clTimer[n]=setTimeout(()=>{clTimer[n]=0;clSync(n)},2500)}
+/* Redraw with what arrived from another device, but never while someone is typing or in a skill round. */
+function clRefresh(){if(G){return}const a=document.activeElement;if(a&&a.matches&&a.matches('textarea,input[type=text],input:not([type])')){clPaint=true;return}render()}
+app.addEventListener('focusout',()=>{if(clPaint)setTimeout(()=>{const a=document.activeElement;if(clPaint&&!(a&&a.matches&&a.matches('textarea,input'))){clPaint=false;render()}},300)});
+window.addEventListener('online',()=>NAMES.forEach(clSync));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)clSync(DB.cur);else if(clTimer[DB.cur]){clearTimeout(clTimer[DB.cur]);clTimer[DB.cur]=0;clSync(DB.cur)}});
+setInterval(()=>{NAMES.forEach(n=>{if(/try again|not ready/.test(clState[n]||''))clSync(n)})},60000);
+
 /* ----- events ----- */
 function storyText(){const d=D();return [d.title||'My Story','',...[d.db,d.dm,d.de].filter(x=>x.trim()).map(x=>x.trim()+'\n')].join('\n').trim()}
 function bind(){}
@@ -254,17 +325,17 @@ app.addEventListener('click',e=>{
  const ins=e.target.closest('[data-ins]');if(ins){insertAt(ins.dataset.ins);return}
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const v=b.dataset.v,d=D();
  switch(b.dataset.a){
-  case 'prof':DB.cur=v;save();G=null;render();break;
+  case 'prof':DB.cur=v;save();G=null;render();clSync(v);break;
   case 'tab':DB.tab=v;G=null;save();render();window.scrollTo(0,0);break;
   case 'step':if(UNL[+v-1]()){d.step=+v;save();render();window.scrollTo(0,0)}break;
   case 'spark':{const s=pick(SPARKS);d.spark=s;save();$('#spark').textContent='💡 '+s+'. Now find ONE small moment inside that idea.';break}
   case 'listen':try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(storyText());u.rate=.9;speechSynthesis.speak(u)}catch(x){}break;
   case 'stoplisten':try{speechSynthesis.cancel()}catch(x){}break;
-  case 'saveStory':{const t=storyText();{const dd=D(),a=analyze([dd.db,dd.dm,dd.de].join(' ')),sk=[a.trans.length>=1,a.dlg>=1,Object.keys(a.senses).length>=1,a.words>=50].filter(Boolean).length;MPE.ask(null,c=>MPE.finish({child:c,useSession:true,test:'Story Studio',section:'Story: '+(d.title||'My Story')+' ('+a.words+' words)',score:sk,total:4}))}P().stories.unshift({title:d.title,text:t,words:words(t),date:new Date().toLocaleDateString()});save();$('#why').textContent='Saved! Find it in My stories.';break}
+  case 'saveStory':{const t=storyText();{const dd=D(),a=analyze([dd.db,dd.dm,dd.de].join(' ')),sk=[a.trans.length>=1,a.dlg>=1,Object.keys(a.senses).length>=1,a.words>=50].filter(Boolean).length;MPE.ask(null,c=>MPE.finish({child:c,useSession:true,test:'Story Studio',section:'Story: '+(d.title||'My Story')+' ('+a.words+' words)',score:sk,total:4}))}P().stories.unshift({id:newId(),at:Date.now(),title:d.title,text:t,words:words(t),date:new Date().toLocaleDateString()});save();clSync(DB.cur);$('#why').textContent='Saved! Find it in My stories.';break}
   case 'print':window.print();break;
   case 'copy':try{navigator.clipboard.writeText(storyText());$('#why').textContent='Copied.'}catch(x){$('#why').textContent='Select the story text and copy it.'}break;
   case 'newStory':if(confirm('Start a new story? Save this one first if you want to keep it.')){P().draft=blank();save();render();window.scrollTo(0,0)}break;
-  case 'delStory':if(confirm('Delete this story?')){P().stories.splice(+v,1);save();render()}break;
+  case 'delStory':if(confirm('Delete this story?')){const x=P().stories.splice(+v,1)[0];if(x)P().del.push(x.id);save();render();clSync(DB.cur)}break;
   case 'gym':{const g=v==='mix'?{id:'mix',name:'Mixed round',gen:null}:GYM.find(x=>x.id===v);
    MPE.begin({});const qs=v==='mix'?GYM.flatMap(x=>x.gen(1)):g.gen(6);G={id:g.id,name:g.name,qs:shuffle(qs),i:0,score:0,pick:[],done:false};vGym();break}
   case 'gymhome':G=null;vGym();break;
@@ -279,4 +350,6 @@ app.addEventListener('change',e=>{const c=e.target.dataset.chk;if(c){D().chk[c]=
 app.addEventListener('focusin',e=>{if(e.target.matches('textarea[data-f]'))lastTA=e.target});
 if(!draftWords()&&!D().who)DB.tab='example';else if(DB.tab==='example'&&D().step>1)DB.tab='write';
 render();
+/* Upload what is already on this device and fetch anything from other devices. */
+(async()=>{await clSync(DB.cur);for(const n of NAMES)if(n!==DB.cur&&!clEmpty(n))await clSync(n)})();
 </script></body></html>
